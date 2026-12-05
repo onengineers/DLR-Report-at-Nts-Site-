@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ON ENGINEERS &amp; CONSTRUCTION — Daily Labour Report</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+    --navy: #0f172a;
+    --blue: #1d4ed8;
+    --blue-soft: #eff6ff;
+    --teal: #0f766e;
+    --teal-soft: #f0fdfa;
+    --teal-border: #99f6e4;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 6px;
+    line-height: 1.45;
+  }
+  .portal {
+    width: 100%;
+    max-width: 960px;
+    min-width: 0;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+  .banner {
+    background: var(--navy);
+    color: #ffffff;
+    padding: 12px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .brand-title {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .brand-sub {
+    font-size: 12px;
+    color: #cbd5e1;
+    margin-top: 2px;
+  }
+  .nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .month-dd {
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    background: #1e293b;
+    padding: 4px;
+    border-radius: 7px;
+    border: 1px solid #334155;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    flex: 1 1 auto;
+    max-width: 100%;
+  }
+  .tab {
+    border: none;
+    background: transparent;
+    color: #cbd5e1;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab.active {
+    background: #ffffff;
+    color: var(--navy);
+  }
+  .main {
+    padding: 12px 16px 14px;
+    min-width: 0;
+  }
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .meta-line {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .wa-btn {
+    background: #15803d;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 13px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .wa-btn:hover { background: #166534; }
+  .summary-panel {
+    background: var(--teal-soft);
+    border: 1px solid var(--teal-border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    min-width: 0;
+  }
+  .summary-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #ccfbf1;
+    flex-wrap: wrap;
+  }
+  .summary-total {
+    font-size: 14px;
+    font-weight: 700;
+    color: #115e59;
+  }
+  .summary-day {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--teal);
+  }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+    gap: 6px 10px;
+  }
+  .stat-pill {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #ccfbf1;
+    border-radius: 6px;
+    padding: 6px 9px;
+    font-size: 12.5px;
+    min-width: 0;
+  }
+  .stat-label { font-weight: 600; color: #1e293b; overflow-wrap: anywhere; }
+  .stat-num { font-weight: 700; color: var(--teal); flex: 0 0 auto; }
+  details {
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    margin-bottom: 8px;
+    background: var(--surface);
+    overflow: hidden;
+    min-width: 0;
+  }
+  details[open] { border-color: #93c5fd; }
+  summary {
+    list-style: none;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    background: #f8fafc;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+    gap: 8px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { background: var(--blue-soft); color: var(--blue); }
+  .count-badge {
+    background: var(--navy);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    flex: 0 0 auto;
+  }
+  .tbl-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-top: 1px solid var(--border);
+    min-width: 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  th {
+    text-align: left;
+    padding: 8px 12px;
+    background: #f8fafc;
+    color: #475569;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 7px 12px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #1e293b;
+  }
+  tr:last-child td { border-bottom: none; }
+  .time-chip {
+    display: inline-block;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11.5px;
+    color: #0f172a;
+    margin-right: 4px;
+  }
+  .toast {
+    position: fixed;
+    bottom: 14px;
+    right: 14px;
+    background: #0f172a;
+    color: #ffffff;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    display: none;
+    z-index: 999;
+  }
+
+  @media (max-width: 700px) {
+    html, body { padding: 0; font-size: 14px; }
+    .portal {
+      max-width: 100%;
+      border-left: 0;
+      border-right: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .banner {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+      padding: 10px;
+    }
+    .brand-title { font-size: 15px; }
+    .brand-sub { font-size: 11px; }
+    .nav-controls {
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+    }
+    .month-dd {
+      width: 100%;
+      min-height: 36px;
+      font-size: 13px;
+    }
+    .tabs {
+      width: 100%;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      gap: 6px;
+      padding: 4px;
+    }
+    .tab {
+      flex: 0 0 auto;
+      width: auto;
+      text-align: center;
+      padding: 7px 11px;
+      font-size: 11.5px;
+    }
+    .main { padding: 10px 8px 12px; }
+    .toolbar {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+    }
+    .meta-line { font-size: 11px; }
+    .wa-btn {
+      width: 100%;
+      min-height: 36px;
+      font-size: 12.5px;
+    }
+    .summary-panel { padding: 9px; margin-bottom: 9px; }
+    .summary-top { flex-direction: column; align-items: flex-start; gap: 2px; margin-bottom: 8px; padding-bottom: 6px; }
+    .summary-total { font-size: 13px; }
+    .summary-day { font-size: 11px; }
+    .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+    .stat-pill { padding: 6px 7px; font-size: 11px; }
+    summary { padding: 9px 10px; font-size: 12px; }
+    table { table-layout: fixed; font-size: 11px; }
+    th { padding: 6px 4px; font-size: 10px; }
+    td { padding: 6px 4px; overflow-wrap: anywhere; vertical-align: top; }
+    th:first-child, td:first-child { width: 26px !important; }
+    th:nth-child(2), td:nth-child(2) { width: 34%; }
+    th:nth-child(3), td:nth-child(3) { width: 25%; }
+    .time-chip { margin: 0 2px 2px 0; padding: 1px 4px; font-size: 10px; white-space: nowrap; }
+    .toast { left: 10px; right: 10px; bottom: 10px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+<div class="portal">
+  <div class="banner">
+    <div>
+      <div class="brand-title">Daily Labour Report (DLR)</div>
+      <div class="brand-sub">ON ENGINEERS &amp; CONSTRUCTION (OEC) &bull; Jamnagar</div>
+    </div>
+    <div class="nav-controls">
+      <select class="month-dd" id="monthDd" onchange="onMonthChange()">
+        <option value="2026-12" selected>Dec 2026</option>
+      </select>
+      <div class="tabs" id="dateTabs"></div>
+    </div>
+  </div>
+  <div class="main">
+    <div class="toolbar">
+      <span class="meta-line">Summary first &bull; Click contractor to expand</span>
+      <button class="wa-btn" type="button" onclick="copyWa()">Copy WhatsApp DLR</button>
+    </div>
+    <div id="dlrBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast">Copied WhatsApp DLR to clipboard.</div>
+
+<script>
+const DB = {"2026-12":{"01":{"date":"01/12/2026","day":"Tuesday","total":58,"summary":[{"contractor":"DHARMENDRA","count":19},{"contractor":"DHARMENDRA PANDEY","count":13},{"contractor":"OEC","count":11},{"contractor":"VIJAY","count":7},{"contractor":"RAMVILASH","count":4},{"contractor":"DRIVER","count":3},{"contractor":"KARUPA ENT.","count":1}],"groups":[{"contractor":"DHARMENDRA","count":19,"workers":[{"name":"Lalit Mandal","trade":"Fitter","punches":["08:39","22:47"]},{"name":"Arun Mandal","trade":"Carpenter","punches":["08:39","23:04"]},{"name":"Chandan Kumar","trade":"Carpenter","punches":["08:39","23:06"]},{"name":"Manoj Kamat","trade":"Carpenter","punches":["08:39","23:06"]},{"name":"Rajeev Kumar","trade":"Helper","punches":["08:40","19:58"]},{"name":"Lalit Mandal","trade":"Helper","punches":["08:40","20:03"]},{"name":"Ramcharitra Mandal","trade":"Helper","punches":["08:41","20:03"]},{"name":"Abhay Kumar Mandal","trade":"Carpenter","punches":["08:41","23:06"]},{"name":"Mamta Devi","trade":"Helper","punches":["08:42","18:01"]},{"name":"Santi Devi","trade":"Helper","punches":["08:42","18:02"]},{"name":"Sunita Devi","trade":"Helper","punches":["08:42","18:03"]},{"name":"Khattar Mandal","trade":"Helper","punches":["08:42","20:02"]},{"name":"Surydev Turi","trade":"Fitter","punches":["08:42","22:47"]},{"name":"Haranu Turi","trade":"Helper","punches":["08:42","22:48"]},{"name":"Parmod Mandal","trade":"Helper","punches":["08:42","23:05"]},{"name":"Goril Turi","trade":"Mason","punches":["08:42","23:10"]},{"name":"Nitish Kumar","trade":"Carpenter","punches":["08:43","23:05"]},{"name":"Kanchan Kumar","trade":"Supervisor","punches":["08:45"]},{"name":"Jaydeep Mandal","trade":"Fitter","punches":["08:59","20:04"]}]},{"contractor":"DHARMENDRA PANDEY","count":13,"workers":[{"name":"Makabul Ansari","trade":"Carpenter","punches":["08:39","20:03"]},{"name":"Satan Ram Ram","trade":"Helper","punches":["08:39","23:22"]},{"name":"Bulat Shahani Shahani","trade":"Mason","punches":["08:39","23:23"]},{"name":"Surendra Prasad","trade":"Carpenter","punches":["08:39","23:23"]},{"name":"Naresh","trade":"Mason","punches":["08:40","18:01"]},{"name":"Guddu Kharwar","trade":"Carpenter","punches":["08:40","23:24"]},{"name":"Shriram","trade":"Mason","punches":["08:41","18:04"]},{"name":"Ahamad Husen Husen","trade":"Mason","punches":["08:41","23:21"]},{"name":"Fulamuhammd","trade":"Mason","punches":["08:41","23:22"]},{"name":"Dhiraj","trade":"Helper","punches":["08:41","23:23"]},{"name":"Mukesh Saini","trade":"Carpenter","punches":["08:41","23:33"]},{"name":"Israfi Ali Ali","trade":"Helper","punches":["08:42"]},{"name":"Krishna","trade":"Supervisor","punches":["08:43"]}]},{"contractor":"OEC","count":11,"workers":[{"name":"Sanjaysinh Jadeja","trade":"Supervisor","punches":["08:24"]},{"name":"Sudama Singh","trade":"Site Eng.","punches":["08:25"]},{"name":"Vimlesh Vishwakarma","trade":"Safety Supervisor","punches":["08:25","19:26"]},{"name":"Pravinbhai Bokhani","trade":"Supervisor","punches":["08:25","20:21"]},{"name":"Ritesh Kumar","trade":"Surveyor","punches":["08:25","20:21"]},{"name":"Sujeet Sahani","trade":"Helper","punches":["08:26","20:20"]},{"name":"Pradeep Kumar Yadav","trade":"Site Eng.","punches":["08:31","20:21"]},{"name":"Kirankumar Karmur","trade":"Electrician","punches":["09:12","19:26"]},{"name":"Mohammad Khalik Ansari","trade":"Site Eng.","punches":["09:15"]},{"name":"Vishnu Shankar","trade":"Engineers","punches":["09:15","23:27"]},{"name":"Manish Kumar","trade":"Site Eng.","punches":["13:02","23:27"]}]},{"contractor":"VIJAY","count":7,"workers":[{"name":"Supal Ray","trade":"Fitter","punches":["08:41","23:24"]},{"name":"Bijay Roy","trade":"Helper","punches":["08:42","23:24"]},{"name":"Asit Roy","trade":"Fitter","punches":["08:43","23:21"]},{"name":"Dhannjay Turi","trade":"Helper","punches":["08:43","23:27"]},{"name":"Jiten Roy","trade":"Helper","punches":["08:43","23:32"]},{"name":"Karan Ray","trade":"Helper","punches":["09:24","23:32"]},{"name":"Sanjay Roy","trade":"Fitter","punches":["09:25","23:22"]}]},{"contractor":"RAMVILASH","count":4,"workers":[{"name":"Ram Vilas","trade":"Fitter","punches":["08:38","20:01"]},{"name":"Govind Kumar","trade":"Helper","punches":["08:40","19:57"]},{"name":"Sumitkumar Varma","trade":"Helper","punches":["08:40","19:57"]},{"name":"Aman Kumar","trade":"Helper","punches":["08:40","19:59"]}]},{"contractor":"DRIVER","count":3,"workers":[{"name":"Bharatsinh Jethava","trade":"Driver","punches":["08:39","23:24"]},{"name":"Devshi Lagariya","trade":"Driver","punches":["09:58"]},{"name":"Nilesh Karmur","trade":"Driver","punches":["09:59"]}]},{"contractor":"KARUPA ENT.","count":1,"workers":[{"name":"Sachin","trade":"Helper","punches":["08:39","20:02"]}]}]},"02":{"date":"02/12/2026","day":"Wednesday","total":56,"summary":[{"contractor":"DHARMENDRA","count":21},{"contractor":"DHARMENDRA PANDEY","count":12},{"contractor":"OEC","count":11},{"contractor":"VIJAY","count":5},{"contractor":"RAMVILASH","count":4},{"contractor":"DRIVER","count":3}],"groups":[{"contractor":"DHARMENDRA","count":21,"workers":[{"name":"Abhay Kumar Mandal","trade":"Carpenter","punches":["08:40","23:09"]},{"name":"Arun Mandal","trade":"Carpenter","punches":["08:41"]},{"name":"Ramcharitra Mandal","trade":"Helper","punches":["08:41","20:01"]},{"name":"Lalit Mandal","trade":"Fitter","punches":["08:41","20:06"]},{"name":"Chandan Kumar","trade":"Carpenter","punches":["08:41","23:08"]},{"name":"Lalit Mandal","trade":"Helper","punches":["08:41","23:09"]},{"name":"Surydev Turi","trade":"Fitter","punches":["08:41","23:11"]},{"name":"Mamta Devi","trade":"Helper","punches":["08:42","18:05"]},{"name":"Santi Devi","trade":"Helper","punches":["08:42","18:05"]},{"name":"Khattar Mandal","trade":"Helper","punches":["08:42","20:00"]},{"name":"Indra Kumar","trade":"Fitter","punches":["08:42","20:02"]},{"name":"Anil Turi","trade":"Mason","punches":["08:42","20:04"]},{"name":"Jagdish Oraon","trade":"Fitter","punches":["08:42","22:49"]},{"name":"Goril Turi","trade":"Mason","punches":["08:42","23:09"]},{"name":"Parmod Mandal","trade":"Helper","punches":["08:42","23:09"]},{"name":"Nitish Kumar","trade":"Carpenter","punches":["08:42","23:10"]},{"name":"Manoj Kamat","trade":"Carpenter","punches":["08:43","20:08"]},{"name":"Kanchan Kumar","trade":"Supervisor","punches":["08:44"]},{"name":"Sunita Devi","trade":"Helper","punches":["08:44","18:00"]},{"name":"Jaydeep Mandal","trade":"Fitter","punches":["08:44","20:02"]},{"name":"Haranu Turi","trade":"Helper","punches":["08:45"]}]},{"contractor":"DHARMENDRA PANDEY","count":12,"workers":[{"name":"Naresh","trade":"Mason","punches":["08:40"]},{"name":"Shriram","trade":"Mason","punches":["08:40"]},{"name":"Fulamuhammd","trade":"Mason","punches":["08:40","20:02"]},{"name":"Mukesh Saini","trade":"Carpenter","punches":["08:40","20:02"]},{"name":"Surendra Prasad","trade":"Carpenter","punches":["08:40","20:02"]},{"name":"Satan Ram Ram","trade":"Helper","punches":["08:40","20:04"]},{"name":"Makabul Ansari","trade":"Carpenter","punches":["08:41","23:09"]},{"name":"Guddu Kharwar","trade":"Carpenter","punches":["08:41","23:10"]},{"name":"Ahamad Husen Husen","trade":"Mason","punches":["08:43"]},{"name":"Israfi Ali Ali","trade":"Helper","punches":["08:43"]},{"name":"Dhiraj","trade":"Helper","punches":["08:44"]},{"name":"Bulat Shahani Shahani","trade":"Mason","punches":["08:48"]}]},{"contractor":"OEC","count":11,"workers":[{"name":"Sanjaysinh Jadeja","trade":"Supervisor","punches":["08:40"]},{"name":"Pravinbhai Bokhani","trade":"Supervisor","punches":["08:49"]},{"name":"Kirankumar Karmur","trade":"Electrician","punches":["08:49","19:38"]},{"name":"Pradeep Kumar Yadav","trade":"Site Eng.","punches":["08:49","19:38"]},{"name":"Sudama Singh","trade":"Site Eng.","punches":["08:49","19:41"]},{"name":"Ritesh Kumar","trade":"Surveyor","punches":["08:50","19:39"]},{"name":"Rishi Rai","trade":"Safety Supervisor","punches":["08:51","19:39"]},{"name":"Sujeet Sahani","trade":"Helper","punches":["08:51","19:41"]},{"name":"Mohammad Khalik Ansari","trade":"Site Eng.","punches":["08:57"]},{"name":"Manish Kumar","trade":"Site Eng.","punches":["12:52"]},{"name":"Vishnu Shankar","trade":"Engineers","punches":["13:32"]}]},{"contractor":"VIJAY","count":5,"workers":[{"name":"Supal Ray","trade":"Fitter","punches":["08:42","20:09"]},{"name":"Asit Roy","trade":"Fitter","punches":["08:43","20:03"]},{"name":"Dhannjay Turi","trade":"Helper","punches":["08:44","20:02"]},{"name":"Bijay Roy","trade":"Helper","punches":["08:44","20:03"]},{"name":"Jiten Roy","trade":"Helper","punches":["19:58"]}]},{"contractor":"RAMVILASH","count":4,"workers":[{"name":"Ram Vilas","trade":"Fitter","punches":["08:39","17:09"]},{"name":"Aman Kumar","trade":"Helper","punches":["08:41","19:56"]},{"name":"Sumitkumar Varma","trade":"Helper","punches":["08:41","19:56"]},{"name":"Govind Kumar","trade":"Helper","punches":["08:42","19:58"]}]},{"contractor":"DRIVER","count":3,"workers":[{"name":"Bharatsinh Jethava","trade":"Driver","punches":["08:40"]},{"name":"Nilesh Karmur","trade":"Driver","punches":["09:48"]},{"name":"Devshi Lagariya","trade":"Driver","punches":["09:53"]}]}]},"03":{"date":"03/12/2026","day":"Thursday","total":64,"summary":[{"contractor":"DHARMENDRA","count":22},{"contractor":"DHARMENDRA PANDEY","count":22},{"contractor":"OEC","count":12},{"contractor":"DRIVER","count":3},{"contractor":"VIJAY","count":3},{"contractor":"KARUPA ENT.","count":1},{"contractor":"RAMVILASH","count":1}],"groups":[{"contractor":"DHARMENDRA","count":22,"workers":[{"name":"Lalit Mandal","trade":"Helper","punches":["08:42","19:54"]},{"name":"Abhay Kumar Mandal","trade":"Carpenter","punches":["08:43","23:01"]},{"name":"Lalit Mandal","trade":"Fitter","punches":["08:44","19:57"]},{"name":"Nitish Kumar","trade":"Carpenter","punches":["08:44","23:02"]},{"name":"Narendra Kumar Ravi","trade":"Carpenter","punches":["08:44","23:03"]},{"name":"Indra Kumar","trade":"Fitter","punches":["08:45","19:56"]},{"name":"Kanchan Kumar","trade":"Supervisor","punches":["08:45","19:59"]},{"name":"Arun Mandal","trade":"Carpenter","punches":["08:45","23:00"]},{"name":"Parmod Mandal","trade":"Helper","punches":["08:45","23:01"]},{"name":"Ramcharitra Mandal","trade":"Helper","punches":["08:46","19:56"]},{"name":"Chandan Kumar","trade":"Carpenter","punches":["08:46","19:58"]},{"name":"Surydev Turi","trade":"Fitter","punches":["08:46","19:59"]},{"name":"Haranu Turi","trade":"Helper","punches":["08:46","20:00"]},{"name":"Jagdish Oraon","trade":"Fitter","punches":["08:46","23:01"]},{"name":"Mamta Devi","trade":"Helper","punches":["08:47","17:59"]},{"name":"Khattar Mandal","trade":"Helper","punches":["08:47","19:55"]},{"name":"Goril Turi","trade":"Mason","punches":["08:47","19:56"]},{"name":"Santi Devi","trade":"Helper","punches":["08:48","17:59"]},{"name":"Rajeev Kumar","trade":"Helper","punches":["08:48","19:52"]},{"name":"Sunita Devi","trade":"Helper","punches":["08:49","17:56"]},{"name":"Manoj Kamat","trade":"Carpenter","punches":["08:49","20:01"]},{"name":"Anil Turi","trade":"Mason","punches":["19:57"]}]},{"contractor":"DHARMENDRA PANDEY","count":22,"workers":[{"name":"Israfi Ali Ali","trade":"Helper","punches":["02:38","08:48","19:56"]},{"name":"Ahamad Husen Husen","trade":"Mason","punches":["02:39","08:46","19:52"]},{"name":"Naresh","trade":"Mason","punches":["02:39","08:44","19:58"]},{"name":"Dhiraj","trade":"Helper","punches":["02:40","08:45","18:00"]},{"name":"Bulat Shahani Shahani","trade":"Mason","punches":["02:40","08:42","20:00"]},{"name":"Shriram","trade":"Mason","punches":["02:41","08:46","19:59"]},{"name":"Surendra Prasad","trade":"Carpenter","punches":["08:42","19:58"]},{"name":"Satan Ram Ram","trade":"Helper","punches":["08:43","19:58"]},{"name":"Fulamuhammd","trade":"Mason","punches":["08:43","19:59"]},{"name":"Makabul Ansari","trade":"Carpenter","punches":["08:43","19:59"]},{"name":"Mukesh Saini","trade":"Carpenter","punches":["08:44","19:58"]},{"name":"Awadhesh","trade":"Helper","punches":["18:32","19:57"]},{"name":"Raj Kumar","trade":"Helper","punches":["18:34","19:56"]},{"name":"Rahul","trade":"Helper","punches":["18:35","19:59"]},{"name":"Guddu Kharwar","trade":"Helper","punches":["18:39","19:58"]},{"name":"Sandip","trade":"Helper","punches":["18:42","19:56"]},{"name":"Chnkershr","trade":"Helper","punches":["18:44","19:59"]},{"name":"Subash","trade":"Helper","punches":["18:45","19:58"]},{"name":"Rakesh Kumar","trade":"Helper","punches":["18:49","19:53"]},{"name":"Sachin","trade":"Helper","punches":["18:52","19:58"]},{"name":"Priyanshu Tiwa","trade":"Helper","punches":["18:54","19:53"]},{"name":"Krishna","trade":"Supervisor","punches":["19:59"]}]},{"contractor":"OEC","count":12,"workers":[{"name":"Vishnu Shankar","trade":"Engineers","punches":["02:41"]},{"name":"Manish Kumar","trade":"Site Eng.","punches":["02:41","20:27","23:04"]},{"name":"Kirankumar Karmur","trade":"Electrician","punches":["08:42","19:39"]},{"name":"Pradeep Kumar Yadav","trade":"Site Eng.","punches":["08:55","20:27"]},{"name":"Sanjaysinh Jadeja","trade":"Supervisor","punches":["08:55","19:50","20:27"]},{"name":"Sujeet Sahani","trade":"Helper","punches":["08:56","19:37"]},{"name":"Ritesh Kumar","trade":"Surveyor","punches":["08:56","19:40"]},{"name":"Pravinbhai Bokhani","trade":"Supervisor","punches":["08:56","20:28"]},{"name":"Manjay Kumar Rajbhar","trade":"HR","punches":["13:42","20:28"]},{"name":"Sudama Singh","trade":"Site Eng.","punches":["13:47","19:40"]},{"name":"Mohammad Khalik Ansari","trade":"Site Eng.","punches":["19:37"]},{"name":"Rishi Rai","trade":"Safety Supervisor","punches":["19:39"]}]},{"contractor":"DRIVER","count":3,"workers":[{"name":"Bharatsinh Jethava","trade":"Driver","punches":["02:45","08:49","23:01"]},{"name":"Devshi Lagariya","trade":"Driver","punches":["09:58"]},{"name":"Nilesh Karmur","trade":"Driver","punches":["10:02"]}]},{"contractor":"VIJAY","count":3,"workers":[{"name":"Jiten Roy","trade":"Helper","punches":["02:45","19:49"]},{"name":"Karan Ray","trade":"Helper","punches":["10:27","19:52"]},{"name":"Sanjay Roy","trade":"Fitter","punches":["10:28","19:54"]}]},{"contractor":"KARUPA ENT.","count":1,"workers":[{"name":"Sachin","trade":"Helper","punches":["08:42","19:57"]}]},{"contractor":"RAMVILASH","count":1,"workers":[{"name":"Ram Vilas","trade":"Fitter","punches":["08:42","19:58"]}]}]},"04":{"date":"04/12/2026","day":"Friday","total":70,"summary":[{"contractor":"DHARMENDRA","count":23},{"contractor":"DHARMENDRA PANDEY","count":23},{"contractor":"OEC","count":13},{"contractor":"VIJAY","count":4},{"contractor":"DRIVER","count":3},{"contractor":"RAMVILASH","count":3},{"contractor":"KARUPA ENT.","count":1}],"groups":[{"contractor":"DHARMENDRA","count":23,"workers":[{"name":"Abhay Kumar Mandal","trade":"Carpenter","punches":["08:37","20:02"]},{"name":"Lalit Mandal","trade":"Fitter","punches":["08:37","23:07"]},{"name":"Nitish Kumar","trade":"Carpenter","punches":["08:38","20:02"]},{"name":"Ramcharitra Mandal","trade":"Helper","punches":["08:38","20:06"]},{"name":"Lalit Mandal","trade":"Helper","punches":["08:38","23:10"]},{"name":"Parmod Mandal","trade":"Helper","punches":["08:39","20:03"]},{"name":"Indra Kumar","trade":"Fitter","punches":["08:39","23:05"]},{"name":"Manoj Kamat","trade":"Carpenter","punches":["08:40","20:04"]},{"name":"Jaydeep Mandal","trade":"Fitter","punches":["08:40","23:05"]},{"name":"Chandan Kumar","trade":"Carpenter","punches":["08:40","23:08"]},{"name":"Goril Turi","trade":"Mason","punches":["08:40","23:09"]},{"name":"Narendra Kumar Ravi","trade":"Carpenter","punches":["08:40","23:11"]},{"name":"Kanchan Kumar","trade":"Supervisor","punches":["08:41","20:07"]},{"name":"Khattar Mandal","trade":"Helper","punches":["08:41","22:49"]},{"name":"Jagdish Oraon","trade":"Fitter","punches":["08:41","23:09"]},{"name":"Surydev Turi","trade":"Fitter","punches":["08:41","23:10"]},{"name":"Haranu Turi","trade":"Helper","punches":["08:42"]},{"name":"Santi Devi","trade":"Helper","punches":["08:42","17:55"]},{"name":"Anil Turi","trade":"Mason","punches":["08:42","20:03"]},{"name":"Sunita Devi","trade":"Helper","punches":["08:43","17:56"]},{"name":"Arun Mandal","trade":"Carpenter","punches":["09:05","20:02"]},{"name":"Mamta Devi","trade":"Helper","punches":["09:10","17:59"]},{"name":"Shankar Kumar","trade":"Fitter","punches":["09:21","21:20","23:08"]}]},{"contractor":"DHARMENDRA PANDEY","count":23,"workers":[{"name":"Makabul Ansari","trade":"Carpenter","punches":["08:36","20:01"]},{"name":"Bulat Shahani Shahani","trade":"Mason","punches":["08:37","20:01"]},{"name":"Mukesh Saini","trade":"Carpenter","punches":["08:37","20:01"]},{"name":"Naresh","trade":"Mason","punches":["08:37","20:02"]},{"name":"Awadhesh","trade":"Helper","punches":["08:38","20:00"]},{"name":"Subash","trade":"Helper","punches":["08:38","20:00"]},{"name":"Fulamuhammd","trade":"Mason","punches":["08:38","20:03"]},{"name":"Satan Ram Ram","trade":"Helper","punches":["08:38","20:04"]},{"name":"Chnkershr","trade":"Helper","punches":["08:39","19:59"]},{"name":"Guddu Kharwar","trade":"Helper","punches":["08:39","20:00"]},{"name":"Sachin","trade":"Helper","punches":["08:39","20:00"]},{"name":"Raj Kumar","trade":"Helper","punches":["08:39","20:01"]},{"name":"Rahul","trade":"Helper","punches":["08:39","23:10"]},{"name":"Shriram","trade":"Mason","punches":["08:39","23:10"]},{"name":"Sandip","trade":"Helper","punches":["08:40","20:00"]},{"name":"Guddu Kharwar","trade":"Carpenter","punches":["08:40","20:01"]},{"name":"Dhiraj","trade":"Helper","punches":["08:40","20:02"]},{"name":"Surendra Prasad","trade":"Carpenter","punches":["08:40","23:07"]},{"name":"Rakesh Kumar","trade":"Helper","punches":["08:40","23:10"]},{"name":"Priyanshu Tiwa","trade":"Helper","punches":["08:41","20:01"]},{"name":"Israfi Ali Ali","trade":"Helper","punches":["08:41","20:04"]},{"name":"Ahamad Husen Husen","trade":"Mason","punches":["08:42","20:03"]},{"name":"Krishna","trade":"Supervisor","punches":["08:43","20:01"]}]},{"contractor":"OEC","count":13,"workers":[{"name":"Kirankumar Karmur","trade":"Electrician","punches":["08:36","19:38"]},{"name":"Sudama Singh","trade":"Site Eng.","punches":["08:36","19:42"]},{"name":"Ritesh Kumar","trade":"Surveyor","punches":["08:36","19:43"]},{"name":"Pravinbhai Bokhani","trade":"Supervisor","punches":["08:36","20:26"]},{"name":"Sujeet Sahani","trade":"Helper","punches":["08:41","19:43"]},{"name":"Pradeep Kumar Yadav","trade":"Site Eng.","punches":["08:43"]},{"name":"Vimlesh Vishwakarma","trade":"Safety Supervisor","punches":["09:01","20:24"]},{"name":"Manjay Kumar Rajbhar","trade":"HR","punches":["09:16","20:26"]},{"name":"Vishnu Shankar","trade":"Engineers","punches":["09:17","20:24"]},{"name":"Praveen Kumar Singh","trade":"Site Incharge","punches":["09:18"]},{"name":"Mohammad Khalik Ansari","trade":"Site Eng.","punches":["09:18","19:43"]},{"name":"Rishi Rai","trade":"Safety Supervisor","punches":["10:00","19:43"]},{"name":"Manish Kumar","trade":"Site Eng.","punches":["13:23","23:16"]}]},{"contractor":"VIJAY","count":4,"workers":[{"name":"Jiten Roy","trade":"Helper","punches":["08:42","19:58"]},{"name":"Dhannjay Turi","trade":"Helper","punches":["08:43","20:03"]},{"name":"Karan Ray","trade":"Helper","punches":["09:21","20:02"]},{"name":"Sanjay Roy","trade":"Fitter","punches":["09:21","20:03"]}]},{"contractor":"DRIVER","count":3,"workers":[{"name":"Bharatsinh Jethava","trade":"Driver","punches":["08:36"]},{"name":"Nilesh Karmur","trade":"Driver","punches":["09:49"]},{"name":"Devshi Lagariya","trade":"Driver","punches":["09:59"]}]},{"contractor":"RAMVILASH","count":3,"workers":[{"name":"Ram Vilas","trade":"Fitter","punches":["08:36"]},{"name":"Aman Kumar","trade":"Helper","punches":["08:38","19:58"]},{"name":"Govind Kumar","trade":"Helper","punches":["08:38","19:59"]}]},{"contractor":"KARUPA ENT.","count":1,"workers":[{"name":"Sachin","trade":"Helper","punches":["08:39","20:01"]}]}]},"05":{"date":"05/12/2026","day":"Saturday","total":69,"summary":[{"contractor":"DHARMENDRA PANDEY","count":24},{"contractor":"DHARMENDRA","count":20},{"contractor":"OEC","count":12},{"contractor":"VIJAY","count":6},{"contractor":"DRIVER","count":3},{"contractor":"RAMVILASH","count":3},{"contractor":"KARUPA ENT.","count":1}],"groups":[{"contractor":"DHARMENDRA PANDEY","count":24,"workers":[{"name":"Bulat Shahani Shahani","trade":"Mason","punches":["08:39"]},{"name":"Fulamuhammd","trade":"Mason","punches":["08:39"]},{"name":"Guddu Kharwar","trade":"Helper","punches":["08:39"]},{"name":"Naresh","trade":"Mason","punches":["08:39"]},{"name":"Raj Kumar","trade":"Helper","punches":["08:39"]},{"name":"Subash","trade":"Helper","punches":["08:39"]},{"name":"Chnkershr","trade":"Helper","punches":["08:40"]},{"name":"Sachin","trade":"Helper","punches":["08:40"]},{"name":"Sandip","trade":"Helper","punches":["08:40"]},{"name":"Satan Ram Ram","trade":"Helper","punches":["08:40"]},{"name":"Shriram","trade":"Mason","punches":["08:40"]},{"name":"Guddu Kharwar","trade":"Carpenter","punches":["08:41"]},{"name":"Makabul Ansari","trade":"Carpenter","punches":["08:41"]},{"name":"Awadhesh","trade":"Helper","punches":["08:42"]},{"name":"Mukesh Saini","trade":"Carpenter","punches":["08:42"]},{"name":"Surendra Prasad","trade":"Carpenter","punches":["08:42"]},{"name":"Ahamad Husen Husen","trade":"Mason","punches":["08:43"]},{"name":"Dhiraj","trade":"Helper","punches":["08:43"]},{"name":"Israfi Ali Ali","trade":"Helper","punches":["08:43"]},{"name":"Priyanshu Tiwa","trade":"Helper","punches":["08:43"]},{"name":"Rakesh Kumar","trade":"Helper","punches":["08:43"]},{"name":"Krishna","trade":"Supervisor","punches":["08:44"]},{"name":"Rahul","trade":"Helper","punches":["08:59"]},{"name":"Prasant Panada","trade":"Helper","punches":["12:18"]}]},{"contractor":"DHARMENDRA","count":20,"workers":[{"name":"Kanchan Kumar","trade":"Supervisor","punches":["08:38"]},{"name":"Lalit Mandal","trade":"Fitter","punches":["08:40"]},{"name":"Lalit Mandal","trade":"Helper","punches":["08:40"]},{"name":"Narendra Kumar Ravi","trade":"Carpenter","punches":["08:40"]},{"name":"Ramcharitra Mandal","trade":"Helper","punches":["08:40"]},{"name":"Abhay Kumar Mandal","trade":"Carpenter","punches":["08:41"]},{"name":"Chandan Kumar","trade":"Carpenter","punches":["08:41"]},{"name":"Arun Mandal","trade":"Carpenter","punches":["08:42"]},{"name":"Indra Kumar","trade":"Fitter","punches":["08:42"]},{"name":"Khattar Mandal","trade":"Helper","punches":["08:42"]},{"name":"Manoj Kamat","trade":"Carpenter","punches":["08:42"]},{"name":"Jaydeep Mandal","trade":"Fitter","punches":["08:43"]},{"name":"Parmod Mandal","trade":"Helper","punches":["08:43"]},{"name":"Mamta Devi","trade":"Helper","punches":["08:44"]},{"name":"Santi Devi","trade":"Helper","punches":["08:44"]},{"name":"Sunita Devi","trade":"Helper","punches":["08:44"]},{"name":"Haranu Turi","trade":"Helper","punches":["08:45"]},{"name":"Jagdish Oraon","trade":"Fitter","punches":["08:59"]},{"name":"Goril Turi","trade":"Mason","punches":["09:01"]},{"name":"Anil Turi","trade":"Mason","punches":["09:02"]}]},{"contractor":"OEC","count":12,"workers":[{"name":"Rishi Rai","trade":"Safety Supervisor","punches":["08:25"]},{"name":"Pravinbhai Bokhani","trade":"Supervisor","punches":["08:26"]},{"name":"Ritesh Kumar","trade":"Surveyor","punches":["08:26"]},{"name":"Sanjaysinh Jadeja","trade":"Supervisor","punches":["08:26"]},{"name":"Sudama Singh","trade":"Site Eng.","punches":["08:26"]},{"name":"Sujeet Sahani","trade":"Helper","punches":["08:27"]},{"name":"Pradeep Kumar Yadav","trade":"Site Eng.","punches":["08:28"]},{"name":"Kirankumar Karmur","trade":"Electrician","punches":["08:59"]},{"name":"Manjay Kumar Rajbhar","trade":"HR","punches":["09:08"]},{"name":"Mohammad Khalik Ansari","trade":"Site Eng.","punches":["09:08"]},{"name":"Vishnu Shankar","trade":"Engineers","punches":["09:08"]},{"name":"Manish Kumar","trade":"Site Eng.","punches":["13:26"]}]},{"contractor":"VIJAY","count":6,"workers":[{"name":"Jiten Roy","trade":"Helper","punches":["08:43"]},{"name":"Supal Ray","trade":"Fitter","punches":["08:59"]},{"name":"Bijay Roy","trade":"Helper","punches":["09:00"]},{"name":"Asit Roy","trade":"Fitter","punches":["09:01"]},{"name":"Karan Ray","trade":"Helper","punches":["09:22"]},{"name":"Sanjay Roy","trade":"Fitter","punches":["09:22"]}]},{"contractor":"DRIVER","count":3,"workers":[{"name":"Bharatsinh Jethava","trade":"Driver","punches":["08:38"]},{"name":"Nilesh Karmur","trade":"Driver","punches":["10:02"]},{"name":"Devshi Lagariya","trade":"Driver","punches":["10:15"]}]},{"contractor":"RAMVILASH","count":3,"workers":[{"name":"Ram Vilas","trade":"Fitter","punches":["08:38"]},{"name":"Govind Kumar","trade":"Helper","punches":["08:41"]},{"name":"Sumitkumar Varma","trade":"Helper","punches":["08:42"]}]},{"contractor":"KARUPA ENT.","count":1,"workers":[{"name":"Sachin","trade":"Helper","punches":["08:40"]}]}]}}};
+
+let activeMonth = "2026-12";
+
+function getInitialDateForMonth(m) {
+  const keys = Object.keys(DB[m] || {}).sort();
+  if (!keys.length) return "";
+  const now = new Date();
+  const y = String(now.getFullYear());
+  const mo = String(now.getMonth() + 1).padStart(2, "0");
+  const da = String(now.getDate()).padStart(2, "0");
+  if (m === `${y}-${mo}` && keys.includes(da)) {
+    return da;
+  }
+  return keys[keys.length - 1];
+}
+
+let activeDate = getInitialDateForMonth(activeMonth);
+
+function cleanLabel(c) {
+  if (c === "OEC") return "OEC";
+  if (c === "KARUPA ENT.") return "Karupa Ent.";
+  if (c === "UNASSIGNED") return "Unassigned";
+  return c.toLowerCase().replace(/\b\w/g, ch => ch.toUpperCase());
+}
+
+function renderTabs() {
+  const map = DB[activeMonth] || {};
+  const keys = Object.keys(map).sort();
+  if (!keys.length) {
+    document.getElementById("dateTabs").innerHTML = "";
+    return;
+  }
+  if (!map[activeDate]) activeDate = getInitialDateForMonth(activeMonth);
+  const tabsEl = document.getElementById("dateTabs");
+  tabsEl.innerHTML = keys.map(k => {
+    const d = map[k];
+    const sel = k === activeDate ? " active" : "";
+    const monthNumber = activeMonth.split("-")[1];
+    return `<button class="tab${sel}" type="button" onclick="setDate('${k}')">${k}/${monthNumber} (${d.day.slice(0,3)})</button>`;
+  }).join("");
+  const activeBtn = tabsEl.querySelector(".tab.active");
+  if (activeBtn) {
+    activeBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  }
+}
+
+function setDate(k) {
+  activeDate = k;
+  renderTabs();
+  renderView();
+}
+
+function onMonthChange() {
+  activeMonth = document.getElementById("monthDd").value;
+  activeDate = getInitialDateForMonth(activeMonth);
+  renderTabs();
+  renderView();
+}
+
+function renderView() {
+  const data = (DB[activeMonth] && DB[activeMonth][activeDate]) || null;
+  const target = document.getElementById("dlrBody");
+  if (!data) {
+    target.innerHTML = "<p>No records for selected date.</p>";
+    return;
+  }
+
+  const pills = data.summary.map(item =>
+    `<div class="stat-pill"><span class="stat-label">${cleanLabel(item.contractor)}</span><span class="stat-num">${item.count}</span></div>`
+  ).join("");
+
+  const sections = data.groups.map(grp => {
+    const rows = grp.workers.map((w, i) => {
+      const chips = w.punches.map(t => `<span class="time-chip">${t}</span>`).join("");
+      return `<tr><td style="width:40px;color:#64748b;">${i + 1}</td><td><strong>${w.name}</strong></td><td style="color:#475569;">${w.trade}</td><td>${chips}</td></tr>`;
+    }).join("");
+    return `<details><summary><span>${grp.contractor}</span><span class="count-badge">${grp.count}</span></summary><div class="tbl-wrap"><table><thead><tr><th>#</th><th>Worker</th><th>Trade</th><th>Punches</th></tr></thead><tbody>${rows}</tbody></table></div></details>`;
+  }).join("");
+
+  target.innerHTML = `<div class="summary-panel"><div class="summary-top"><div class="summary-total">Total Punched (${data.date}): ${data.total}</div><div class="summary-day">${data.day}</div></div><div class="stat-grid">${pills}</div></div>${sections}`;
+}
+
+function copyWa() {
+  const data = (DB[activeMonth] && DB[activeMonth][activeDate]) || null;
+  if (!data) return;
+  const out = [
+    "*DAILY LABOUR REPORT (DLR)*",
+    "*Establishment:* ON ENGINEERS & CONSTRUCTION (OEC)",
+    `*Date:* ${data.date} (${data.day})`,
+    "",
+    `*Total Punched:* ${data.total}`
+  ];
+  data.summary.forEach(s => out.push(`• ${cleanLabel(s.contractor)}: ${s.count}`));
+  out.push("");
+  data.groups.forEach(g => {
+    out.push(`*${g.contractor} (${g.count})*`);
+    g.workers.forEach(w => out.push(`- ${w.name} (${w.trade}) - ${w.punches.join(", ")}`));
+    out.push("");
+  });
+  const txt = out.join("\n").trim();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(showToast).catch(() => copyFallback(txt));
+  } else {
+    copyFallback(txt);
+  }
+}
+
+function copyFallback(txt) {
+  const ta = document.createElement("textarea");
+  ta.value = txt;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand("copy");
+  document.body.removeChild(ta);
+  showToast();
+}
+
+function showToast() {
+  const t = document.getElementById("toast");
+  t.style.display = "block";
+  setTimeout(() => { t.style.display = "none"; }, 2200);
+}
+
+renderTabs();
+renderView();
+</script>
+</body>
+</html>
