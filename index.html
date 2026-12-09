@@ -119,6 +119,47 @@
     .foot{padding:14px 12px 20px}
     .toast{left:10px;right:10px;bottom:10px;text-align:center}
   }
+
+  .wk{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:16px;box-shadow:var(--sh)}
+  .wk-h{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .wk-in{display:flex;gap:8px;flex-wrap:wrap}
+  .wk-in input{flex:1 1 220px;font-family:inherit;font-size:14px;padding:11px 14px;border:1px solid #cfd8e6;border-radius:12px;outline:none}
+  .wk-in input:focus{border-color:var(--sky);box-shadow:0 0 0 3px var(--skys)}
+  .wk-in button,.wk-in select{font-family:inherit;font-size:12.5px;font-weight:700;padding:11px 14px;border-radius:12px;border:1px solid #cfd8e6;background:#f7f9fd;cursor:pointer}
+  .wk-res{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+  .wk-item{text-align:left;font-family:inherit;border:1px solid var(--line);background:#fbfcfe;border-radius:12px;padding:9px 13px;cursor:pointer;font-size:13px;display:flex;justify-content:space-between;gap:8px}
+  .wk-item:hover{background:#f0f9ff;border-color:#bae6fd}
+  .wk-item small{color:var(--muted);font-weight:600}
+  .wk-card{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+  .wk-name{font-size:17px;font-weight:800;letter-spacing:-.02em}
+  .wk-sub{font-size:12px;color:var(--muted);margin:2px 0 12px}
+  .st-p{--c:var(--ok);--s:var(--oks)}.st-n{--c:var(--nig);--s:var(--nigs)}.st-a{--c:var(--abs);--s:var(--abss)}
+  .pdf-btn{font-family:inherit;background:linear-gradient(135deg,#f6c445,#e8a91a);color:#1d1500;border:0;border-radius:12px;padding:10px 18px;font-size:12.5px;font-weight:800;cursor:pointer;box-shadow:0 8px 18px rgba(232,169,26,.35)}
+
+  /* ---- polished tabs ---- */
+  .nav-controls{gap:12px;align-items:stretch}
+  .month-dd{appearance:none;-webkit-appearance:none;padding:12px 38px 12px 16px;font-size:13.5px;letter-spacing:.02em;border-radius:14px;background:rgba(255,255,255,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center;box-shadow:0 6px 16px rgba(0,0,0,.18);transition:background-color .15s,border-color .15s}
+  .month-dd:hover,.month-dd:focus{background-color:rgba(255,255,255,.22);border-color:rgba(255,255,255,.55)}
+  .tabs{gap:8px;padding:6px 14px 10px;margin:-6px -4px -10px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 22px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 22px),transparent 100%)}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{position:relative;flex:0 0 auto;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:58px;padding:9px 10px 8px;border-radius:16px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05));color:#dbe5f2;line-height:1.1;box-shadow:inset 0 1px 0 rgba(255,255,255,.12);transition:transform .18s,background .18s,box-shadow .18s,border-color .18s}
+  .tab .tb-w{font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+  .tab .tb-d{font-size:20px;font-weight:800;letter-spacing:-.03em;color:#fff;margin:1px 0}
+  .tab .tb-m{font-size:9.5px;font-weight:600;opacity:.65;letter-spacing:.06em}
+  .tab:hover{transform:translateY(-3px);background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.1));border-color:rgba(255,255,255,.4)}
+  .tab.sun .tb-w{color:#ffb4c0;opacity:1}
+  .tab.sun .tb-d{color:#ffd6dc}
+  .tab.today::after{content:"";position:absolute;top:6px;right:7px;width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.25)}
+  .tab.active{background:linear-gradient(160deg,#fbd25e,#e8a91a);border-color:transparent;color:#2b1d00;transform:translateY(-2px) scale(1.04);box-shadow:0 12px 24px rgba(232,169,26,.5),inset 0 1px 0 rgba(255,255,255,.55)}
+  .tab.active .tb-w,.tab.active .tb-m{color:#5a3d00;opacity:.85}
+  .tab.active .tb-d{color:#1d1500}
+  .tab.active.sun .tb-w{color:#9f1239}
+  @media (max-width:700px){
+    .tabs{margin:0 -14px;padding:6px 14px 10px}
+    .tab{min-width:54px;padding:8px 8px 7px;border-radius:14px}
+    .tab .tb-d{font-size:18px}
+    .tab{font-size:inherit}
+  }
 </style>
 </head>
 <body>
@@ -147,6 +188,7 @@
       <span class="meta-line">Summary first &bull; Click contractor to expand</span>
       <button class="wa-btn" type="button" onclick="copyWa()">Copy WhatsApp DLR</button>
     </div>
+    <div class="wk"><div class="wk-h">Worker search &mdash; days present at site</div><div class="wk-in"><input id="wkQ" type="search" placeholder="Type worker name..." autocomplete="off" oninput="wkSearch(this.value)" onkeydown="if(event.key==='Enter')wkPick(0)"><select id="wkM" onchange="wkMonthChange()"></select><button type="button" onclick="wkClear()">Clear</button></div><div class="wk-res" id="wkRes"></div><div id="wkPanel"></div></div>
     <div id="dlrBody"></div>
   </div>
   <div class="foot"><b>ON ENGINEERS &amp; CONSTRUCTION</b> &bull; Daily Labour Report &bull; Prepared from biometric punch records</div>
@@ -226,7 +268,9 @@ function renderTabs() {
     const d = map[k];
     const sel = k === activeDate ? " active" : "";
     const monthNumber = activeMonth.split("-")[1];
-    return `<button class="tab${sel}" type="button" onclick="setDate('${k}')">${k}/${monthNumber} (${d.day.slice(0,3)})</button>`;
+    const MN = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+monthNumber - 1];
+    const n = new Date(), isToday = activeMonth === (n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0")) && k === String(n.getDate()).padStart(2, "0");
+    return `<button class="tab${sel}${d.day === "Sunday" ? " sun" : ""}${isToday ? " today" : ""}" type="button" onclick="setDate('${k}')"><span class="tb-w">${d.day.slice(0,3)}</span><span class="tb-d">${k}</span><span class="tb-m">${MN}</span></button>`;
   }).join("");
   const activeBtn = tabsEl.querySelector(".tab.active");
   if (activeBtn) {
@@ -452,6 +496,151 @@ function showToast() {
   setTimeout(() => { t.style.display = "none"; }, 2200);
 }
 
+
+// ---------- Worker search: days present in a month ----------
+let wkLast = null, wkSel = null, wkMonth = "2026-12", wkList = [], wkIdx = null;
+function wkIndex() {
+  if (wkIdx) return wkIdx;
+  const map = {};
+  ALLDATES.forEach(x => DB[x.m][x.d].groups.forEach(g => g.workers.forEach(w => {
+    const k = w.name + "|" + w.trade;
+    const o = map[k] || (map[k] = { name: w.name, trade: w.trade });
+    o.contractor = g.contractor;
+  })));
+  wkIdx = Object.keys(map).map(k => map[k]).sort((a, b) => a.name.localeCompare(b.name));
+  return wkIdx;
+}
+function wkInitMonths() {
+  const sel = document.getElementById("wkM");
+  const names = { "01":"Jan","02":"Feb","03":"Mar","04":"Apr","05":"May","06":"Jun","07":"Jul","08":"Aug","09":"Sep","10":"Oct","11":"Nov","12":"Dec" };
+  sel.innerHTML = Object.keys(DB).sort().reverse().map(m => `<option value="${m}"${m === wkMonth ? " selected" : ""}>${names[m.split("-")[1]]} ${m.split("-")[0]}</option>`).join("");
+}
+function wkSearch(q) {
+  q = q.trim().toLowerCase();
+  const box = document.getElementById("wkRes");
+  if (!q) { wkList = []; box.innerHTML = ""; return; }
+  const parts = q.split(/\s+/);
+  wkList = wkIndex().filter(o => { const n = o.name.toLowerCase(); return parts.every(p => n.includes(p)); }).slice(0, 12);
+  box.innerHTML = wkList.length
+    ? wkList.map((o, i) => `<button type="button" class="wk-item" onclick="wkPick(${i})"><span><strong>${o.name}</strong></span><small>${o.trade} &middot; ${cleanLabel(o.contractor)}</small></button>`).join("")
+    : '<div class="meta-line">No worker found with that name.</div>';
+}
+function wkPick(i) {
+  if (!wkList[i]) return;
+  wkSel = wkList[i];
+  document.getElementById("wkRes").innerHTML = "";
+  document.getElementById("wkQ").value = wkSel.name;
+  wkList = [];
+  wkRender();
+}
+function wkClear() {
+  wkSel = null; wkList = [];
+  document.getElementById("wkQ").value = "";
+  document.getElementById("wkRes").innerHTML = "";
+  document.getElementById("wkPanel").innerHTML = "";
+}
+function wkMonthChange() { wkMonth = document.getElementById("wkM").value; if (wkSel) wkRender(); }
+function wkRender() {
+  const sc = DAY_CUT, ss = DAY_START;
+  const rows = [];
+  Object.keys(DB[wkMonth] || {}).sort().forEach(d => {
+    const data = DB[wkMonth][d];
+    dayCutoff(data);
+    let rec = null;
+    data.groups.forEach(g => g.workers.forEach(w => { if (w.name === wkSel.name && w.trade === wkSel.trade) rec = { w: w, night: isNight(w) }; }));
+    rows.push({ d: d, date: data.date, day: data.day, rec: rec });
+  });
+  DAY_CUT = sc; DAY_START = ss;
+  const pres = rows.filter(r => r.rec && !r.rec.night).length;
+  const nig = rows.filter(r => r.rec && r.rec.night).length;
+  const abs = rows.length - pres - nig;
+  const body = rows.map(r => {
+    let tag, punches = "";
+    if (!r.rec) tag = '<span class="tag st-a">Not punched</span>';
+    else if (r.rec.night) { tag = '<span class="tag st-n">Night OT carry-over</span>'; }
+    else tag = '<span class="tag st-p">Present</span>';
+    if (r.rec) punches = r.rec.w.manual ? '<span class="tag" style="--c:#a16207;--s:#fef3c7">Manual</span>' : r.rec.w.punches.map(t => `<span class="time-chip${r.rec.night ? " early" : ""}">${t}</span>`).join("");
+    return `<tr><td>${r.date}</td><td>${r.day.slice(0, 3)}</td><td>${tag}</td><td>${punches}</td></tr>`;
+  }).join("");
+  const mTxt = document.getElementById("wkM").selectedOptions[0].textContent;
+  wkLast = { sel: wkSel, rows: rows, pres: pres, nig: nig, abs: abs, mTxt: mTxt };
+  document.getElementById("wkPanel").innerHTML = `<div class="wk-card"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap"><div class="wk-name">${wkSel.name}</div><button type="button" class="pdf-btn" onclick="wkExport()">Export PDF</button></div><div class="wk-sub">${wkSel.trade} &middot; ${cleanLabel(wkSel.contractor)} &middot; ${mTxt}</div>` +
+    `<div class="avail-row">` +
+    kpi("k-ok", "ok", pres, "Days present", "of " + rows.length + " days recorded") +
+    kpi("k-nig", "nig", nig, "Night OT only", "carry-over days") +
+    kpi("k-abs", "abs", abs, "Days not punched", "no record") + `</div>` +
+    `<div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Day</th><th>Status</th><th>Punches</th></tr></thead><tbody>${body}</tbody></table></div></div>`;
+}
+
+// ---------- Export selected worker's report as a PDF (no external library) ----------
+function pdfEsc(s) { return String(s).replace(/[^\x20-\x7E]/g, "?").replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)"); }
+function wkPdfString() {
+  const L = wkLast, W = 595, H = 842, M = 40, INK = [0.06, 0.09, 0.16];
+  const pages = []; let c = [], y = 0;
+  const t = (x, yy, str, sz, b, col) => `BT /${b ? "F2" : "F1"} ${sz} Tf ${(col || INK).join(" ")} rg 1 0 0 1 ${x} ${yy} Tm (${pdfEsc(str)}) Tj ET`;
+  const T = (x, yy, str, sz, b, col) => c.push(t(x, yy, str, sz, b, col));
+  const R = (x, yy, w, h, col) => c.push(`${col.join(" ")} rg ${x} ${yy} ${w} ${h} re f`);
+  const head = () => { R(M, y - 5, W - 2 * M, 19, [0.9, 0.92, 0.96]); T(M + 6, y, "Date", 9, 1); T(125, y, "Day", 9, 1); T(175, y, "Status", 9, 1); T(320, y, "Punches", 9, 1); y -= 22; };
+  const GREEN = [0.02, 0.59, 0.41], PURPLE = [0.49, 0.23, 0.93], RED = [0.88, 0.11, 0.28];
+
+  R(0, H - 70, W, 70, [0.04, 0.09, 0.15]); R(0, H - 73, W, 3, [0.91, 0.66, 0.1]);
+  T(M, H - 32, "ON ENGINEERS & CONSTRUCTION", 16, 1, [1, 1, 1]);
+  T(M, H - 52, "Worker Attendance Report - Jamnagar Site", 10, 0, [0.78, 0.83, 0.9]);
+  y = H - 105;
+  T(M, y, L.sel.name, 17, 1); y -= 18;
+  T(M, y, "Trade: " + L.sel.trade + "   |   Contractor: " + cleanLabel(L.sel.contractor), 10, 0, [0.35, 0.42, 0.52]); y -= 14;
+  const now = new Date();
+  T(M, y, "Period: " + L.mTxt + "   |   Generated: " + String(now.getDate()).padStart(2, "0") + "/" + String(now.getMonth() + 1).padStart(2, "0") + "/" + now.getFullYear(), 10, 0, [0.35, 0.42, 0.52]); y -= 30;
+  [[L.pres, "DAYS PRESENT (of " + L.rows.length + " days recorded)", GREEN], [L.nig, "NIGHT OT ONLY (carry-over days)", PURPLE], [L.abs, "DAYS NOT PUNCHED", RED]].forEach((k, i) => {
+    const x = M + i * 175;
+    R(x, y - 40, 165, 48, [0.97, 0.98, 1]); R(x, y - 40, 4, 48, k[2]);
+    T(x + 14, y - 14, String(k[0]), 20, 1, k[2]); T(x + 14, y - 32, k[1], 7, 1, [0.35, 0.42, 0.52]);
+  });
+  y -= 70; head();
+
+  L.rows.forEach((r, idx) => {
+    let st = "Not punched", col = RED, pun = "";
+    if (r.rec) { st = r.rec.night ? "Night OT carry-over" : "Present"; col = r.rec.night ? PURPLE : GREEN; pun = r.rec.w.manual ? "Manual" : r.rec.w.punches.join(", "); }
+    const lines = []; const parts = pun ? pun.split(", ") : [];
+    for (let i = 0; i < parts.length; i += 8) lines.push(parts.slice(i, i + 8).join(", "));
+    if (!lines.length) lines.push("-");
+    const rh = lines.length * 12 + 6;
+    if (y - rh < 60) { pages.push(c.join("\n")); c = []; y = H - M; head(); }
+    if (idx % 2) R(M, y - rh + 16, W - 2 * M, rh, [0.98, 0.98, 1]);
+    T(M + 6, y, r.date, 9, 0); T(125, y, r.day.slice(0, 3), 9, 0); T(175, y, st, 9, 1, col);
+    lines.forEach((ln, i) => T(320, y - i * 12, ln, 9, 0));
+    y -= rh;
+  });
+  pages.push(c.join("\n"));
+  const n = pages.length;
+  for (let i = 0; i < n; i++) pages[i] += "\n" + t(M, 24, "ON ENGINEERS & CONSTRUCTION - prepared from biometric punch records", 8, 0, [0.4, 0.45, 0.55]) + "\n" + t(W - M - 50, 24, "Page " + (i + 1) + " of " + n, 8, 0, [0.4, 0.45, 0.55]);
+
+  const objs = ["<< /Type /Catalog /Pages 2 0 R >>",
+    `<< /Type /Pages /Kids [${pages.map((_, i) => (5 + i * 2) + " 0 R").join(" ")}] /Count ${n} >>`,
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>"];
+  pages.forEach((p, i) => {
+    objs.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${6 + i * 2} 0 R >>`);
+    objs.push(`<< /Length ${p.length} >>\nstream\n${p}\nendstream`);
+  });
+  let out = "%PDF-1.4\n"; const off = [];
+  objs.forEach((o, i) => { off.push(out.length); out += `${i + 1} 0 obj\n${o}\nendobj\n`; });
+  const xr = out.length;
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + off.map(o => String(o).padStart(10, "0") + " 00000 n \n").join("") + `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`;
+  return out;
+}
+function wkExport() {
+  if (!wkLast) return;
+  const str = wkPdfString(), bytes = new Uint8Array(str.length);
+  for (let i = 0; i < str.length; i++) bytes[i] = str.charCodeAt(i) & 255;
+  const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = (wkLast.sel.name + " " + wkLast.mTxt).replace(/[^A-Za-z0-9]+/g, "_") + ".pdf";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+wkInitMonths();
 renderTabs();
 renderView();
 </script>
