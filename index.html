@@ -62,11 +62,15 @@
   .track{border-width:1.5px}
   .track>summary{color:var(--c);background:var(--s)}
   .track .count-badge{background:var(--c)}
-  .t-abs{--c:var(--abs);--s:#fff1f3;border-color:#fbc6d0}.t-out{--c:var(--mis);--s:#fff6ed;border-color:#fed7aa}.t-in{--c:var(--sky);--s:#f0f9ff;border-color:#bae6fd}
+  .t-can{--c:#475569;--s:#f1f5f9;border-color:#cbd5e1}.t-abs{--c:var(--abs);--s:#fff1f3;border-color:#fbc6d0}.t-out{--c:var(--mis);--s:#fff6ed;border-color:#fed7aa}.t-in{--c:var(--sky);--s:#f0f9ff;border-color:#bae6fd}
   .k-sky{--c:var(--sky);--s:var(--skys)}
   .kpi.click{cursor:pointer;transition:transform .15s,box-shadow .15s}.kpi.click:hover{transform:translateY(-2px);box-shadow:var(--sh)}
   .note{padding:11px 18px;font-size:12px;color:var(--muted);background:#fff;border-bottom:1px solid var(--line)}
   .track-clear{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 18px;border:1px solid var(--line);border-radius:16px;margin-bottom:10px;background:#fbfcfe;font-size:13px;font-weight:700;color:var(--muted)}
+  .tag.act{font-size:11px;padding:3px 10px;white-space:normal;line-height:1.3}
+  .sub{margin-top:2px;font-size:11px;color:var(--muted);font-weight:500}
+  .c-red{--c:#b42318;--s:#fee4e2}.c-orange{--c:#c2410c;--s:#ffedd5}.c-amber{--c:#a16207;--s:#fef3c7}
+  .pend{margin-top:5px;font-size:10.5px;font-weight:600;color:var(--mis);line-height:1.3}
   .tbl-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;min-width:0}
   table{width:100%;border-collapse:collapse;font-size:12.5px}
   th{text-align:left;padding:10px 16px;background:#f8fafd;color:#64748b;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--line)}
@@ -98,14 +102,16 @@
     .wa-btn{width:100%;min-height:42px}
     .summary-panel{padding:12px;border-radius:18px}
     .summary-top{flex-direction:column;align-items:flex-start;gap:6px}
-    .avail-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-    .kpi{padding:12px;border-radius:14px}.kpi .n{font-size:27px}.kpi .l{font-size:9.5px}
+    .avail-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+    .kpi{padding:10px 9px;border-radius:14px}.kpi .ic{width:28px;height:28px;margin-bottom:8px}.kpi .n{font-size:26px}.kpi .l{font-size:9px;letter-spacing:.04em}.kpi .s{font-size:9px}
     .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
     .stat-pill{padding:8px 10px;font-size:11px}
     summary{padding:12px 13px;font-size:12px}
     table{table-layout:fixed;font-size:11px}
     th{padding:7px 5px;font-size:9.5px}
     td{padding:8px 5px;overflow-wrap:anywhere;vertical-align:top}
+    .tbl-wrap.wide table{table-layout:auto;min-width:600px}
+    .tbl-wrap.wide td,.tbl-wrap.wide th{white-space:normal}
     .tbl-wrap:not(.tr) th:first-child,.tbl-wrap:not(.tr) td:first-child{width:26px!important}
     .tbl-wrap:not(.tr) th:nth-child(2),.tbl-wrap:not(.tr) td:nth-child(2){width:34%}
     .tbl-wrap:not(.tr) th:nth-child(3),.tbl-wrap:not(.tr) td:nth-child(3){width:25%}
@@ -261,6 +267,8 @@ const IC = {
   nig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
   tot: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>'
 };
+const REG = [{"name":"Pintu Chauhan","trade":"Store Keeper","contractor":"OEC","joined":"2026-08-23","status":"ACTIVE","pend":""},{"name":"Manjay Kumar Rajbhar","trade":"Hr","contractor":"OEC","joined":"2026-08-23","status":"ACTIVE","pend":""},{"name":"Mukesh Kumar","trade":"Helper","contractor":"VIJAY","joined":"2026-08-22","status":"ACTIVE","pend":""},{"name":"Bijay Roy","trade":"Helper","contractor":"VIJAY","joined":"2026-08-22","status":"ACTIVE","pend":""},{"name":"Abhishek Kumar","trade":"Operator","contractor":"DRIVER","joined":"2026-08-26","status":"ACTIVE","pend":""},{"name":"Nilesh Karmur","trade":"Driver","contractor":"DRIVER","joined":"2026-08-26","status":"ACTIVE","pend":""},{"name":"Raj Kumar Rai","trade":"Fitter","contractor":"VIJAY","joined":"2026-08-25","status":"ACTIVE","pend":""},{"name":"Devshi Lagariya","trade":"Driver","contractor":"DRIVER","joined":"2026-08-26","status":"ACTIVE","pend":""},{"name":"Prabhunath Chauhan","trade":"Driver","contractor":"OEC","joined":"2026-08-26","status":"ACTIVE","pend":""},{"name":"Shash Vind","trade":"Site Eng.","contractor":"OEC","joined":"2026-08-29","status":"ACTIVE","pend":""},{"name":"Kirankumar Karmur","trade":"Electrician","contractor":"OEC","joined":"2026-09-01","status":"ACTIVE","pend":""},{"name":"Ritesh Kumar","trade":"Surveyor","contractor":"OEC","joined":"2026-09-01","status":"ACTIVE","pend":""},{"name":"Bharatsinh Jethava","trade":"Driver","contractor":"DRIVER","joined":"2026-09-01","status":"ACTIVE","pend":""},{"name":"Manish Kumar","trade":"Site Eng.","contractor":"OEC","joined":"2026-09-03","status":"ACTIVE","pend":""},{"name":"Rishi Rai","trade":"Safety Supervisor","contractor":"OEC","joined":"2026-09-09","status":"ACTIVE","pend":""},{"name":"Asit Roy","trade":"Fitter","contractor":"VIJAY","joined":"2026-09-10","status":"ACTIVE","pend":""},{"name":"Manoj Kumar Saha","trade":"Helper","contractor":"VIJAY","joined":"2026-09-10","status":"ACTIVE","pend":""},{"name":"Jiten Roy","trade":"Helper","contractor":"VIJAY","joined":"2026-09-10","status":"ACTIVE","pend":""},{"name":"Shankar Kumar","trade":"Fitter","contractor":"DHARMENDRA","joined":"2026-09-13","status":"ACTIVE","pend":""},{"name":"Ramcharitra Mandal","trade":"Helper","contractor":"DHARMENDRA","joined":"2026-09-13","status":"ACTIVE","pend":""},{"name":"Indra Kumar","trade":"Fitter","contractor":"DHARMENDRA","joined":"2026-09-13","status":"ACTIVE","pend":""},{"name":"Supal Ray","trade":"Fitter","contractor":"VIJAY","joined":"2026-09-11","status":"ACTIVE","pend":""},{"name":"Karan Ray","trade":"Helper","contractor":"VIJAY","joined":"2026-09-11","status":"ACTIVE","pend":""},{"name":"Sukesh Oraon","trade":"Helper","contractor":"DHARMENDRA","joined":"2026-09-14","status":"PENDING","pend":"Father name, Mobile, UAN, Aadhaar invalid, Bank A/c invalid, IFSC"},{"name":"Pradeep Kumar Yadav","trade":"Site Eng.","contractor":"OEC","joined":"2026-09-15","status":"ACTIVE","pend":""},{"name":"Sanjaysinh Jadeja","trade":"Supervisor","contractor":"OEC","joined":"2026-09-17","status":"ACTIVE","pend":""},{"name":"Harvendra Singh","trade":"Site Eng.","contractor":"OEC","joined":"2026-09-15","status":"ACTIVE","pend":""},{"name":"Mahavirsinh Sodha","trade":"Site Incharge","contractor":"OEC","joined":"2026-09-20","status":"ACTIVE","pend":"UAN, Aadhaar, Bank A/c, IFSC"},{"name":"Anil Turi","trade":"Mason","contractor":"DHARMENDRA","joined":"2026-09-20","status":"ACTIVE","pend":""},{"name":"Sunita Devi","trade":"Helper","contractor":"DHARMENDRA","joined":"2026-09-19","status":"ACTIVE","pend":""},{"name":"Goril Turi","trade":"Mason","contractor":"DHARMENDRA","joined":"2026-09-20","status":"ACTIVE","pend":""},{"name":"Santi Devi","trade":"Helper","contractor":"DHARMENDRA","joined":"2026-09-19","status":"ACTIVE","pend":""},{"name":"Mamta Devi","trade":"Helper","contractor":"DHARMENDRA","joined":"2026-09-19","status":"ACTIVE","pend":""},{"name":"Haranu Turi","trade":"Helper","contractor":"DHARMENDRA","joined":"2026-09-19","status":"ACTIVE","pend":""},{"name":"Narendrasinh Jadeja","trade":"Driver","contractor":"DRIVER","joined":"2026-09-20","status":"ACTIVE","pend":""},{"name":"Pravinbhai Bokhani","trade":"Supervisor","contractor":"OEC","joined":"2026-09-22","status":"ACTIVE","pend":""},{"name":"Sourav Paul","trade":"Supervisor","contractor":"SUBENDU","joined":"2026-09-22","status":"ACTIVE","pend":""},{"name":"Mohammad Khalik Ansari","trade":"Site Eng.","contractor":"OEC","joined":"2026-09-23","status":"ACTIVE","pend":""},{"name":"Ram Vilas","trade":"Fitter","contractor":"RAMVILASH","joined":"2026-09-24","status":"ACTIVE","pend":""},{"name":"Sumit","trade":"Helper","contractor":"KARUPA ENT.","joined":"2026-09-26","status":"PENDING","pend":"Surname, Father name, Mobile, UAN, Aadhaar, Bank A/c, IFSC"},{"name":"Sachin","trade":"Helper","contractor":"KARUPA ENT.","joined":"2026-09-26","status":"ACTIVE","pend":""},{"name":"Ariyal Verma","trade":"Fitter","contractor":"KARUPA ENT.","joined":"2026-09-26","status":"ACTIVE","pend":""},{"name":"Govind Bagada","trade":"Supervisor","contractor":"KARUPA ENT.","joined":"2026-09-26","status":"ACTIVE","pend":"Father name, Mobile, UAN, Aadhaar, Bank A/c, IFSC"},{"name":"Jaydeep Mandal","trade":"Fitter","contractor":"DHARMENDRA","joined":"2026-10-09","status":"ACTIVE","pend":""},{"name":"Lalit Mandal","trade":"Fitter","contractor":"DHARMENDRA","joined":"2026-09-29","status":"ACTIVE","pend":""},{"name":"Khattar Mandal","trade":"Helper","contractor":"DHARMENDRA","joined":"2026-09-29","status":"ACTIVE","pend":""},{"name":"Lalit Mandal","trade":"Helper","contractor":"DHARMENDRA","joined":"2026-09-29","status":"ACTIVE","pend":""},{"name":"Sumitkumar","trade":"Site Eng.","contractor":"OEC","joined":"2026-09-29","status":"ACTIVE","pend":""},{"name":"Mohd Adil","trade":"Site Incharge","contractor":"OEC","joined":"2026-09-30","status":"ACTIVE","pend":"Father name, UAN, Aadhaar, Bank A/c, IFSC"},{"name":"Narendra Kumar Ravi","trade":"Carpenter","contractor":"DHARMENDRA","joined":"2026-09-30","status":"ACTIVE","pend":""},{"name":"Kanchan Kumar","trade":"Supervisor","contractor":"DHARMENDRA","joined":"2026-09-30","status":"ACTIVE","pend":""},{"name":"Shishupal","trade":"Helper","contractor":"KARUPA ENT.","joined":"2026-10-02","status":"ACTIVE","pend":""},{"name":"Rajeev Kumar","trade":"Helper","contractor":"KARUPA ENT.","joined":"2026-10-02","status":"ACTIVE","pend":""},{"name":"Thaneswar","trade":"Helper","contractor":"KARUPA ENT.","joined":"2026-10-02","status":"ACTIVE","pend":""},{"name":"Mashribhai Chavda","trade":"Driver","contractor":"DRIVER","joined":"2026-10-05","status":"ACTIVE","pend":""},{"name":"Mithilesh Kumar","trade":"Carpenter","contractor":"DHARMENDRA","joined":"2026-10-06","status":"ACTIVE","pend":""},{"name":"Manoj Kamat","trade":"Carpenter","contractor":"DHARMENDRA","joined":"2026-10-06","status":"ACTIVE","pend":""},{"name":"Arun Mandal","trade":"Carpenter","contractor":"DHARMENDRA","joined":"2026-10-06","status":"ACTIVE","pend":""},{"name":"Nitish Kumar","trade":"Carpenter","contractor":"DHARMENDRA","joined":"2026-10-06","status":"ACTIVE","pend":""},{"name":"Chandan Kumar","trade":"Carpenter","contractor":"DHARMENDRA","joined":"2026-10-06","status":"ACTIVE","pend":""},{"name":"Parmod Mandal","trade":"Helper","contractor":"DHARMENDRA","joined":"2026-10-13","status":"ACTIVE","pend":""},{"name":"Abhay Kumar Mandal","trade":"Carpenter","contractor":"DHARMENDRA","joined":"2026-10-13","status":"ACTIVE","pend":""},{"name":"Jagdish Oraon","trade":"Fitter","contractor":"DHARMENDRA","joined":"2026-10-15","status":"ACTIVE","pend":""},{"name":"Surydev Turi","trade":"Fitter","contractor":"DHARMENDRA","joined":"2026-10-15","status":"ACTIVE","pend":""},{"name":"Sudama Singh","trade":"Site Eng.","contractor":"OEC","joined":"2026-10-15","status":"ACTIVE","pend":""},{"name":"Praveen Kumar Singh","trade":"Site Incharge","contractor":"OEC","joined":"2026-10-16","status":"ACTIVE","pend":""},{"name":"Vishnu Shankar","trade":"Engineers","contractor":"OEC","joined":"2026-10-26","status":"ACTIVE","pend":""},{"name":"Vimlesh Vishwakarma","trade":"Safety Supervisor","contractor":"OEC","joined":"2026-10-28","status":"ACTIVE","pend":""},{"name":"Anant Mukhiyya Mukhiya","trade":"Mason","contractor":"SANJAY MAKVANA","joined":"2026-11-02","status":"ACTIVE","pend":""},{"name":"Rajendra Mandal Mandal","trade":"Fitter","contractor":"SANJAY MAKVANA","joined":"2026-11-02","status":"ACTIVE","pend":""},{"name":"Subhash Mukhiya Mukhiya","trade":"Mason","contractor":"SANJAY MAKVANA","joined":"2026-11-02","status":"ACTIVE","pend":""},{"name":"Amod Kumar Kumar","trade":"Helper","contractor":"SANJAY MAKVANA","joined":"2026-11-02","status":"ACTIVE","pend":"UAN"},{"name":"Suvash Kumar","trade":"Fitter","contractor":"SANJAY MAKVANA","joined":"2026-11-02","status":"ACTIVE","pend":""},{"name":"Jitendra Kumar Kumar","trade":"Fitter","contractor":"SANJAY MAKVANA","joined":"2026-11-02","status":"ACTIVE","pend":""},{"name":"Manish Kumar Kumar","trade":"Fitter","contractor":"SANJAY MAKVANA","joined":"2026-11-02","status":"ACTIVE","pend":"UAN duplicate"},{"name":"Raj Kumar Kumar","trade":"Fitter","contractor":"SANJAY MAKVANA","joined":"2026-11-02","status":"ACTIVE","pend":"UAN duplicate"},{"name":"Harishankar Kumar","trade":"Helper","contractor":"SANJAY MAKVANA","joined":"2026-11-02","status":"ACTIVE","pend":"UAN"},{"name":"Nithish Kumar","trade":"Carpenter","contractor":"SANJAY MAKVANA","joined":"2026-11-02","status":"ACTIVE","pend":""},{"name":"Upendra Passwan","trade":"Carpenter","contractor":"SANJAY MAKVANA","joined":"2026-11-03","status":"ACTIVE","pend":""},{"name":"Bablu Das Das","trade":"Mason","contractor":"SANJAY MAKVANA","joined":"2026-11-03","status":"ACTIVE","pend":""},{"name":"Brahmanaryan Singha","trade":"Helper","contractor":"SANJAY MAKVANA","joined":"2026-11-03","status":"ACTIVE","pend":""},{"name":"Mithilesh Kumar Kumar","trade":"Carpenter","contractor":"SANJAY MAKVANA","joined":"2026-11-03","status":"ACTIVE","pend":""},{"name":"Sudhir Kumar Das","trade":"Fitter","contractor":"SANJAY MAKVANA","joined":"2026-11-03","status":"ACTIVE","pend":""},{"name":"Nithish Kumar Das","trade":"Helper","contractor":"SANJAY MAKVANA","joined":"2026-11-03","status":"ACTIVE","pend":""},{"name":"Suraj Kumar","trade":"Helper","contractor":"SANJAY MAKVANA","joined":"2026-11-03","status":"ACTIVE","pend":""},{"name":"Israfi Ali Ali","trade":"Helper","contractor":"DHARMENDRA PANDEY","joined":"2026-11-03","status":"ACTIVE","pend":""},{"name":"Satan Ram Ram","trade":"Helper","contractor":"DHARMENDRA PANDEY","joined":"2026-11-04","status":"ACTIVE","pend":""},{"name":"Bulat Shahani Shahani","trade":"Mason","contractor":"DHARMENDRA PANDEY","joined":"2026-11-03","status":"ACTIVE","pend":""},{"name":"Shriram","trade":"Mason","contractor":"DHARMENDRA PANDEY","joined":"2026-11-03","status":"ACTIVE","pend":"Surname"},{"name":"Dhiraj","trade":"Helper","contractor":"DHARMENDRA PANDEY","joined":"2026-11-04","status":"ACTIVE","pend":"Surname"},{"name":"Krishna","trade":"Supervisor","contractor":"DHARMENDRA PANDEY","joined":"2026-11-03","status":"ACTIVE","pend":"Surname"},{"name":"Naresh","trade":"Mason","contractor":"DHARMENDRA PANDEY","joined":"2026-11-04","status":"ACTIVE","pend":"Surname"},{"name":"Ahamad Husen Husen","trade":"Mason","contractor":"DHARMENDRA PANDEY","joined":"2026-11-04","status":"ACTIVE","pend":""},{"name":"Sanjay Roy","trade":"Fitter","contractor":"VIJAY","joined":"2023-11-04","status":"ACTIVE","pend":""},{"name":"Shailesh Kumar","trade":"Site Incharge","contractor":"OEC","joined":"2026-11-13","status":"ACTIVE","pend":""},{"name":"Ankit","trade":"Helper","contractor":"RAMVILASH","joined":"2026-11-19","status":"ACTIVE","pend":"Surname, UAN duplicate, Aadhaar duplicate, Bank A/c duplicate"},{"name":"Govind Kumar","trade":"Helper","contractor":"RAMVILASH","joined":"2026-11-19","status":"ACTIVE","pend":"Father name, DOB, Mobile, UAN, Aadhaar"},{"name":"Aman Kumar","trade":"Helper","contractor":"RAMVILASH","joined":"2026-11-19","status":"ACTIVE","pend":"Father name, DOB, Mobile, UAN, Aadhaar"},{"name":"Sumitkumar Varma","trade":"Helper","contractor":"RAMVILASH","joined":"2026-11-19","status":"ACTIVE","pend":"Father name, DOB, Mobile, UAN, Aadhaar"},{"name":"Sujeet Sahani","trade":"Helper","contractor":"OEC","joined":"2026-11-21","status":"ACTIVE","pend":""},{"name":"Surendra Prasad","trade":"Carpenter","contractor":"DHARMENDRA PANDEY","joined":"2026-11-23","status":"ACTIVE","pend":""},{"name":"Mukesh Saini","trade":"Carpenter","contractor":"DHARMENDRA PANDEY","joined":"2026-11-23","status":"ACTIVE","pend":""},{"name":"Fulamuhammd","trade":"Mason","contractor":"DHARMENDRA PANDEY","joined":"2026-11-23","status":"ACTIVE","pend":"Surname"},{"name":"Guddu Kharwar","trade":"Carpenter","contractor":"DHARMENDRA PANDEY","joined":"2026-11-23","status":"ACTIVE","pend":"UAN"},{"name":"Dhannjay Turi","trade":"Helper","contractor":"VIJAY","joined":"2026-11-23","status":"ACTIVE","pend":"UAN"},{"name":"Makabul Ansari","trade":"Carpenter","contractor":"VIJAY","joined":"2026-11-24","status":"ACTIVE","pend":"UAN"}];
+const CANCEL_DAYS = 5;   // absent this many days or more => shown in the 'can cancel' list
 const ALLDATES = [];
 Object.keys(DB).sort().forEach(m => Object.keys(DB[m]).sort().forEach(d => ALLDATES.push({ m: m, d: d })));
 
@@ -283,7 +291,27 @@ function trackDay(data, sp) {
     const s = seen[k] || (seen[k] = { name: w.name, trade: w.trade, n: 0 });
     s.n++; s.last = dd.date; s.contractor = g.contractor;
   })); });
-  const absent = Object.keys(seen).filter(k => seen[k].n >= 2 && !today.has(k)).map(k => seen[k])
+  const dp0 = s => { const p = s.split("/"); return new Date(+p[2], +p[1] - 1, +p[0]); };
+  const last = {};
+  ALLDATES.slice(0, idx).forEach(p => { const dd = DB[p.m][p.d]; dd.groups.forEach(g => g.workers.forEach(w => {
+    last[w.name + "|" + w.trade] = { contractor: g.contractor, last: dd.date, dt: dp0(dd.date) };
+  })); });
+  const Dd = dp0(data.date), firstDt = dp0(DB[ALLDATES[0].m][ALLDATES[0].d].date);
+  const dayDiff = (x, y) => Math.round((x - y) / 86400000);
+  // Registered (ACTIVE in Form IV) people not punching for CANCEL_DAYS+ days, or never punched.
+  const cancel = [];
+  REG.forEach(r => {
+    const k = r.name + "|" + r.trade;
+    if (today.has(k)) return;
+    const jp = r.joined.split("-"), jd = new Date(+jp[0], +jp[1] - 1, +jp[2]);
+    if (jd > Dd) return;
+    const l = last[k];
+    const ref = l ? l.dt : (jd > firstDt ? jd : firstDt);
+    const days = dayDiff(Dd, ref);
+    if (days >= CANCEL_DAYS) cancel.push({ name: r.name, trade: r.trade, contractor: l ? l.contractor : r.contractor, last: l ? l.last : "", never: !l, days: days, status: r.status });
+  });
+  cancel.sort((a, b) => a.contractor.localeCompare(b.contractor) || b.days - a.days || a.name.localeCompare(b.name));
+  const absent = Object.keys(seen).filter(k => seen[k].n >= 2 && !today.has(k) && !(last[k] && dayDiff(Dd, last[k].dt) >= CANCEL_DAYS)).map(k => seen[k])
     .sort((a, b) => a.contractor.localeCompare(b.contractor) || a.name.localeCompare(b.name));
   // Workers who stayed past midnight: their OUT is the early-morning punch on the next day.
   const nextOut = new Set();
@@ -307,17 +335,23 @@ function trackDay(data, sp) {
   }));
   const byC = (a, b) => a.contractor.localeCompare(b.contractor) || a.name.localeCompare(b.name);
   mOut.sort(byC); mIn.sort(byC);
-  return { absent: absent, mOut: mOut, mIn: mIn, isLast: idx === ALLDATES.length - 1 };
+  return { absent: absent, cancel: cancel, mOut: mOut, mIn: mIn, isLast: idx === ALLDATES.length - 1 };
 }
 
 function kpi(cls, icon, n, label, sub, go) {
   return `<div class="kpi ${cls}${go ? " click" : ""}"${go ? ` onclick="goTo('${go}')"` : ""}><div class="ic">${IC[icon]}</div><div class="n">${n}</div><div class="l">${label}</div><div class="s">${sub}</div></div>`;
 }
+function actionFor(r) {
+  if (r.never) return ["Cancel or confirm joining", "c-red"];
+  if (r.days >= 15) return ["Likely left - cancel", "c-red"];
+  if (r.days >= 8) return ["Call contractor - confirm", "c-orange"];
+  return ["Check with contractor", "c-amber"];
+}
 function goTo(id) { const e = document.getElementById(id); if (e) { if (e.tagName === "DETAILS") e.open = true; e.scrollIntoView({ behavior: "smooth", block: "start" }); } }
 function trackBlock(id, cls, title, note, rows, headers, mk) {
   if (!rows.length) return `<div class="track-clear" id="${id}"><span>${title}</span><span class="tag" style="--c:var(--ok);--s:var(--oks)">None &#10003; all clear</span></div>`;
   const body = rows.map(mk).join("");
-  return `<details class="track ${cls}" id="${id}" open><summary><span>${title}</span><span class="count-badge">${rows.length}</span></summary><div class="note">${note}</div><div class="tbl-wrap tr"><table><thead><tr>${headers.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div></details>`;
+  return `<details class="track ${cls}" id="${id}"><summary><span>${title}</span><span class="count-badge">${rows.length}</span></summary><div class="note">${note}</div><div class="tbl-wrap tr${headers.length > 4 ? " wide" : ""}"><table><thead><tr>${headers.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div></details>`;
 }
 
 function renderView() {
@@ -330,20 +364,19 @@ function renderView() {
     return `<div class="stat-pill"><span class="stat-label">${cleanLabel(g.contractor)}${note}</span><span class="stat-num">${g.present.length}</span></div>`;
   }).join("");
   const kpis = '<div class="avail-row">' +
-    kpi("k-ok", "ok", sp.present, "Present today", "Punched in the main shift (started " + (DAY_START || "-") + ")") +
-    kpi("k-sky", "mis", tk.mIn.length, "IN punch missing", "Only OUT recorded - tap to see names", "blk-in") +
-    kpi("k-mis", "mis", tk.mOut.length, "OUT punch missing", (tk.isLast ? "OUT pending today - " : "Only IN recorded - ") + "tap to see names", "blk-out") +
-    kpi("k-abs", "abs", tk.absent.length, "Not punched whole day", (data.day === "Sunday" ? "Sunday - weekly off possible. " : "") + "Tap to see names", "blk-abs") +
-    kpi("k-nig", "nig", sp.night, "Night OT carry-over", "Finishing last night's overtime - not counted today") +
+    kpi("k-ok", "ok", sp.present, "Present today", "Main shift " + (DAY_START || "-")) +
+    kpi("k-nig", "nig", sp.night, "Night OT", "Last night's overtime") +
     kpi("k-tot", "tot", data.total, "Total punches", "All records today") + "</div>";
 
   const track =
-    trackBlock("blk-in", "t-in", "1. IN punch missing", "These workers have only an OUT punch today. Ask the supervisor for their IN time.", tk.mIn, ["Worker", "Contractor", "Trade", "What is recorded"],
+    trackBlock("blk-in", "t-in", "1. Not punched IN (IN missing)", "These workers have only an OUT punch today. Ask the supervisor for their IN time.", tk.mIn, ["Worker", "Contractor", "Trade", "What is recorded"],
       r => `<tr><td><strong>${r.name}</strong></td><td>${cleanLabel(r.contractor)}</td><td>${r.trade}</td><td><span class="time-chip">${r.t}</span> <span class="tag" style="--c:var(--sky);--s:var(--skys)">OUT only - IN missing</span></td></tr>`) +
-    trackBlock("blk-out", "t-out", tk.isLast ? "2. OUT punch missing (pending today)" : "2. OUT punch missing", tk.isLast ? "Today is not over, so many OUT punches are still to come. Check again after the evening export." : "These workers have only an IN punch. Ask the supervisor for their OUT time.", tk.mOut, ["Worker", "Contractor", "Trade", "What is recorded"],
+    trackBlock("blk-out", "t-out", tk.isLast ? "2. Not punched OUT (OUT pending today)" : "2. Not punched OUT (OUT missing)", tk.isLast ? "Today is not over, so many OUT punches are still to come. Check again after the evening export." : "These workers have only an IN punch. Ask the supervisor for their OUT time.", tk.mOut, ["Worker", "Contractor", "Trade", "What is recorded"],
       r => `<tr><td><strong>${r.name}</strong></td><td>${cleanLabel(r.contractor)}</td><td>${r.trade}</td><td><span class="time-chip">${r.t}</span> <span class="tag" style="--c:var(--mis);--s:var(--miss)">IN only - OUT missing</span></td></tr>`) +
-    trackBlock("blk-abs", "t-abs", "3. Not punched - whole day", "These workers were on site on 2 or more of the last 7 days but have no punch at all today. Confirm whether they are absent, on leave or have left.", tk.absent, ["Worker", "Contractor", "Trade", "Last seen"],
-      r => `<tr><td><strong>${r.name}</strong></td><td>${cleanLabel(r.contractor)}</td><td>${r.trade}</td><td><span class="tag" style="--c:var(--abs);--s:var(--abss)">${r.last}</span></td></tr>`);
+    trackBlock("blk-abs", "t-abs", "3. Not punched whole day", "These workers were on site on 2 or more of the last 7 days but have no punch at all today. Confirm whether they are absent, on leave or have left.", tk.absent, ["Worker", "Contractor", "Trade", "Last seen"],
+      r => `<tr><td><strong>${r.name}</strong></td><td>${cleanLabel(r.contractor)}</td><td>${r.trade}</td><td><span class="tag" style="--c:var(--abs);--s:var(--abss)">${r.last}</span></td></tr>`) +
+    trackBlock("blk-can", "t-can", "4. Active in register, not punching " + CANCEL_DAYS + "+ days", "ACTIVE in your register (Form IV) but no punch for " + CANCEL_DAYS + " or more days, or never punched since 22 Sep. Follow the ACTION REQUIRED column and decide whether to cancel.", tk.cancel, ["Worker", "Last punch / days", "ACTION REQUIRED"],
+      r => { const ac = actionFor(r); return `<tr><td><strong>${r.name}</strong><div class="sub">${cleanLabel(r.contractor)} &middot; ${r.trade}</div></td><td><span class="tag" style="--c:#475569;--s:#e2e8f0">${r.never ? "Never punched" : "Last " + r.last}</span> <span class="tag" style="--c:#fff;--s:#475569">${r.days} days</span></td><td><span class="tag act ${ac[1]}">${ac[0]}</span>${r.pend ? `<div class="pend">Register pending: ${r.pend}</div>` : (r.status === "PENDING" ? `<div class="pend">Register status: pending</div>` : "")}</td></tr>`; });
 
   const sections = sp.groups.map(g => {
     const rows = g.present.map((w, i) => {
@@ -358,7 +391,7 @@ function renderView() {
     const ua = g.contractor === "UNASSIGNED";
     const uaNote = ua ? `<tr><td colspan="4" class="ua-note">New / unknown person(s) &mdash; not in the register. Tell Claude their contractor and trade.</td></tr>` : "";
     const nbadge = g.night.length ? `<span class="count-badge night-badge">+${g.night.length} night</span>` : "";
-    return `<details${ua ? ' class="unassigned" open' : ""}><summary><span>${ua ? "&#9888; " : ""}${g.contractor}</span><span style="display:flex;gap:6px;align-items:center;">${nbadge}<span class="count-badge">${g.present.length}</span></span></summary><div class="tbl-wrap"><table><thead><tr><th>#</th><th>Worker</th><th>Trade</th><th>Punches</th></tr></thead><tbody>${uaNote}${rows}${nightRows}</tbody></table></div></details>`;
+    return `<details${ua ? ' class="unassigned"' : ""}><summary><span>${ua ? "&#9888; " : ""}${g.contractor}</span><span style="display:flex;gap:6px;align-items:center;">${nbadge}<span class="count-badge">${g.present.length}</span></span></summary><div class="tbl-wrap"><table><thead><tr><th>#</th><th>Worker</th><th>Trade</th><th>Punches</th></tr></thead><tbody>${uaNote}${rows}${nightRows}</tbody></table></div></details>`;
   }).join("");
 
   target.innerHTML = `<div class="summary-panel"><div class="summary-top"><div class="summary-total">Present Today (${data.date}): ${sp.present}</div><div class="summary-day">${data.day}</div></div>${kpis}<div class="stat-grid">${pills}</div></div>` +
@@ -373,7 +406,7 @@ function copyWa() {
   const out = ["*DAILY LABOUR REPORT (DLR)*", "*Establishment:* ON ENGINEERS & CONSTRUCTION (OEC)", `*Date:* ${data.date} (${data.day})`, "", `*Present Today:* ${sp.present}`];
   sp.groups.forEach(g => { if (g.present.length) out.push(`• ${cleanLabel(g.contractor)}: ${g.present.length}`); });
   if (sp.night) out.push(`*Night OT carry-over (previous day, not counted):* ${sp.night}`);
-  out.push(`*IN punch missing:* ${tk.mIn.length} | *OUT punch missing:* ${tk.mOut.length} | *Not punched whole day:* ${tk.absent.length}`);
+  out.push(`*IN punch missing:* ${tk.mIn.length} | *OUT punch missing:* ${tk.mOut.length} | *Not punched whole day:* ${tk.absent.length} | *Absent ${CANCEL_DAYS}+ days:* ${tk.cancel.length} (see page)`);
   out.push("");
   sp.groups.forEach(g => {
     if (!g.present.length) return;
@@ -386,13 +419,13 @@ function copyWa() {
     sp.groups.forEach(g => g.night.forEach(w => out.push(`- ${w.name} (${w.trade}) [${cleanLabel(g.contractor)}] - ${w.punches.join(", ")}`)));
     out.push("");
   }
-  out.push(`*1. IN PUNCH MISSING (${tk.mIn.length})*`);
+  out.push(`*1. NOT PUNCHED IN - IN MISSING (${tk.mIn.length})*`);
   if (tk.mIn.length) tk.mIn.forEach(r => out.push(`- ${r.name} (${r.trade}) [${cleanLabel(r.contractor)}] - only OUT ${r.t}`)); else out.push("- None");
   out.push("");
-  out.push(`*2. OUT PUNCH MISSING${tk.isLast ? " (pending today)" : ""} (${tk.mOut.length})*`);
+  out.push(`*2. NOT PUNCHED OUT - OUT MISSING${tk.isLast ? " (pending today)" : ""} (${tk.mOut.length})*`);
   if (tk.mOut.length) tk.mOut.forEach(r => out.push(`- ${r.name} (${r.trade}) [${cleanLabel(r.contractor)}] - only IN ${r.t}`)); else out.push("- None");
   out.push("");
-  out.push(`*3. NOT PUNCHED - WHOLE DAY (${tk.absent.length})*`);
+  out.push(`*3. NOT PUNCHED WHOLE DAY (${tk.absent.length})*`);
   if (tk.absent.length) tk.absent.forEach(r => out.push(`- ${r.name} (${r.trade}) [${cleanLabel(r.contractor)}] - last seen ${r.last}`)); else out.push("- None");
   out.push("");
   const txt = out.join("\n").trim();
