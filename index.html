@@ -711,6 +711,27 @@
     font-family:inherit;font-size:13px;padding:9px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;min-height:38px;
   }
 
+
+  /* ===== Pro polish ===== */
+  .ldr-sec{margin:26px 0 6px;padding:16px 16px 6px;border-radius:20px;background:linear-gradient(180deg,#f8fafc,#f1f5f9);border:1px dashed #cbd5e1}
+  .ldr-h{display:flex;flex-direction:column;gap:2px;margin:0 2px 12px}
+  .ldr-h span{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#334155}
+  .ldr-h small{font-size:12px;color:var(--muted);font-weight:500}
+  #rmPanel{border-radius:22px;border:1px solid #e2e8f0;background:linear-gradient(180deg,#fff,#f8fafc);box-shadow:0 12px 30px rgba(15,23,42,.07)}
+  #rmPanel>summary{cursor:pointer;list-style:none}
+  #rmPanel>summary::-webkit-details-marker{display:none}
+  .rm-kpi{position:relative;overflow:hidden;border-radius:14px;padding:11px 14px 11px 18px;box-shadow:0 2px 8px rgba(15,23,42,.05);transition:transform .12s,box-shadow .12s}
+  .rm-kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--bar,#cbd5e1)}
+  .rm-kpi:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(15,23,42,.10)}
+  .rm-kpi.g{--bar:#10b981}.rm-kpi.a{--bar:#f59e0b}.rm-kpi.r{--bar:#e11d48}.rm-kpi.s{--bar:#0ea5e9}
+  .rm-kpi b{font-size:26px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .rm-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#475569;font-weight:600;align-items:center}
+  .rm-legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+  details.rm-card{border-radius:16px;border-width:1.5px;box-shadow:0 4px 12px rgba(15,23,42,.06);transition:box-shadow .12s}
+  details.rm-card:hover{box-shadow:0 10px 22px rgba(15,23,42,.12)}
+  .rm-cnt{font-variant-numeric:tabular-nums;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+  .rm-call{box-shadow:0 3px 8px rgba(10,22,38,.25)}
+  .rm-grid{gap:12px}
   /* ===== Room occupancy ===== */
   .eprm{display:inline-flex;gap:4px;margin-left:6px;vertical-align:middle;flex-wrap:wrap}
   .rm-wrap{margin:0 0 16px}
@@ -1139,11 +1160,14 @@ tbody tr:hover td{background:#f4f8fd}
       <span class="meta-line">Summary first &bull; Click contractor to expand</span>
       <div class="tb-btns" style="display:flex;gap:8px;flex-wrap:wrap"><button class="wa-btn" type="button" onclick="copyWa()">Copy WhatsApp DLR</button><button class="lo-btn" type="button" onclick="doLogout()">&#x23FB; Log out</button></div>
     </div>
-    <details class="dd pfbar" id="puBar"><summary>Upload punching data (Excel / CSV) &mdash; updates the DLR</summary><div class="dd-body"><div class="pfrow"><label class="pf-load">Choose punching file<input type="file" id="puFile" accept=".xlsx,.xls,.csv" multiple hidden onchange="puLoadFiles(Array.from(this.files));this.value=''"></label><button type="button" onclick="puClear()">Remove uploaded days</button><span id="puStat">Upload the biometric punch export. Works with or without a header row. Only the date you have selected on top (today by default) is updated from the file; every other date is ignored and other days are never changed. Contractor and trade come from your worker details. Data stays in this browser.</span></div></div></details>
-    <details class="dd pfbar"><summary>Load worker details (Excel)</summary><div class="dd-body"><div class="pfrow"><label class="pf-load">Choose Excel file<input type="file" id="pfFile" accept=".xlsx,.xls,.csv" hidden onchange="pfLoadFile(this.files[0]);this.value=''"></label><button type="button" onclick="pfClearData()">Clear data</button><span id="pfStat"></span></div></div></div></details>
     <div hidden aria-hidden="true"><div class="fl"><div class="fl-h">Filter report &mdash; contractor or employee</div><div class="fl-in"><input id="flQ" type="search" placeholder="Type contractor name, employee name or trade..." autocomplete="off" oninput="flApply()"><button type="button" onclick="flClear()">Clear</button></div><div class="fl-chips" id="flChips"></div><div class="fl-stat" id="flStat"></div></div></div>
     <details class="dd wk"><summary>Worker search &mdash; days present at site</summary><div class="dd-body"><div class="wk-in"><input id="wkQ" type="search" placeholder="Type worker name..." autocomplete="off" oninput="wkSearch(this.value)" onkeydown="if(event.key==='Enter')wkPick(0)"><select id="wkM" onchange="wkMonthChange()"></select><button type="button" onclick="wkClear()">Clear</button></div><div class="wk-res" id="wkRes"></div><div id="wkPanel"></div></div></details>
     <div id="dlrBody"></div>
+    <div class="ldr-sec">
+      <div class="ldr-h"><span>&#128193; Data Loaders</span><small>Upload punching data and worker details here &mdash; kept at the bottom so the report stays clean</small></div>
+    <details class="dd pfbar" id="puBar"><summary>Upload punching data (Excel / CSV) &mdash; updates the DLR</summary><div class="dd-body"><div class="pfrow"><label class="pf-load">Choose punching file<input type="file" id="puFile" accept=".xlsx,.xls,.csv" multiple hidden onchange="puLoadFiles(Array.from(this.files));this.value=''"></label><button type="button" onclick="puClear()">Remove uploaded days</button><span id="puStat">Upload the biometric punch export. Works with or without a header row. Only the date you have selected on top (today by default) is updated from the file; every other date is ignored and other days are never changed. Contractor and trade come from your worker details. Data stays in this browser.</span></div></div></details>
+    <details class="dd pfbar"><summary>Load worker details (Excel)</summary><div class="dd-body"><div class="pfrow"><label class="pf-load">Choose Excel file<input type="file" id="pfFile" accept=".xlsx,.xls,.csv" hidden onchange="pfLoadFile(this.files[0]);this.value=''"></label><button type="button" onclick="pfClearData()">Clear data</button><span id="pfStat"></span></div></div></div></details>
+    </div>
   </div>
 
   <div id="accModule" style="display:none">
@@ -1415,7 +1439,7 @@ tbody tr:hover td{background:#f4f8fd}
       <div class="rm-tools">
         <span>Show empty rooms 1 to</span><input type="number" id="rmTotal" min="0" max="200" placeholder="e.g. 26" oninput="pplRenderRooms()">
         <button type="button" class="acc-btn-sec" onclick="pplRoomsFromFormIV()">Update rooms from Form IV (2027.xlsx)</button>
-        <span style="font-weight:500">Green = 1&ndash;3 people (can add) &bull; Amber = 4 (1 bed left) &bull; Red = 5 (full) &bull; Counts ACTIVE workers only</span>
+        <span class="rm-legend"><span><i style="background:#10b981"></i>1&ndash;3 people &mdash; can add</span><span><i style="background:#f59e0b"></i>4 &mdash; 1 bed left</span><span><i style="background:#e11d48"></i>5 &mdash; full</span><span><i style="background:#0ea5e9"></i>empty</span><span style="font-weight:500">ACTIVE workers only</span></span>
       </div>
       <div class="rm-grid" id="rmGrid"></div>
     </details>
