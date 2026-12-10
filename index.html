@@ -1126,7 +1126,7 @@
 <div class="toast" id="toast">Copied WhatsApp DLR to clipboard.</div>
 
 <div id="pinOv"><form class="pin-card" onsubmit="return pinSubmit(event)" autocomplete="off">
-<h2>&#128274; Worker details locked</h2><p>Enter PIN to view sensitive worker data.</p>
+<h2>&#128274; Locked</h2><p>Enter PIN to open this section.</p>
 <input id="pinIn" type="password" inputmode="numeric" maxlength="12" autocomplete="off">
 <div id="pinErr"></div><div class="pin-row"><button type="button" onclick="pinCancel()">Cancel</button><button type="submit" class="go">Unlock</button></div></form></div>
 <div class="pf-ov" id="pfOv"><div class="pf-top"><button type="button" class="pf-back" onclick="pfClose()">&larr; Back</button><div class="ttl" id="pfTtl"></div><button type="button" class="pf-edit-top" onclick="pfEditCurrent()">Edit Details</button><button type="button" class="pf-pdf" onclick="pfExport()">Download PDF</button></div><div class="pf-wrap" id="pfBody"></div></div>
@@ -1646,31 +1646,32 @@ function copyWa() {
   const data = (DB[activeMonth] && DB[activeMonth][activeDate]) || null;
   if (!data) return;
   const sp = splitDay(data), tk = trackDay(data, sp);
-  const out = ["*DAILY LABOUR REPORT (DLR)*", "*Establishment:* ON ENGINEERS & CONSTRUCTION (OEC)", `*Date:* ${data.date} (${data.day})`, "", `*Present Today:* ${sp.present}`];
-  sp.groups.forEach(g => { if (g.present.length) out.push(`• ${cleanLabel(g.contractor)}: ${g.present.length}`); });
-  if (sp.night) out.push(`*Night OT carry-over (previous day, not counted):* ${sp.night}`);
-  out.push(`*IN punch missing:* ${tk.mIn.length} | *OUT punch missing:* ${tk.mOut.length} | *Not punched whole day:* ${tk.absent.length} | *Absent ${CANCEL_DAYS}+ days:* ${tk.cancel.length} (see page)`);
+  const MN = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], dp = data.date.split("/");
+  const nice = data.day + ", " + (+dp[0]) + " " + MN[+dp[1] - 1] + " " + dp[2];
+  const first = n => String(n).split(" ")[0];
+  const grp = list => { const m = {}; list.forEach(r => { const c = cleanLabel(r.contractor || "Unassigned"); (m[c] = m[c] || []).push(r); }); return m; };
+  const names = (list, extra) => { const m = grp(list), o = []; Object.keys(m).sort().forEach(c => o.push("  _" + c + " (" + m[c].length + "):_ " + m[c].map(r => r.name + (extra ? " " + extra(r) : "")).join(", "))); return o; };
+  const out = [];
+  out.push("*DAILY LABOUR REPORT*");
+  out.push("ON Engineers & Construction – Jamnagar Site");
+  out.push("📅 " + nice);
   out.push("");
-  sp.groups.forEach(g => {
-    if (!g.present.length) return;
-    out.push(`*${g.contractor === "UNASSIGNED" ? "UNASSIGNED - NEW PERSON(S)" : g.contractor} (${g.present.length})*`);
-    g.present.forEach(w => out.push(`- ${w.name} (${w.trade}) - ${w.punches.join(", ")}`));
-    out.push("");
-  });
-  if (sp.night) {
-    out.push(`*NIGHT OT CARRY-OVER - worked previous day (${sp.night})*`);
-    sp.groups.forEach(g => g.night.forEach(w => out.push(`- ${w.name} (${w.trade}) [${cleanLabel(g.contractor)}] - ${w.punches.join(", ")}`)));
-    out.push("");
-  }
-  out.push(`*1. NOT PUNCHED IN - IN MISSING (${tk.mIn.length})*`);
-  if (tk.mIn.length) tk.mIn.forEach(r => out.push(`- ${r.name} (${r.trade}) [${cleanLabel(r.contractor)}] - only OUT ${r.t}`)); else out.push("- None");
+  out.push("👷 *Total Present: " + sp.present + "*");
   out.push("");
-  out.push(`*2. NOT PUNCHED OUT - OUT MISSING${tk.isLast ? " (pending today)" : ""} (${tk.mOut.length})*`);
-  if (tk.mOut.length) tk.mOut.forEach(r => out.push(`- ${r.name} (${r.trade}) [${cleanLabel(r.contractor)}] - only IN ${r.t}`)); else out.push("- None");
+  out.push("*Contractor-wise*");
+  sp.groups.filter(g => g.present.length).forEach(g => out.push("▫️ " + (g.contractor === "UNASSIGNED" ? "New / Unassigned" : cleanLabel(g.contractor)) + " – " + g.present.length));
+  if (sp.night) { out.push(""); out.push("🌙 Night OT from previous day (not counted): " + sp.night); }
   out.push("");
-  out.push(`*3. NOT PUNCHED WHOLE DAY (${tk.absent.length})*`);
-  if (tk.absent.length) tk.absent.forEach(r => out.push(`- ${r.name} (${r.trade}) [${cleanLabel(r.contractor)}] - last seen ${r.last}`)); else out.push("- None");
-  out.push("");
+  out.push("*Follow-up*");
+  out.push((tk.mIn.length ? "⚠️" : "✅") + " IN punch missing: " + tk.mIn.length);
+  out.push((tk.isLast ? "⏳" : (tk.mOut.length ? "⚠️" : "✅")) + " OUT punch " + (tk.isLast ? "pending (day not over)" : "missing") + ": " + tk.mOut.length);
+  out.push((tk.absent.length ? "❌" : "✅") + " Not punched today (regular workers): " + tk.absent.length);
+  if (tk.cancel.length) out.push("🚫 Absent " + CANCEL_DAYS + "+ days (can cancel): " + tk.cancel.length);
+  if (tk.mIn.length) { out.push(""); out.push("*IN punch missing*"); names(tk.mIn).forEach(l => out.push(l)); }
+  if (!tk.isLast && tk.mOut.length) { out.push(""); out.push("*OUT punch missing*"); names(tk.mOut).forEach(l => out.push(l)); }
+  if (tk.absent.length) { out.push(""); out.push("*Not punched today*"); names(tk.absent).forEach(l => out.push(l)); }
+  const un = sp.groups.filter(g => g.contractor === "UNASSIGNED").reduce((a, g) => a.concat(g.present), []);
+  if (un.length) { out.push(""); out.push("🆕 *New / unassigned people (please confirm contractor)*"); un.forEach(w => out.push("▫️ " + w.name)); }
   const txt = out.join("\n").trim();
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(txt).then(showToast).catch(() => copyFallback(txt));
@@ -2369,7 +2370,7 @@ function showToastMsg(msg) {
   t.textContent = msg;
   t.style.display = "block";
   clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 2400);
+  window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 3200);
 }
 
 // ---- Complete Tab Isolation Switcher ----
@@ -2423,7 +2424,7 @@ function switchModule(mod) {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  if (mod === "ppl") {
+  if (mod === "ppl" || mod === "acc") {
     askPin(applySwitch);
   } else {
     applySwitch();
@@ -3233,6 +3234,77 @@ puRefresh();
 function f(){var y=window.pageYOffset||document.documentElement.scrollTop;
  if(!on&&y>140){b.classList.add("compact");on=true}else if(on&&y<30){b.classList.remove("compact");on=false}}
 window.addEventListener("scroll",f,{passive:true});})();
+</script>
+<style>
+#syncBar{position:fixed;top:8px;right:8px;z-index:1000;font:600 11px/1 Inter,sans-serif;padding:6px 11px;border-radius:999px;background:#0a1626;color:#fff;opacity:.9;display:none}
+#syncBar.ok{background:#059669}#syncBar.err{background:#e11d48}#syncBar.busy{background:#ea580c}
+#syncNew{position:fixed;left:50%;transform:translateX(-50%);top:44px;z-index:1000;background:#0284c7;color:#fff;border:0;border-radius:12px;padding:10px 16px;font:700 12px Inter,sans-serif;box-shadow:0 10px 28px rgba(0,0,0,.3);display:none;cursor:pointer}
+body.locked #syncBar,body.locked #syncNew{display:none!important}
+</style>
+<div id="syncBar"></div>
+<button id="syncNew" type="button" onclick="location.reload()">New changes from another device &mdash; tap to refresh</button>
+<script>
+/* ===================== CLOUD SYNC (phone + laptop share same data) =====================
+   PASTE YOUR FIREBASE REALTIME DATABASE URL BELOW (see setup steps), e.g.
+   const SYNC_URL = "https://my-project-default-rtdb.firebaseio.com";
+*/
+const SYNC_URL = "https://onengineers2026-default-rtdb.firebaseio.com";
+const SYNC_ROOT = "oec_site_v1";     // folder name inside the database
+const SYNC_KEYS = ["oec_site_accounts_ledger_v2","dlr_punch_upload_v1","dlr_worker_profiles_v2"];
+(function(){
+  var bar=document.getElementById("syncBar"),newBtn=document.getElementById("syncNew");
+  var META="oec_sync_meta_v1",meta={},pushT={},pushing=false,origSet=Storage.prototype.setItem,origRem=Storage.prototype.removeItem;
+  try{meta=JSON.parse(localStorage.getItem(META)||"{}")||{}}catch(e){}
+  function saveMeta(){try{origSet.call(localStorage,META,JSON.stringify(meta))}catch(e){}}
+  function status(txt,cls,keep){bar.textContent=txt;bar.className=cls||"";bar.style.display="block";clearTimeout(status._t);if(!keep)status._t=setTimeout(function(){bar.style.display="none"},3500)}
+  function toast(m){if(typeof showToastMsg==="function")showToastMsg(m)}
+  function url(k){return SYNC_URL.replace(/\/+$/,"")+"/"+SYNC_ROOT+"/"+k+".json"}
+  if(!SYNC_URL){
+    // No cloud yet: still show a "saved" notification (saved on this device only)
+    function wrapLocal(){Storage.prototype.setItem=function(k,v){origSet.call(this,k,v);if(this===localStorage&&SYNC_KEYS.indexOf(k)>-1)toast("Saved on this device only (cloud sync not set up)")}}
+    wrapLocal();
+    console.warn("Cloud sync is OFF: set SYNC_URL in the HTML file.");return;
+  }
+  function push(k){
+    var v=localStorage.getItem(k);var t=Date.now();meta[k]=t;saveMeta();
+    status("Saving…","busy",true);
+    return fetch(url(k),{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({t:t,v:v})})
+      .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);status("Saved ✓","ok");toast("✔ Saved to cloud — visible on all devices")})
+      .catch(function(e){status("Not saved to cloud","err");toast("⚠ Saved on this device only — no internet / cloud error. Will retry.");setTimeout(function(){push(k)},8000)});
+  }
+  function queue(k){clearTimeout(pushT[k]);pushT[k]=setTimeout(function(){push(k)},400)}
+  Storage.prototype.setItem=function(k,v){origSet.call(this,k,v);if(this===localStorage&&SYNC_KEYS.indexOf(k)>-1)queue(k)};
+  Storage.prototype.removeItem=function(k){origRem.call(this,k);if(this===localStorage&&SYNC_KEYS.indexOf(k)>-1)queue(k)};
+  // Pull: cloud newer than this device? -> store it and refresh
+  var first=true;
+  function pull(){
+    return Promise.all(SYNC_KEYS.map(function(k){
+      return fetch(url(k)+"?_="+Date.now()).then(function(r){return r.json()}).then(function(c){return {k:k,c:c}})
+    })).then(function(list){
+      var changed=false;
+      list.forEach(function(x){
+        var k=x.k,c=x.c,lt=meta[k]||0;
+        if(c&&typeof c.t==="number"){
+          if(c.t>lt){ // cloud is newer
+            if(c.v===null||c.v===undefined)origRem.call(localStorage,k);else origSet.call(localStorage,k,c.v);
+            meta[k]=c.t;changed=true;
+          }else if(c.t<lt){queue(k)} // this device is newer -> upload
+        }else if(localStorage.getItem(k)!==null){queue(k)} // cloud empty -> upload what this device has
+      });
+      saveMeta();
+      if(changed){
+        if(first&&!sessionStorage.getItem("oec_synced_once")){try{sessionStorage.setItem("oec_synced_once","1")}catch(e){}location.reload();return}
+        newBtn.style.display="block";
+      }
+      first=false;
+      if(!changed)status("Synced ✓","ok");
+    }).catch(function(){status("Offline – showing saved copy","err")});
+  }
+  pull();
+  setInterval(function(){if(!document.hidden)pull()},15000);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)pull()});
+  window.addEventListener("online",pull);
+})();
 </script>
 </body>
 </html>
