@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ON ENGINEERS &amp; CONSTRUCTION — Daily Labour Report</title>
+<title>ON Engineers &amp; Construction — Workforce &amp; Accounts Portal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -743,6 +743,62 @@
 
 </style>
 <style>.tab.empty{opacity:.5}.tab.empty.active{opacity:1}</style>
+
+<script>
+function esc(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function isTodayData(d){var n=new Date(),p=function(v){return String(v).padStart(2,"0")};return d&&d.date===p(n.getDate())+"/"+p(n.getMonth()+1)+"/"+n.getFullYear()}
+</script>
+<style id="proLayer">
+:root{--r-lg:20px;--r-md:14px;--shadow-1:0 1px 2px rgba(10,22,38,.05),0 6px 18px rgba(10,22,38,.06);--shadow-2:0 2px 4px rgba(10,22,38,.06),0 18px 40px rgba(10,22,38,.12)}
+body{font-feature-settings:"cv11","ss01";background:#eef2f8;background-image:radial-gradient(900px 380px at 80% -80px,rgba(232,169,26,.14),transparent 70%),linear-gradient(180deg,#e6ecf6,#f6f8fc 360px)}
+.portal{border-radius:24px;box-shadow:var(--shadow-2)}
+td,th,.kpi .n,.stat-num,.count-badge,.ctr-m,.acc-kpi b,.time-chip{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:8px}
+button,summary,.cxh{-webkit-tap-highlight-color:transparent}
+button{transition:transform .15s,box-shadow .15s,background .15s,filter .15s}
+button:active{transform:translateY(0) scale(.98)}
+/* tables */
+.tbl-wrap{border-radius:0 0 var(--r-md) var(--r-md)}
+th{position:sticky;top:0;z-index:1;background:#f3f6fb;font-weight:700}
+tbody tr{transition:background .12s}
+tbody tr:hover td{background:#f1f6ff!important}
+td strong{font-weight:650;color:#0b1b33}
+/* cards */
+.summary-panel,.acc-box,.acc-entry-card,.ppl-card,.pf-card,.fl,.wk,.pfbar{box-shadow:var(--shadow-1);border-color:#e3e8f1}
+.kpi{box-shadow:var(--shadow-1)}
+.kpi .n{font-size:38px}
+details{border-radius:var(--r-md)}
+/* collapsible sections (.cx) */
+.cx>.cxh{cursor:pointer;user-select:none;display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;padding-right:34px}
+.cx>.cxh::before{content:"";position:absolute;right:8px;top:50%;width:8px;height:8px;margin-top:-6px;border-right:2px solid #64748b;border-bottom:2px solid #64748b;transform:rotate(45deg);transition:transform .2s}
+.cx.collapsed>.cxh::before{transform:rotate(-45deg);margin-top:-4px}
+.cx.collapsed>:not(.cxh){display:none!important}
+.cxh:hover{color:var(--navy)}
+.cxn{font-size:11px;font-weight:700;color:var(--muted);background:#eef2f8;border-radius:999px;padding:2px 10px;letter-spacing:.02em;text-transform:none}
+.cx:not(.acc-box):not(.acc-entry-card):not(.ppl-card):not(.pf-card):not(.cx-in)>.cxh{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:12px 36px 12px 6px;margin:14px 0 8px;border-bottom:1px solid var(--line)}
+.cx-in{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.cx-in>.cxh{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.pf-card.cx>.pf-h::after{margin-right:20px}
+.acc-box.cx>.cxh,.acc-entry-card.cx>.cxh,.ppl-card.cx>.cxh{padding-right:34px}
+.acc-box.cx>.cxh::before,.acc-entry-card.cx>.cxh::before,.ppl-card.cx>.cxh::before{right:2px}
+.acc-box.cx.collapsed>.cxh,.acc-entry-card.cx.collapsed>.cxh,.ppl-card.cx.collapsed>.cxh{margin-bottom:0}
+.acc-entry-card.cx.collapsed .acc-entry-head,.ppl-card.cx.collapsed .acc-entry-head{margin-bottom:0}
+/* toolbar chips */
+.exec-strip{border-radius:var(--r-lg);box-shadow:var(--shadow-1)}
+#clockBadge:empty{display:none}
+#toTop{position:fixed;right:14px;bottom:70px;z-index:900;width:42px;height:42px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:18px;cursor:pointer;box-shadow:var(--shadow-2);opacity:0;pointer-events:none;transition:opacity .2s}
+#toTop.on{opacity:.92;pointer-events:auto}
+.cx-tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.cx-tools button{font-family:inherit;font-size:11.5px;font-weight:700;padding:7px 13px;border-radius:999px;border:1px solid #cfd8e6;background:#fff;color:var(--navy);cursor:pointer}
+.cx-tools button:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{
+ body{background:#fff}.banner,.toolbar,.pfbar,.wk,.fl,.exec-strip,.cx-tools,#toTop,.toast,#syncBar,.acc-top-bar,.acc-sec-nav{display:none!important}
+ .portal{box-shadow:none;border:0;border-radius:0}.cx.collapsed>:not(.cxh){display:block!important}
+ details>*{display:block!important}.cx>.cxh::before{display:none}
+ tr,.kpi{break-inside:avoid}
+}
+</style>
 </head>
 <body>
 <div id="loginOv"><div class="lg-shell">
@@ -827,7 +883,7 @@
       </div>
       <div class="exec-badges">
         <span class="exec-badge"><span>&#9679;</span> Biometric Synced</span>
-        <span class="exec-badge">Sep 2026 &ndash; Dec 2027</span>
+        <span class="exec-badge">Sep 2026 &ndash; Dec 2027</span><span class="exec-badge" id="clockBadge"></span>
         <span class="exec-badge">OEC Jamnagar</span>
       </div>
     </div>
@@ -861,8 +917,8 @@
       <button type="button" class="acc-sec-link" onclick="accScrollTo('accSecLedger')">&#128203; All Entries &amp; Edit</button>
     </div>
 
-    <div class="acc-entry-card" id="accSecEntry">
-      <div class="acc-entry-head">
+    <div class="acc-entry-card cx" id="accSecEntry">
+      <div class="acc-entry-head cxh">
         <div class="acc-entry-title" id="accEntryHeading">&#10133; Record Site Expense / Fund Received</div>
         <div class="acc-type-sw">
           <button type="button" class="acc-type-btn exp on" id="accTypeExp" onclick="accSetEntryType('exp')">&#8722; Expense (Spent)</button>
@@ -910,7 +966,7 @@
         </div>
       </form>
       <div class="acc-custom-note">
-        <span id="accCustomStatus">Loaded 765 ledger entries (Aug &ndash; Dec 2026). All edits and new entries save automatically.</span>
+        <span id="accCustomStatus">Ledger loaded. All edits and new entries save automatically.</span>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button type="button" class="acc-btn-sec" style="padding:5px 11px;font-size:11.5px" onclick="accCopyBackup()">Copy Ledger JSON Backup</button>
           <button type="button" class="acc-btn-sec" style="padding:5px 11px;font-size:11.5px;color:#be123c;border-color:#fecdd3" onclick="accClearCustom()">Reset Edits to Original</button>
@@ -922,23 +978,23 @@
     <div class="acc-hl-grid" id="accHlGrid"></div>
 
     <div class="acc-split" id="accSecSplit">
-      <div class="acc-box">
-        <div class="acc-box-h"><span>Where Money Went (Category Share)</span><small style="color:var(--muted);font-weight:600">Click category to filter</small></div>
+      <div class="acc-box cx">
+        <div class="acc-box-h cxh"><span>Where Money Went (Category Share)</span><small style="color:var(--muted);font-weight:600">Click category to filter</small></div>
         <div class="acc-donut" id="accDonut"></div>
       </div>
-      <div class="acc-box">
-        <div class="acc-box-h"><span>Funds Received Summary</span><span id="accFundBadge" style="color:#059669"></span></div>
+      <div class="acc-box cx">
+        <div class="acc-box-h cxh"><span>Funds Received Summary</span><span id="accFundBadge" style="color:#059669"></span></div>
         <div class="tbl-wrap"><table id="accFundTbl"></table></div>
       </div>
     </div>
 
-    <div class="acc-box" id="accSecTop" style="margin-bottom:18px">
-      <div class="acc-box-h"><span>Top 10 Biggest Expenses</span><span id="accTopNote" style="color:var(--muted);font-weight:600"></span></div>
+    <div class="acc-box cx" id="accSecTop" style="margin-bottom:18px">
+      <div class="acc-box-h cxh"><span>Top 10 Biggest Expenses</span><span id="accTopNote" style="color:var(--muted);font-weight:600"></span></div>
       <div class="tbl-wrap"><table id="accTopTbl"></table></div>
     </div>
 
-    <div class="acc-box" id="accSecLedger">
-      <div class="acc-box-h"><span>All Ledger Entries</span><span id="accEntryCount" style="color:var(--muted);font-weight:600"></span></div>
+    <div class="acc-box cx" id="accSecLedger">
+      <div class="acc-box-h cxh"><span>All Ledger Entries</span><span id="accEntryCount" style="color:var(--muted);font-weight:600"></span></div>
       <div class="acc-filter-row">
         <select id="accFilterCat" onchange="accRenderRows()"></select>
         <input type="search" id="accFilterQ" placeholder="Search particulars, party, or UTR..." oninput="accRenderRows()">
@@ -963,8 +1019,8 @@
       </div>
     </div>
 
-    <div class="ppl-card" id="pplFormCard">
-      <div class="acc-entry-head">
+    <div class="ppl-card cx" id="pplFormCard">
+      <div class="acc-entry-head cxh">
         <div class="acc-entry-title" id="pplFormTitle">&#10133; Add New Worker / Staff Personal Details</div>
         <span style="font-size:11.5px;color:var(--muted);font-weight:600" id="pplCountBadge"></span>
       </div>
@@ -1105,8 +1161,8 @@
       </form>
     </div>
 
-    <div class="acc-box">
-      <div class="acc-box-h"><span>All Registered Workers &amp; Staff</span><span id="pplListStat" style="color:var(--muted);font-weight:600"></span></div>
+    <div class="acc-box cx">
+      <div class="acc-box-h cxh"><span>All Registered Workers &amp; Staff</span><span id="pplListStat" style="color:var(--muted);font-weight:600"></span></div>
       <div class="ppl-filter">
         <input type="search" id="pplSearchQ" placeholder="Search by name, EP no., mobile, Aadhaar, or trade..." oninput="pplRenderList()">
         <select id="pplFilterCon" onchange="pplRenderList()"><option value="">All Contractors</option></select>
@@ -1598,7 +1654,7 @@ function renderView() {
   const sp = splitDay(data), tk = trackDay(data, sp);
   const pills = sp.groups.map(g => {
     const note = g.night.length ? ` <span class="night-note">(+${g.night.length} night)</span>` : "";
-    return `<div class="stat-pill"><span class="stat-label">${cleanLabel(g.contractor)}${note}</span><span class="stat-num">${g.present.length}</span></div>`;
+    return `<div class="stat-pill"><span class="stat-label">${esc(cleanLabel(g.contractor))}${note}</span><span class="stat-num">${g.present.length}</span></div>`;
   }).join("");
   const kpis = '<div class="avail-row">' +
     kpi("k-ok", "ok", sp.present, "Present today", "Main shift " + (DAY_START || "-")) +
@@ -1607,13 +1663,13 @@ function renderView() {
 
   const track =
     trackBlock("blk-in", "t-in", "1. Not punched IN (IN missing)", "These workers have only an OUT punch today. Ask the supervisor for their IN time.", tk.mIn, ["Worker", "Contractor", "Trade", "What is recorded"],
-      r => `<tr><td><strong>${r.name}</strong></td><td>${cleanLabel(r.contractor)}</td><td>${r.trade}</td><td><span class="time-chip">${r.t}</span> <span class="tag" style="--c:var(--sky);--s:var(--skys)">OUT only - IN missing</span></td></tr>`) +
+      r => `<tr><td><strong>${esc(r.name)}</strong></td><td>${esc(cleanLabel(r.contractor))}</td><td>${esc(r.trade)}</td><td><span class="time-chip">${esc(r.t)}</span> <span class="tag" style="--c:var(--sky);--s:var(--skys)">OUT only - IN missing</span></td></tr>`) +
     trackBlock("blk-out", "t-out", tk.isLast ? "2. Not punched OUT (OUT pending today)" : "2. Not punched OUT (OUT missing)", tk.isLast ? "Today is not over, so many OUT punches are still to come. Check again after the evening export." : "These workers have only an IN punch. Ask the supervisor for their OUT time.", tk.mOut, ["Worker", "Contractor", "Trade", "What is recorded"],
-      r => `<tr><td><strong>${r.name}</strong></td><td>${cleanLabel(r.contractor)}</td><td>${r.trade}</td><td><span class="time-chip">${r.t}</span> <span class="tag" style="--c:var(--mis);--s:var(--miss)">IN only - OUT missing</span></td></tr>`) +
+      r => `<tr><td><strong>${esc(r.name)}</strong></td><td>${esc(cleanLabel(r.contractor))}</td><td>${esc(r.trade)}</td><td><span class="time-chip">${esc(r.t)}</span> <span class="tag" style="--c:var(--mis);--s:var(--miss)">IN only - OUT missing</span></td></tr>`) +
     trackBlock("blk-abs", "t-abs", "3. Not punched whole day", "These workers were on site on 2 or more of the last 7 days but have no punch at all today. Confirm whether they are absent, on leave or have left.", tk.absent, ["Worker", "Contractor", "Trade", "Last seen"],
-      r => `<tr><td><strong>${r.name}</strong></td><td>${cleanLabel(r.contractor)}</td><td>${r.trade}</td><td><span class="tag" style="--c:var(--abs);--s:var(--abss)">${r.last}</span></td></tr>`) +
+      r => `<tr><td><strong>${esc(r.name)}</strong></td><td>${esc(cleanLabel(r.contractor))}</td><td>${esc(r.trade)}</td><td><span class="tag" style="--c:var(--abs);--s:var(--abss)">${esc(r.last)}</span></td></tr>`) +
     trackBlock("blk-can", "t-can", "4. Active in register, not punching " + CANCEL_DAYS + "+ days", "ACTIVE in your register (Form IV) but no punch for " + CANCEL_DAYS + " or more days, or never punched since 22 Sep. Follow the ACTION REQUIRED column and decide whether to cancel.", tk.cancel, ["Worker", "Last punch / days", "ACTION REQUIRED"],
-      r => { const ac = actionFor(r); return `<tr><td><strong>${r.name}</strong><div class="sub">${cleanLabel(r.contractor)} &middot; ${r.trade}</div></td><td><span class="tag" style="--c:#475569;--s:#e2e8f0">${r.never ? "Never punched" : "Last " + r.last}</span> <span class="tag" style="--c:#fff;--s:#475569">${r.days} days</span></td><td><span class="tag act ${ac[1]}">${ac[0]}</span>${r.pend ? `<div class="pend">Register pending: ${r.pend}</div>` : (r.status === "PENDING" ? `<div class="pend">Register status: pending</div>` : "")}</td></tr>`; });
+      r => { const ac = actionFor(r); return `<tr><td><strong>${esc(r.name)}</strong><div class="sub">${esc(cleanLabel(r.contractor))} &middot; ${esc(r.trade)}</div></td><td><span class="tag" style="--c:#475569;--s:#e2e8f0">${r.never ? "Never punched" : "Last " + r.last}</span> <span class="tag" style="--c:#fff;--s:#475569">${r.days} days</span></td><td><span class="tag act ${ac[1]}">${ac[0]}</span>${r.pend ? `<div class="pend">Register pending: ${r.pend}</div>` : (r.status === "PENDING" ? `<div class="pend">Register status: pending</div>` : "")}</td></tr>`; });
 
   const sections = sp.groups.map(g => {
     const pCount = g.present.length;
@@ -1621,25 +1677,25 @@ function renderView() {
     const tCount = pCount + otCount;
     const rows = g.present.map((w, i) => {
       const chips = w.punches.map(t => `<span class="time-chip${t < DAY_CUT ? " early" : ""}">${t}</span>`).join("");
-      return `<tr><td style="width:40px;color:#64748b;">${i + 1}</td><td><strong>${w.name}</strong></td><td style="color:#475569;">${w.trade}</td><td>${chips}</td></tr>`;
+      return `<tr><td style="width:40px;color:#64748b;">${i + 1}</td><td><strong>${esc(w.name)}</strong></td><td style="color:#475569;">${esc(w.trade)}</td><td>${chips}</td></tr>`;
     }).join("");
     let nightRows = "";
     if (otCount) {
       nightRows = `<tr><td colspan="4" class="night-sep">Night OT carry-over &mdash; worked previous day, not counted today (${otCount})</td></tr>` +
-        g.night.map(w => `<tr class="night-row"><td style="color:#7c3aed;">&ndash;</td><td><strong>${w.name}</strong></td><td style="color:#475569;">${w.trade}</td><td>${w.punches.map(t => `<span class="time-chip early">${t}</span>`).join("")}</td></tr>`).join("");
+        g.night.map(w => `<tr class="night-row"><td style="color:#7c3aed;">&ndash;</td><td><strong>${esc(w.name)}</strong></td><td style="color:#475569;">${esc(w.trade)}</td><td>${w.punches.map(t => `<span class="time-chip early">${t}</span>`).join("")}</td></tr>`).join("");
     }
     const ua = g.contractor === "UNASSIGNED";
-    const uaNote = ua ? `<tr><td colspan="4" class="ua-note">New / unknown person(s) &mdash; not in the register. Tell Claude their contractor and trade.</td></tr>` : "";
+    const uaNote = ua ? `<tr><td colspan="4" class="ua-note">New / unknown person(s) &mdash; not in the register. Assign a contractor and trade in People Details.</td></tr>` : "";
     const badges =
       `<span class="ctr-m p">Present: ${pCount}</span>` +
       `<span class="ctr-m ot">OT: ${otCount}</span>` +
       `<span class="ctr-m tot">Total: ${tCount}</span>`;
-    return `<details class="ctr-drop${ua ? " unassigned" : ""}"><summary class="ctr-sum"><span class="ctr-name">${ua ? "&#9888; " : ""}${cleanLabel(g.contractor)}</span><span class="ctr-pills">${badges}</span></summary><div class="tbl-wrap"><table><thead><tr><th>#</th><th>Worker</th><th>Trade</th><th>Punches</th></tr></thead><tbody>${uaNote}${rows}${nightRows}</tbody></table></div></details>`;
+    return `<details class="ctr-drop${ua ? " unassigned" : ""}"><summary class="ctr-sum"><span class="ctr-name">${ua ? "&#9888; " : ""}${esc(cleanLabel(g.contractor))}</span><span class="ctr-pills">${badges}</span></summary><div class="tbl-wrap"><table><thead><tr><th>#</th><th>Worker</th><th>Trade</th><th>Punches</th></tr></thead><tbody>${uaNote}${rows}${nightRows}</tbody></table></div></details>`;
   }).join("");
 
-  target.innerHTML = `<div class="summary-panel"><div class="summary-top"><div class="summary-total">Present Today (${data.date}): ${sp.present}</div><div class="summary-day">${data.day}</div></div>${kpis}<div class="stat-grid">${pills}</div></div>` +
-    `${sections}` +
-    `<div class="sec-h">Follow-up list &mdash; people to track</div>${track}`;
+  target.innerHTML = `<div class="summary-panel"><div class="summary-top"><div class="summary-total">${isTodayData(data) ? "Present Today" : "Present on " + data.date}: ${sp.present}</div><div class="summary-day">${data.day}</div></div>${kpis}<div class="cx cx-in"><div class="cxh">Headcount by contractor</div><div class="stat-grid">${pills}</div></div></div>` +
+    `<div class="cx"><div class="cxh">Contractor-wise attendance <span class="cxn">${sp.groups.length} contractors</span></div>${sections}</div>` +
+    `<div class="cx"><div class="cxh">Follow-up list &mdash; people to track</div>${track}</div>`;
 }
 
 function copyWa() {
@@ -1850,7 +1906,7 @@ function flBuild() {
   const names = [];
   document.querySelectorAll("#dlrBody details:not(.track)").forEach(d => { if (d.dataset.fl !== "x") names.push(flSecName(d)); });
   const cur = flNorm(document.getElementById("flQ").value);
-  box.innerHTML = names.map((n, i) => `<button type="button" class="fl-chip${flNorm(n) === cur ? " on" : ""}" data-i="${i}">${n}</button>`).join("");
+  box.innerHTML = names.map((n, i) => `<button type="button" class="fl-chip${flNorm(n) === cur ? " on" : ""}" data-i="${i}">${esc(n)}</button>`).join("");
   box.querySelectorAll(".fl-chip").forEach(b => b.onclick = () => {
     const q = document.getElementById("flQ"), n = names[+b.dataset.i];
     q.value = flNorm(q.value) === flNorm(n) ? "" : n;
@@ -2142,7 +2198,7 @@ function _pfOpen(i) {
   document.getElementById("pfTtl").textContent = p.name + (p.ep ? " \u00B7 EP " + p.ep : "");
   document.getElementById("pfBody").innerHTML =
     `<div class="pf-card"><div class="pf-head"><div class="pf-av">${esc(ini)}</div><div><div class="pf-nm">${esc(p.name)}</div><div class="pf-sb">${esc([p.ep ? "EP " + p.ep : "", p.trade, p.contractor].filter(Boolean).join(" \u00B7 "))}</div></div><div class="pf-st ${stc}">${esc(stt)}</div></div></div>` +
-    pfSections(p).map(sec => `<div class="pf-card"><div class="pf-h">${sec[0]}</div><div class="pf-g">` +
+    pfSections(p).map(sec => `<div class="pf-card cx"><div class="pf-h cxh">${sec[0]}</div><div class="pf-g">` +
       sec[1].map(f => `<div class="pf-f${f[2] ? " full" : ""}"><div class="k">${f[0]}</div><div class="v${f[1] ? "" : " e"}">${f[1] ? esc(f[1]) : "&mdash;"}</div></div>`).join("") + `</div></div>`).join("") +
     `<div class="pf-note">Confidential &mdash; contains personal data. For office use only.</div>`;
   document.getElementById("pfOv").classList.add("on");
@@ -3304,6 +3360,40 @@ const SYNC_KEYS = ["oec_site_accounts_ledger_v2","dlr_punch_upload_v1","dlr_work
   setInterval(function(){if(!document.hidden)pull()},15000);
   document.addEventListener("visibilitychange",function(){if(!document.hidden)pull()});
   window.addEventListener("online",pull);
+})();
+</script>
+
+<script>
+/* ---- Professional layer: helpers, collapsibles, safety ---- */
+(function(){
+  document.addEventListener("click",function(e){
+    var h=e.target.closest(".cxh");if(!h||!h.parentElement.classList.contains("cx"))return;
+    if(e.target.closest("button,a,input,select,label")&&e.target!==h&&!e.target.classList.contains("cxn"))return;
+    h.parentElement.classList.toggle("collapsed");
+  });
+  function expand(el){while(el){if(el.classList&&el.classList.contains("cx"))el.classList.remove("collapsed");el=el.parentElement}}
+  ["accStartEdit","pplStartEdit","pfEditCurrent"].forEach(function(n){
+    var f=window[n];if(typeof f!=="function")return;
+    window[n]=function(){expand(document.getElementById("accSecEntry"));expand(document.getElementById("pplFormCard"));return f.apply(this,arguments)}});
+  var sc=window.accScrollTo;if(typeof sc==="function")window.accScrollTo=function(id){expand(document.getElementById(id));return sc(id)};
+  var gt=window.goTo;if(typeof gt==="function")window.goTo=function(id){expand(document.getElementById(id));return gt(id)};
+  /* expand / collapse all tools */
+  function tools(afterSel,scope){
+    var a=document.querySelector(afterSel);if(!a||a.parentElement.querySelector(".cx-tools[data-s='"+scope+"']"))return;
+    var d=document.createElement("div");d.className="cx-tools";d.dataset.s=scope;
+    d.innerHTML='<button type="button" data-a="open">Expand all</button><button type="button" data-a="close">Collapse all</button>';
+    d.onclick=function(e){var b=e.target.closest("button");if(!b)return;var root=document.querySelector(scope);
+      root.querySelectorAll(".cx").forEach(function(c){c.classList.toggle("collapsed",b.dataset.a==="close")});
+      root.querySelectorAll("details.ctr-drop,details.track").forEach(function(c){c.open=b.dataset.a==="open"})};
+    a.parentNode.insertBefore(d,a)}
+  tools("#dlrBody","#dlrMainView");tools("#accKpiGrid","#accModule");tools("#pplFormCard","#pplModule");
+  /* back to top */
+  var t=document.createElement("button");t.id="toTop";t.type="button";t.setAttribute("aria-label","Back to top");t.innerHTML="&#8593;";
+  t.onclick=function(){window.scrollTo({top:0,behavior:"smooth"})};document.body.appendChild(t);
+  window.addEventListener("scroll",function(){t.classList.toggle("on",window.scrollY>500)},{passive:true});
+  /* live date badge */
+  function clk(){var b=document.getElementById("clockBadge");if(b)b.textContent=new Date().toLocaleDateString("en-IN",{weekday:"short",day:"2-digit",month:"short",year:"numeric"})}
+  clk();setInterval(clk,60000);
 })();
 </script>
 </body>
