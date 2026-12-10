@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a1626">
+<meta name="color-scheme" content="light">
 <title>ON Engineers &amp; Construction — Workforce &amp; Accounts Portal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -799,6 +801,201 @@ details{border-radius:var(--r-md)}
  tr,.kpi{break-inside:avoid}
 }
 </style>
+
+<style id="oec-premium-responsive">
+/* OEC PREMIUM RESPONSIVE EXPERIENCE — visual layer only; existing app logic is preserved */
+:root{
+  --oec-radius:20px;
+  --oec-focus:0 0 0 3px rgba(232,169,26,.24);
+  --oec-ease:cubic-bezier(.2,.75,.25,1);
+}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{min-height:100vh;min-height:100dvh}
+button,input,select,textarea{font:inherit}
+button,a,select,summary{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{
+  outline:3px solid rgba(232,169,26,.7);outline-offset:2px
+}
+.portal{
+  width:min(100%,1440px);max-width:1440px;
+  border:1px solid rgba(148,163,184,.22);
+  border-radius:26px;
+  box-shadow:0 28px 80px rgba(10,22,38,.14),0 4px 14px rgba(10,22,38,.05)
+}
+.banner{
+  padding:26px clamp(18px,3vw,42px) 20px;
+  border-radius:25px 25px 0 0;
+  background:
+    radial-gradient(600px 280px at 92% -25%,rgba(232,169,26,.30),transparent 65%),
+    radial-gradient(520px 280px at 0% 120%,rgba(56,189,248,.18),transparent 65%),
+    linear-gradient(125deg,#081525 0%,#102b49 58%,#17436b 100%)
+}
+.brand-title{letter-spacing:-.045em}
+.main{padding:clamp(16px,2.4vw,32px) clamp(14px,2.4vw,34px) 14px}
+#accModule,#pplModule{padding:clamp(14px,2.4vw,32px)}
+.summary-panel,.wk,.fl,.pfbar,.acc-entry-card,.ppl-card,.acc-box,.acc-kpi,.acc-hl,details{
+  box-shadow:0 5px 20px rgba(15,23,42,.045);
+  transition:box-shadow .2s var(--oec-ease),border-color .2s var(--oec-ease),transform .2s var(--oec-ease)
+}
+.summary-panel,.acc-entry-card,.ppl-card,.acc-box{border-radius:20px}
+.kpi,.acc-kpi{border-radius:17px}
+.kpi.click:hover,.acc-hl:hover{transform:translateY(-2px)}
+.tab,.mod-btn,.acc-pill,.fl-chip,.wk-item,.acc-btn-xls,.acc-btn-pdf,.acc-btn-sec,
+.wa-btn,.pdf-btn,.lg-go,.pf-top button{
+  transition:transform .16s var(--oec-ease),filter .16s var(--oec-ease),box-shadow .16s var(--oec-ease),background .16s var(--oec-ease)
+}
+button{touch-action:manipulation}
+button:active{transform:scale(.985)}
+input,select,textarea{max-width:100%;min-width:0}
+.tbl-wrap{border:1px solid var(--line);border-radius:13px}
+.tbl-wrap table{border:0}
+.tbl-wrap thead th{position:sticky;top:0;z-index:1}
+tbody tr:hover td{background:#f4f8fd}
+#loginOv{padding:clamp(12px,3vw,28px);padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.lg-shell{width:min(100%,1060px);border-radius:28px}
+.lg-hero{padding:clamp(28px,4vw,48px)}
+.lg-shell .lg-card{padding:clamp(26px,4vw,44px) clamp(22px,3.4vw,38px) !important}
+.lg-card input,.pin-card input{min-height:48px}
+.lg-go{min-height:48px}
+#toTop{
+  position:fixed;right:22px;bottom:22px;z-index:1200;width:46px;height:46px;
+  border:1px solid rgba(255,255,255,.25);border-radius:15px;background:#102b49;color:#fff;
+  box-shadow:0 8px 24px rgba(10,22,38,.25);font-size:22px;cursor:pointer;
+  opacity:0;pointer-events:none;transform:translateY(8px);transition:all .2s ease
+}
+#toTop.on{opacity:1;pointer-events:auto;transform:translateY(0)}
+.foot{padding-left:18px;padding-right:18px}
+.pf-wrap{width:min(100%,960px)}
+.pf-card{border-radius:20px}
+.pf-top{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+#pinOv{padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom))}
+@media(min-width:1200px){
+  .main{padding-left:38px;padding-right:38px}
+  #accModule,#pplModule{padding-left:38px;padding-right:38px}
+  .avail-row{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media(max-width:900px){
+  body{padding:0}
+  .portal{width:100%;border-radius:0;border:0}
+  .banner{border-radius:0;position:sticky;top:0}
+  .lg-shell{grid-template-columns:1fr;max-width:480px}
+  .lg-hero{display:none}
+  .lg-shell .lg-card{border-radius:24px!important}
+  .exec-strip{grid-template-columns:1fr}
+  .exec-badges{justify-content:flex-start}
+  .acc-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .acc-kpi.hero-bal{grid-column:1/-1}
+  .acc-split{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+  html{scroll-padding-top:145px}
+  body{padding:0;background:#f4f6fb}
+  .banner{padding:13px 14px 12px;gap:9px}
+  .brand{gap:11px}
+  .logo{width:52px;height:52px;border-radius:14px;padding:4px}
+  .brand-title{font-size:clamp(16px,4.3vw,20px);line-height:1.15}
+  .brand-sub{font-size:9px;letter-spacing:.1em;margin-top:4px}
+  .brand-tag{font-size:8.5px;margin-top:5px;padding:3px 8px}
+  .nav-controls{gap:8px;margin-top:2px}
+  .month-dd{min-height:42px;width:100%;font-size:13px}
+  .tabs{margin:0 -14px;padding:5px 14px 8px;gap:7px}
+  .tab{min-width:50px;padding:7px 8px 6px;border-radius:12px}
+  .tab .tb-d{font-size:17px}
+  .tab .tb-w,.tab .tb-m{font-size:8px}
+  .mod-bar{width:100%;display:flex}
+  .mod-btn{flex:1;justify-content:center;min-height:40px;padding:8px 7px;font-size:11px}
+  .main{padding:12px 10px 8px}
+  #accModule,#pplModule{padding:12px 10px 22px}
+  .toolbar{gap:8px}
+  .toolbar .lo-btn,.wa-btn{min-height:43px}
+  .summary-panel{padding:12px;border-radius:16px;margin-bottom:12px}
+  .summary-top{padding-bottom:11px;margin-bottom:12px}
+  .summary-total{font-size:16px}
+  .avail-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .kpi{padding:11px 10px;border-radius:13px}
+  .kpi .n{font-size:clamp(23px,6vw,29px)}
+  .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .stat-pill{padding:8px 9px;font-size:10.5px}
+  .stat-num{font-size:12px}
+  .sec-h{margin:17px 2px 8px}
+  details{border-radius:13px;margin-bottom:8px}
+  summary{padding:12px;font-size:11.5px}
+  .note{padding:9px 12px;font-size:11px}
+  .tbl-wrap{max-width:100%;overflow-x:auto}
+  .tbl-wrap table{min-width:540px;table-layout:auto;font-size:11.5px}
+  .tbl-wrap th,.tbl-wrap td{padding:8px 9px;white-space:normal;overflow-wrap:anywhere}
+  .tbl-wrap:not(.wide) table{min-width:0;table-layout:fixed}
+  .tbl-wrap:not(.wide) th,.tbl-wrap:not(.wide) td{padding:7px 5px;font-size:10.5px}
+  .tbl-wrap.wide table{min-width:620px}
+  .wk,.fl,.pfbar{padding:12px;border-radius:15px}
+  .wk-in,.fl-in{display:grid;grid-template-columns:1fr}
+  .wk-in input,.fl-in input{width:100%;min-height:43px}
+  .wk-in button,.wk-in select,.fl-in button{min-height:42px}
+  .pfrow{align-items:stretch}
+  .pf-load,.pfrow button{min-height:42px}
+  .pf-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .pf-card{padding:14px;border-radius:16px}
+  .pf-nm{font-size:19px}
+  .pf-st{margin-left:0}
+  .ctr-sum{padding:10px 11px}
+  .ctr-name{font-size:11.5px}
+  .acc-top-bar,.ppl-top{align-items:flex-start}
+  .acc-per-strip{width:100%;border-radius:14px}
+  .acc-pill{padding:8px 12px}
+  .acc-dl-group{width:100%}
+  .acc-dl-group button{flex:1;justify-content:center;min-height:42px}
+  .acc-entry-card,.ppl-card{padding:13px;border-radius:16px}
+  .acc-form-grid,.ppl-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .acc-fg.span2,.ppl-fg.span2{grid-column:span 2}
+  .ppl-fg.span4{grid-column:span 2}
+  .acc-kpi-grid{gap:8px}
+  .acc-kpi{padding:12px;border-radius:14px}
+  .acc-kpi b{font-size:19px;overflow-wrap:anywhere}
+  .acc-kpi.hero-bal b{font-size:25px}
+  .acc-hl-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .acc-hl{padding:10px;border-radius:12px}
+  .acc-hl b{font-size:14px}
+  .acc-filter-row{grid-template-columns:1fr 1fr}
+  .acc-filter-row input{grid-column:1/-1}
+  .acc-filter-row input,.acc-filter-row select{min-height:40px;min-width:0}
+  .acc-donut{gap:10px}
+  .acc-donut svg{width:min(145px,42vw);height:auto}
+  .acc-dl{min-width:min(100%,180px)}
+  .acc-box{padding:13px;border-radius:15px}
+  .lg-card{padding:27px 20px 24px}
+  .lg-card h1{font-size:20px}
+  .lg-logo{width:66px;height:66px}
+  .foot{font-size:10px;padding:13px 10px 18px}
+  #toTop{right:12px;bottom:max(12px,env(safe-area-inset-bottom));width:42px;height:42px}
+}
+@media(max-width:390px){
+  .brand-title{font-size:15px}
+  .brand-sub{font-size:8px}
+  .brand-tag{font-size:8px}
+  .avail-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat-grid{grid-template-columns:1fr}
+  .acc-kpi-grid{grid-template-columns:1fr 1fr}
+  .acc-form-grid,.ppl-grid{grid-template-columns:1fr}
+  .acc-fg.span2,.ppl-fg.span2,.ppl-fg.span4{grid-column:span 1}
+  .pf-g{grid-template-columns:1fr}
+  .pf-top .ttl{font-size:13px}
+}
+@media(hover:none){
+  .tab:hover,.mod-btn:hover,.acc-hl:hover,.kpi.click:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+@media print{
+  body{padding:0;background:#fff}
+  .portal{width:100%;max-width:none;border:0;border-radius:0;box-shadow:none}
+  .banner{position:static;box-shadow:none;border-radius:0}
+  #toTop,.toast,.nav-controls,.toolbar button,.mod-bar{display:none!important}
+  .main,#accModule,#pplModule{padding:10px}
+  details{break-inside:avoid}
+}
+</style>
+
 </head>
 <body>
 <div id="loginOv"><div class="lg-shell">
