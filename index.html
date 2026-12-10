@@ -736,6 +736,23 @@
   .rm-free{font-size:12px;font-weight:800;color:var(--rt,#334155)}
   .rm-ppl{margin-top:6px;font-size:11px;color:#334155;line-height:1.45;word-break:break-word}
   .rm-ppl i{font-style:normal;color:#64748b}
+  details.rm-card{padding:0!important;cursor:default;display:block}
+  details.rm-card>summary{display:block!important;background:none!important;border:0!important;box-shadow:none!important;padding:11px 12px 26px!important;min-height:0!important;font-size:inherit!important;text-transform:none!important;letter-spacing:normal!important}
+  details.rm-card>summary::before{display:none!important}
+  details.rm-card>summary .rm-top{display:flex}
+  details.rm-card>summary{list-style:none;cursor:pointer;position:relative}
+  details.rm-card>summary::-webkit-details-marker{display:none}
+  details.rm-card>summary::after{content:"\25BE";position:absolute;right:12px;bottom:10px;color:var(--rt,#334155);font-size:14px}
+  details.rm-card[open]>summary::after{content:"\25B4"}
+  details.rm-card .rm-ppl{padding:0 12px 12px;margin:0}
+  .rm-p{background:#fff;border:1px solid var(--rc,#cbd5e1);border-radius:10px;padding:7px 9px;margin-top:6px}
+  .rm-p b{font-size:12.5px}.rm-p i{font-style:normal;color:#64748b;font-size:11px}
+  .rm-pc{font-size:10.5px;color:#64748b;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+  .rm-call{display:inline-block;margin-top:4px;background:#0a1626;color:#fff!important;text-decoration:none;font-weight:700;font-size:12.5px;border-radius:999px;padding:4px 11px}
+  .rm-nomob{display:inline-block;margin-top:4px;font-size:11.5px;color:#be123c;font-weight:700}
+  .rm-showlist{margin-top:8px;width:100%;font-family:inherit;font-size:12px;font-weight:700;padding:7px;border-radius:9px;border:1px solid #cbd5e1;background:#fff;cursor:pointer}
+  .rm-grid{align-items:start}
+  summary.rm-sum{list-style:none;cursor:pointer}summary.rm-sum::-webkit-details-marker{display:none}
   .rm-g{--rc:#10b981;--rs:#ecfdf5;--rt:#047857}
   .rm-a{--rc:#f59e0b;--rs:#fffbeb;--rt:#b45309}
   .rm-r{--rc:#e11d48;--rs:#fff1f2;--rt:#be123c}
@@ -1392,8 +1409,8 @@ tbody tr:hover td{background:#f4f8fd}
       </form>
     </div>
 
-    <div class="acc-box rm-wrap" id="rmPanel">
-      <div class="acc-box-h"><span>&#128716; Room Occupancy &mdash; where can I adjust people? (max 5 per room)</span><span id="rmStat" style="color:var(--muted);font-weight:600"></span></div>
+    <details class="acc-box rm-wrap" id="rmPanel" open>
+      <summary class="acc-box-h rm-sum"><span>&#128716; Room Occupancy &mdash; where can I adjust people? (max 5 per room)</span><span id="rmStat" style="color:var(--muted);font-weight:600"></span></summary>
       <div class="rm-kpis" id="rmKpis"></div>
       <div class="rm-tools">
         <span>Show empty rooms 1 to</span><input type="number" id="rmTotal" min="0" max="200" placeholder="e.g. 26" oninput="pplRenderRooms()">
@@ -1401,7 +1418,7 @@ tbody tr:hover td{background:#f4f8fd}
         <span style="font-weight:500">Green = 1&ndash;3 people (can add) &bull; Amber = 4 (1 bed left) &bull; Red = 5 (full) &bull; Counts ACTIVE workers only</span>
       </div>
       <div class="rm-grid" id="rmGrid"></div>
-    </div>
+    </details>
 
     <div class="acc-box cx">
       <div class="acc-box-h cxh"><span>All Registered Workers &amp; Staff</span><span id="pplListStat" style="color:var(--muted);font-weight:600"></span></div>
@@ -2433,6 +2450,10 @@ function pfDecorate() {
 }
 function pplDlrRooms() {
   const t = document.getElementById("dlrBody"); if (!t || !PF.length) return;
+  pplBuildRoomMap();
+  const sig = Object.keys(RM_MAP).sort().map(k => k + ":" + RM_MAP[k].map(p => p.name + p.mobile + p.ep).join(",")).join("|");
+  if (document.getElementById("rmMini") && window.__rmSig === sig) return;
+  window.__rmSig = sig;
   pplRenderRooms();
   let d = document.getElementById("rmMini");
   if (!d) { d = document.createElement("details"); d.id = "rmMini"; d.className = "dd"; t.parentNode.insertBefore(d, t); }
@@ -3365,9 +3386,12 @@ function pplRenderRooms() {
     const ppl = RM_MAP[r] || [], n = ppl.length, cls = pplRoomClass(n), free = RM_CAP - n;
     let beds = ""; for (let i = 0; i < Math.max(RM_CAP, n); i++) beds += '<span class="rm-bed' + (i < n ? ' f' : '') + '"></span>';
     const msg = n === 0 ? "Empty &mdash; 5 beds free" : n <= 3 ? "&#10003; " + free + " more can fit" : n === 4 ? "1 more can fit" : n === 5 ? "FULL" : "OVER by " + (n - RM_CAP);
-    const list = ppl.map(p => accEsc(pfTitleCase(p.name)) + ' <i>(' + accEsc(p.ep || "no EP") + ')</i>').join("<br>");
-    const cons = [...new Set(ppl.map(p => p.contractor).filter(Boolean))].join(", ");
-    return '<button type="button" class="rm-card ' + cls + '" onclick="pplPickRoom(\'' + r.replace(/'/g, "") + '\')"><div class="rm-top"><span class="rm-no">Room ' + accEsc(r) + '</span><span class="rm-cnt">' + n + '/' + RM_CAP + '</span></div><div class="rm-beds">' + beds + '</div><div class="rm-free">' + msg + '</div>' + (n ? '<div class="rm-ppl">' + list + '<br><i>' + accEsc(cons) + '</i></div>' : '') + '</button>';
+    const rows = ppl.map(p => {
+      const mob = String(p.mobile || "").replace(/[^0-9+]/g, "");
+      const call = mob ? '<a class="rm-call" href="tel:' + mob + '" onclick="event.stopPropagation()">&#128222; ' + accEsc(p.mobile) + '</a>' : '<span class="rm-nomob">no mobile no.</span>';
+      return '<div class="rm-p"><div><b>' + accEsc(pfTitleCase(p.name)) + '</b> <i>' + accEsc(p.ep ? "EP " + p.ep : "no EP") + '</i></div><div class="rm-pc">' + accEsc(p.contractor || "") + '</div><div>' + call + '</div></div>';
+    }).join("");
+    return '<details class="rm-card ' + cls + '"><summary><div class="rm-top"><span class="rm-no">Room ' + accEsc(r) + '</span><span class="rm-cnt">' + n + '/' + RM_CAP + '</span></div><div class="rm-beds">' + beds + '</div><div class="rm-free">' + msg + '</div></summary>' + (n ? '<div class="rm-ppl">' + rows + '<button type="button" class="rm-showlist" onclick="pplPickRoom(\'' + r.replace(/'/g, "") + '\')">Show in worker list</button></div>' : '<div class="rm-ppl">Nobody in this room.</div>') + '</details>';
   }).join("") : '<div style="color:var(--muted);font-size:13px">No rooms assigned yet. Click "Update rooms from Form IV" or fill Room No. in each worker profile.</div>';
 }
 function pfTitleCase(s) { return String(s || "").toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase()); }
