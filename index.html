@@ -1119,6 +1119,17 @@ tbody tr:hover td{background:#f4f8fd}
 .mod-btn{flex:0 0 auto!important;scroll-snap-align:center}
 @media (max-width:760px){.mod-bar{width:100%!important}.mod-btn{min-height:40px;padding:8px 14px!important;font-size:12px!important}}
 </style>
+<style>
+/* summary: contractor-wise mini table must not break names letter by letter on phones */
+.sum-det-in{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.sum-mini{min-width:440px;table-layout:auto!important}
+.sum-mini th,.sum-mini td,.sum-names-t th,.sum-names-t td{white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important}
+.sum-mini td:first-child,.sum-mini th:first-child{min-width:130px}
+.sum-names-t{min-width:760px;width:100%;table-layout:auto!important}
+.sum-names-t td,.sum-names-t th{padding:6px 8px!important}
+.sum-mini td:first-child{white-space:normal!important}
+.sum-mini td:first-child strong{white-space:nowrap}
+</style>
 </head>
 <body>
 <div id="loginOv"><div class="lg-shell">
