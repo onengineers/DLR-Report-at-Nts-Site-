@@ -2436,13 +2436,14 @@ function wkRender() {
     const data = DB[wkMonth][d];
     dayCutoff(data);
     let rec = null;
-    data.groups.forEach(g => g.workers.forEach(w => { if (w.name === wkSel.name && w.trade === wkSel.trade) rec = { w: w, night: isNight(w), c: g.contractor }; }));
+    data.groups.forEach(g => g.workers.forEach(w => { if (w.name === wkSel.name && w.trade === wkSel.trade) rec = { w: w, night: isNight(w), c: g.contractor, ot: isNight(w) ? 0 : otMin(w, shiftEndFor(g.contractor)) }; }));
     rows.push({ d: d, date: data.date, day: data.day, rec: rec });
   });
   DAY_CUT = sc; DAY_START = ss;
   const pres = rows.filter(r => r.rec && !r.rec.night).length;
   const nig = rows.filter(r => r.rec && r.rec.night).length;
   const abs = rows.length - pres - nig;
+  const otTot = rows.reduce((a, r) => a + ((r.rec && !r.rec.night && r.rec.ot) ? r.rec.ot : 0), 0);
   const body = rows.map(r => {
     let tag, punches = "";
     if (!r.rec) tag = '<span class="tag st-a">Not punched</span>';
@@ -2452,12 +2453,13 @@ function wkRender() {
     return `<tr><td>${r.date}</td><td>${r.day.slice(0, 3)}</td><td>${tag}</td><td>${punches}</td><td>${r.rec && !r.rec.night ? otCell(r.rec.w, shiftEndFor(r.rec.c)) : ""}</td></tr>`;
   }).join("");
   const mTxt = document.getElementById("wkM").selectedOptions[0].textContent;
-  wkLast = { sel: wkSel, rows: rows, pres: pres, nig: nig, abs: abs, mTxt: mTxt };
+  wkLast = { sel: wkSel, rows: rows, pres: pres, nig: nig, abs: abs, mTxt: mTxt, otTot: otTot };
   document.getElementById("wkPanel").innerHTML = `<div class="wk-card"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap"><div class="wk-name">${wkSel.name}</div><button type="button" class="pdf-btn" onclick="wkExport()">Export PDF</button></div><div class="wk-sub">${wkSel.trade} &middot; ${cleanLabel(wkSel.contractor)} &middot; ${mTxt}</div>` +
     `<div class="avail-row">` +
     kpi("k-ok", "ok", pres, "Days present", "of " + rows.length + " days recorded") +
     kpi("k-nig", "nig", nig, "Night OT only", "carry-over days") +
-    kpi("k-abs", "abs", abs, "Days not punched", "no record") + `</div>` +
+    kpi("k-abs", "abs", abs, "Days not punched", "no record") +
+    kpi("k-nig", "nig", otTot ? fmtOT(otTot) : "0m", "Total OT", "after " + shiftEndFor(wkSel.contractor)) + `</div>` +
     `<div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Day</th><th>Status</th><th>Punches</th><th>OT</th></tr></thead><tbody>${body}</tbody></table></div></div>`;
 }
 
@@ -2469,7 +2471,7 @@ function wkPdfString() {
   const t = (x, yy, str, sz, b, col) => `BT /${b ? "F2" : "F1"} ${sz} Tf ${(col || INK).join(" ")} rg 1 0 0 1 ${x} ${yy} Tm (${pdfEsc(str)}) Tj ET`;
   const T = (x, yy, str, sz, b, col) => c.push(t(x, yy, str, sz, b, col));
   const R = (x, yy, w, h, col) => c.push(`${col.join(" ")} rg ${x} ${yy} ${w} ${h} re f`);
-  const head = () => { R(M, y - 5, W - 2 * M, 19, [0.9, 0.92, 0.96]); T(M + 6, y, "Date", 9, 1); T(125, y, "Day", 9, 1); T(175, y, "Status", 9, 1); T(320, y, "Punches", 9, 1); y -= 22; };
+  const head = () => { R(M, y - 5, W - 2 * M, 19, [0.9, 0.92, 0.96]); T(M + 6, y, "Date", 9, 1); T(125, y, "Day", 9, 1); T(175, y, "Status", 9, 1); T(300, y, "Punches", 9, 1); T(490, y, "OT", 9, 1); y -= 22; };
   const GREEN = [0.02, 0.59, 0.41], PURPLE = [0.49, 0.23, 0.93], RED = [0.88, 0.11, 0.28];
 
   R(0, H - 70, W, 70, [0.04, 0.09, 0.15]); R(0, H - 73, W, 3, [0.91, 0.66, 0.1]);
@@ -2480,9 +2482,10 @@ function wkPdfString() {
   T(M, y, "Trade: " + L.sel.trade + "   |   Contractor: " + cleanLabel(L.sel.contractor), 10, 0, [0.35, 0.42, 0.52]); y -= 14;
   const now = new Date();
   T(M, y, "Period: " + L.mTxt + "   |   Generated: " + String(now.getDate()).padStart(2, "0") + "/" + String(now.getMonth() + 1).padStart(2, "0") + "/" + now.getFullYear(), 10, 0, [0.35, 0.42, 0.52]); y -= 30;
-  [[L.pres, "DAYS PRESENT (of " + L.rows.length + " days recorded)", GREEN], [L.nig, "NIGHT OT ONLY (carry-over days)", PURPLE], [L.abs, "DAYS NOT PUNCHED", RED]].forEach((k, i) => {
-    const x = M + i * 175;
-    R(x, y - 40, 165, 48, [0.97, 0.98, 1]); R(x, y - 40, 4, 48, k[2]);
+  const AMBER = [0.85, 0.47, 0.02];
+  [[L.pres, "DAYS PRESENT (of " + L.rows.length + ")", GREEN], [L.nig, "NIGHT OT ONLY DAYS", PURPLE], [L.abs, "DAYS NOT PUNCHED", RED], [L.otTot ? fmtOT(L.otTot) : "0m", "TOTAL OT (after " + shiftEndFor(L.sel.contractor) + ")", AMBER]].forEach((k, i) => {
+    const x = M + i * 130;
+    R(x, y - 40, 125, 48, [0.97, 0.98, 1]); R(x, y - 40, 4, 48, k[2]);
     T(x + 14, y - 14, String(k[0]), 20, 1, k[2]); T(x + 14, y - 32, k[1], 7, 1, [0.35, 0.42, 0.52]);
   });
   y -= 70; head();
@@ -2491,15 +2494,18 @@ function wkPdfString() {
     let st = "Not punched", col = RED, pun = "";
     if (r.rec) { st = r.rec.night ? "Night OT carry-over" : "Present"; col = r.rec.night ? PURPLE : GREEN; pun = r.rec.w.manual ? "Manual" : r.rec.w.punches.join(", "); }
     const lines = []; const parts = pun ? pun.split(", ") : [];
-    for (let i = 0; i < parts.length; i += 8) lines.push(parts.slice(i, i + 8).join(", "));
+    for (let i = 0; i < parts.length; i += 5) lines.push(parts.slice(i, i + 5).join(", "));
     if (!lines.length) lines.push("-");
     const rh = lines.length * 12 + 6;
     if (y - rh < 60) { pages.push(c.join("\n")); c = []; y = H - M; head(); }
     if (idx % 2) R(M, y - rh + 16, W - 2 * M, rh, [0.98, 0.98, 1]);
     T(M + 6, y, r.date, 9, 0); T(125, y, r.day.slice(0, 3), 9, 0); T(175, y, st, 9, 1, col);
-    lines.forEach((ln, i) => T(320, y - i * 12, ln, 9, 0));
+    lines.forEach((ln, i) => T(300, y - i * 12, ln, 9, 0));
+    if (r.rec && !r.rec.night) { const o = r.rec.ot; if (o === null) T(490, y, "OUT missing", 8, 0, [0.6, 0.4, 0.05]); else if (o > 0) T(490, y, fmtOT(o), 9, 1, [0.85, 0.47, 0.02]); else T(490, y, "-", 9, 0); } else T(490, y, "-", 9, 0);
     y -= rh;
   });
+  if (y - 30 < 60) { pages.push(c.join("\n")); c = []; y = H - M; }
+  R(M, y - 8, W - 2 * M, 22, [0.99, 0.95, 0.85]); T(M + 6, y, "TOTAL OVERTIME (" + L.mTxt + ")", 10, 1); T(490, y, L.otTot ? fmtOT(L.otTot) : "0m", 10, 1, [0.85, 0.47, 0.02]); y -= 30;
   pages.push(c.join("\n"));
   const n = pages.length;
   for (let i = 0; i < n; i++) pages[i] += "\n" + t(M, 24, "ON ENGINEERS & CONSTRUCTION - prepared from biometric punch records", 8, 0, [0.4, 0.45, 0.55]) + "\n" + t(W - M - 50, 24, "Page " + (i + 1) + " of " + n, 8, 0, [0.4, 0.45, 0.55]);
