@@ -1112,6 +1112,13 @@ tbody tr:hover td{background:#f4f8fd}
 }
 </style>
 
+<style>
+/* mobile: top module bar scrolls left/right */
+.mod-bar{max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-x;scrollbar-width:none;scroll-snap-type:x proximity}
+.mod-bar::-webkit-scrollbar{display:none}
+.mod-btn{flex:0 0 auto!important;scroll-snap-align:center}
+@media (max-width:760px){.mod-bar{width:100%!important}.mod-btn{min-height:40px;padding:8px 14px!important;font-size:12px!important}}
+</style>
 </head>
 <body>
 <div id="loginOv"><div class="lg-shell">
@@ -2454,7 +2461,7 @@ function wkRender() {
   }).join("");
   const mTxt = document.getElementById("wkM").selectedOptions[0].textContent;
   wkLast = { sel: wkSel, rows: rows, pres: pres, nig: nig, abs: abs, mTxt: mTxt, otTot: otTot };
-  document.getElementById("wkPanel").innerHTML = `<div class="wk-card"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap"><div class="wk-name">${wkSel.name}</div><button type="button" class="pdf-btn" onclick="wkExport()">Export PDF</button></div><div class="wk-sub">${wkSel.trade} &middot; ${cleanLabel(wkSel.contractor)} &middot; ${mTxt}</div>` +
+  document.getElementById("wkPanel").innerHTML = `<div class="wk-card"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap"><div class="wk-name">${wkSel.name}</div><span style="display:flex;gap:6px"><button type="button" class="pdf-btn" onclick="wkExport()">Export PDF</button><button type="button" class="pdf-btn" onclick="wkExportXlsx()">Export Excel</button></span></div><div class="wk-sub">${wkSel.trade} &middot; ${cleanLabel(wkSel.contractor)} &middot; ${mTxt}</div>` +
     `<div class="avail-row">` +
     kpi("k-ok", "ok", pres, "Days present", "of " + rows.length + " days recorded") +
     kpi("k-nig", "nig", nig, "Night OT only", "carry-over days") +
@@ -2523,6 +2530,25 @@ function wkPdfString() {
   const xr = out.length;
   out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + off.map(o => String(o).padStart(10, "0") + " 00000 n \n").join("") + `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`;
   return out;
+}
+async function wkExportXlsx() {
+  if (!wkLast) return;
+  try { await pfEnsureXLSX(); } catch (e) { alert(e.message); return; }
+  const L = wkLast, end = shiftEndFor(L.sel.contractor);
+  const hm = n => Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0");
+  const A = [["ON ENGINEERS & CONSTRUCTION - Worker Attendance Report (Jamnagar Site)"], [], ["Name", L.sel.name], ["Trade", L.sel.trade], ["Contractor", cleanLabel(L.sel.contractor)], ["Period", L.mTxt], ["Days present", L.pres], ["Night OT only days", L.nig], ["Days not punched", L.abs], ["Total OT (after " + end + ")", L.otTot ? hm(L.otTot) + " hrs" : "0:00 hrs"], [],
+    ["Date", "Day", "Status", "Punches", "OT (hh:mm)", "OT (decimal hrs)"]];
+  L.rows.forEach(r => {
+    let st = "Not punched", pun = "", ot = "", dec = "";
+    if (r.rec) { st = r.rec.night ? "Night OT carry-over" : "Present"; pun = r.rec.w.manual ? "Manual" : r.rec.w.punches.join(", ");
+      if (!r.rec.night) { if (r.rec.ot === null) ot = "OUT missing"; else if (r.rec.ot > 0) { ot = hm(r.rec.ot); dec = Math.round(r.rec.ot / 60 * 100) / 100; } } }
+    A.push([r.date, r.day, st, pun, ot, dec]);
+  });
+  A.push(["TOTAL OT", "", "", "", L.otTot ? hm(L.otTot) : "0:00", Math.round(L.otTot / 60 * 100) / 100]);
+  const ws = XLSX.utils.aoa_to_sheet(A);
+  ws["!cols"] = [{ wch: 14 }, { wch: 8 }, { wch: 20 }, { wch: 38 }, { wch: 14 }, { wch: 16 }];
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Attendance");
+  XLSX.writeFile(wb, (L.sel.name + " " + L.mTxt).replace(/[^A-Za-z0-9]+/g, "_") + ".xlsx");
 }
 function wkExport() {
   if (!wkLast) return;
@@ -3377,6 +3403,7 @@ function switchModule(mod) {
     const isApv = mod === "apv";
 
     document.getElementById("modBtnDlr").classList.toggle("active", isDlr);
+    try { setTimeout(() => { const a = document.querySelector(".mod-btn.active"); if (a && a.scrollIntoView) a.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" }); }, 60); } catch (e) { }
     document.getElementById("modBtnAcc").classList.toggle("active", isAcc);
     document.getElementById("modBtnPpl").classList.toggle("active", isPpl);
     document.getElementById("modBtnSum").classList.toggle("active", isSum);
