@@ -84,6 +84,9 @@
   .tag{display:inline-block;font-size:10.5px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--s,#eee);color:var(--c,#333)}
   .night-sep{background:#f5f0ff;color:var(--nig);font-size:11px;font-weight:700;letter-spacing:.03em}
   .night-row td{background:#faf7ff}
+  .de-b{display:inline-flex;gap:3px;margin-right:4px;vertical-align:middle}
+  .de-b button{width:24px;height:24px;border-radius:7px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;font-size:12px;line-height:1;padding:0;font-weight:800}
+  .de-x{color:#be123c}.de-x:hover{background:#fee2e2}.de-t{color:#0369a1}.de-t:hover{background:#e0f2fe}
   details.unassigned{border-color:#fca5a5}
   details.unassigned summary{background:#fef2f2;color:#991b1b}
   .ua-note{background:#fef2f2;color:#991b1b;font-size:11px;font-weight:700}
@@ -223,6 +226,47 @@
   .ctr-m{font-size:11px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
   .ctr-m.p{background:var(--oks);color:var(--ok)}
   .ctr-m.ot{background:var(--nigs);color:var(--nig)}
+  .sum-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+  .sum-bar label{font-size:12px;font-weight:700;color:#475569}
+  .sum-bar input{width:70px;padding:6px 8px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px}
+  .sum-say{background:#eef6ff;border:1px solid #bfdbfe;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;margin-bottom:12px;color:#0f172a}
+  .sum-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+  .sum-kpi{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px}
+  .sum-kpi span{font-size:11px;color:#64748b;font-weight:800;text-transform:uppercase}
+  .sum-kpi b{display:block;font-size:26px;color:#0f172a;margin:2px 0}.sum-kpi small{font-size:11px;color:#64748b}
+  .sum-kpi.ot b{color:#c2410c}
+  .sum-big{font-size:18px;font-weight:800;color:#0f172a}.sum-big.ot,.sum-mid.ot{color:#c2410c}
+  .sum-mid{font-size:15px;font-weight:700}.sum-sub{font-size:11px;color:#64748b;font-weight:600}
+  .sum-bar-bg{height:6px;background:#e2e8f0;border-radius:6px;margin-top:4px;min-width:90px;overflow:hidden}.sum-bar-bg i{display:block;height:100%;background:#2563eb;border-radius:6px}
+  #sumBody tr.sum-total td{background:#0a1626;color:#fff;font-weight:800}#sumBody tr.sum-total .sum-big{color:#fff}
+  .apv-row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 14px;margin-bottom:8px}
+  .apv-row.work{border-left:5px solid #f59e0b;background:#fffbeb}
+  .apv-info{min-width:220px;flex:1}.apv-info b{font-size:15px}
+  .apv-btn{background:#16a34a;color:#fff;border:0;border-radius:10px;padding:9px 14px;font-weight:800;font-size:13px;cursor:pointer}
+  .apv-btn.no{background:#e2e8f0;color:#334155;margin-left:6px}.apv-btn.undo{background:#475569}
+  .apv-h{font-weight:800;font-size:14px;margin:16px 0 8px;color:#0f172a}
+  #sumBody tr.sum-day{cursor:pointer}#sumBody tr.sum-day:hover td{background:#f1f5f9}
+  .sum-arrow{display:inline-block;width:14px;color:#2563eb;font-weight:800}
+  #sumBody tr.sum-det>td{background:#f8fafc;padding:0}.sum-det-in{padding:10px 14px}
+  .sum-mini{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e2e8f0;border-radius:8px}
+  .sum-mini th,.sum-mini td{padding:6px 10px;text-align:left;border-bottom:1px solid #eef2f7;font-size:13px}
+  #sumBody tr.sum-mini-t td{background:#0a1626!important;color:#fff;font-weight:800}
+  .sum-names{font-size:11.5px;color:#475569;margin-top:4px;line-height:1.5}.sum-mini summary{font-size:11px;color:#2563eb;cursor:pointer;padding:0!important;border:0!important;background:none!important;min-height:0!important;display:inline-block}
+  .sum-mini details{border:0!important;background:none!important;box-shadow:none!important;margin:2px 0 0!important;padding:0!important;border-radius:0!important}
+  .sum-sel{font:inherit;font-size:14px;font-weight:700;color:#0f172a;background:#fff;border:1px solid #94a3b8;border-radius:10px;padding:8px 12px;min-width:150px;cursor:pointer}
+  .sum-card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:6px 14px 14px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  .sum-h{font-size:14px;font-weight:800;color:#0f172a;padding:12px 0 10px;border-bottom:2px solid #e2e8f0;margin-bottom:10px}
+  .sum-bar input{background:#fff;color:#0f172a}
+  details.sum-card>summary.sum-h{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;user-select:none}
+  details.sum-card>summary.sum-h::-webkit-details-marker{display:none}
+  details.sum-card>summary.sum-h::after{content:"";width:9px;height:9px;border-right:2.5px solid #475569;border-bottom:2.5px solid #475569;transform:rotate(45deg);margin:-4px 4px 0 auto;transition:transform .2s}
+  details.sum-card[open]>summary.sum-h::after{transform:rotate(-135deg);margin-top:4px}
+  .sum-link{font-size:11.5px;color:#2563eb;font-weight:700;cursor:pointer;text-decoration:underline}
+  .sum-names-t{width:100%;border-collapse:collapse;font-size:12.5px}.sum-names-t th,.sum-names-t td{padding:6px 8px;text-align:left;border-bottom:1px solid #eef2f7;white-space:nowrap}
+  .sum-names-t th{background:#eef2f8;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#475569}
+  .sum-help{margin-top:14px;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 14px;font-size:12.5px;line-height:1.5;color:#78350f}
+  .ctr-m.othrs{background:#fff7ed;color:#c2410c}
+  .ot-chip{background:#fff7ed;border-color:#fdba74;color:#c2410c;font-weight:700}
   .ctr-m.tot{background:var(--navy);color:#fff;font-weight:800}
   .ctr-drop.unassigned{border-color:#fca5a5}
   .ctr-drop.unassigned>.ctr-sum{background:#fef2f2;color:#991b1b}
@@ -1101,7 +1145,7 @@ tbody tr:hover td{background:#f4f8fd}
   function h(str){var a=0xdeadbeef,b=0x41c6ce57;for(var i=0;i<str.length;i++){var c=str.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}
     a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);
     return (4294967296*(2097151&b)+(a>>>0)).toString(36)}
-  window.__h=h;var OK=h("manjay|Manjay9732@9");
+  window.__h=h;var OK="1x1uvgtrnbb";
   function unlock(){document.body.classList.remove("locked");var o=document.getElementById("loginOv");if(o)o.style.display="none"}
   document.body.classList.add("locked");try{document.getElementById("lgLogo").src=document.querySelector(".logo img").src}catch(e){}
   try{if(sessionStorage.getItem("dlr_auth")===OK)unlock()}catch(e){}
@@ -1133,6 +1177,8 @@ tbody tr:hover td{background:#f4f8fd}
       <button type="button" class="mod-btn active" id="modBtnDlr" onclick="switchModule('dlr')">&#128119; Daily Labour Report</button>
       <button type="button" class="mod-btn" id="modBtnAcc" onclick="switchModule('acc')">&#128176; Site Accounts &amp; Exp.</button>
       <button type="button" class="mod-btn" id="modBtnPpl" onclick="switchModule('ppl')">&#128101; People Details</button>
+      <button type="button" class="mod-btn" id="modBtnSum" onclick="switchModule('sum')">&#128202; Summary</button>
+      <button type="button" class="mod-btn" id="modBtnApv" onclick="switchModule('apv')">&#9989; Approvals</button>
     </div>
     <div class="nav-controls" id="dlrNavControls">
       <select class="month-dd" id="monthDd" onchange="onMonthChange()">
@@ -1170,6 +1216,24 @@ tbody tr:hover td{background:#f4f8fd}
     </div>
   </div>
 
+  <div id="apvModule" style="display:none">
+    <div class="main">
+      <div class="exec-strip"><div><div class="exec-title">Approvals &mdash; make a cancelled worker ACTIVE</div>
+        <div class="exec-desc">If a worker shows CANCELLED but is really working (forgot to update), approve him here. He becomes ACTIVE <b>from today only</b>. His old cancel record and old dates stay as they were.</div></div></div>
+      <div class="sum-bar"><input id="apvQ" type="search" placeholder="Search name / contractor / EP..." style="width:260px" oninput="apvRender()"></div>
+      <div id="apvBody"></div>
+    </div>
+  </div>
+  <div id="sumModule" style="display:none">
+    <div class="main">
+      <div class="exec-strip"><div><div class="exec-title">Attendance &amp; OT Summary</div>
+        <div class="exec-desc">How many people were present and how many OT hours, for every contractor.</div></div></div>
+      <div class="sum-bar"><label>Period</label><select id="sumM" class="sum-sel" onchange="sumRender()"></select>
+        <label>From day</label><input type="number" id="sumFrom" min="1" max="31" placeholder="1" oninput="sumRender()">
+        <label>To day</label><input type="number" id="sumTo" min="1" max="31" placeholder="31" oninput="sumRender()"></div>
+      <div id="sumBody"></div>
+    </div>
+  </div>
   <div id="accModule" style="display:none">
     <div class="acc-top-bar">
       <div class="acc-per-strip" id="accPerStrip"></div>
@@ -1504,6 +1568,24 @@ function dayCutoff(data) {
   DAY_CUT = toHM(bestStart - GRACE_MIN);
   return DAY_CUT;
 }
+const SHIFT_END = "18:00";   // workers / contractors
+const STAFF_END = "20:00";   // OEC staff
+function shiftEndFor(c) { return String(c || "").trim().toUpperCase() === "OEC" ? STAFF_END : SHIFT_END; }
+//   // normal out time; time after this is OT (real punches are never edited)
+function otMin(w, end) {          // OT minutes from the real last punch; null = OUT missing / manual entry
+  if (!w || w.manual || !w.punches || w.punches.length < 2) return null;
+  const o = w.punches[w.punches.length - 1];
+  if (o < DAY_CUT) return null;
+  const m = t => parseInt(t.slice(0, 2), 10) * 60 + parseInt(t.slice(3, 5), 10);
+  return Math.max(0, m(o) - m(end || SHIFT_END));
+}
+function fmtOT(n) { return n > 59 ? Math.floor(n / 60) + "h " + String(n % 60).padStart(2, "0") + "m" : n + "m"; }
+function otCell(w, end) {
+  const n = otMin(w, end);
+  if (n === null) return (w && w.manual) ? '<span style="color:#94a3b8">&ndash;</span>' : '<span class="tag" style="--c:var(--mis);--s:var(--miss)">OUT missing</span>';
+  return n === 0 ? '<span style="color:#94a3b8">&ndash;</span>' : '<span class="time-chip ot-chip">' + fmtOT(n) + '</span>';
+}
+function otTotal(list, end) { let t = 0; list.forEach(w => { const n = otMin(w, end); if (n) t += n; }); return t; }
 function isNight(w) { if (w.manual) return false; return w.punches.every(t => t < DAY_CUT); }
 function chipTxt(t) { return t === "Manual" ? "Manual - not punched" : t; }
 function dayStats(data) {
@@ -1597,6 +1679,177 @@ const REG = [{"name":"Pintu Chauhan","trade":"Store Keeper","contractor":"OEC","
 const CANCEL_DAYS = 5;   // absent this many days or more => shown in the 'can cancel' list
 const ALLDATES = [];
 Object.keys(DB).sort().forEach(m => Object.keys(DB[m]).sort().forEach(d => ALLDATES.push({ m: m, d: d })));
+
+
+/* ===================== PERSON LINKS (edit worker once -> updates everywhere) =====================
+   When a worker's name / trade / contractor is changed in People Details, a small "link" (old identity -> new identity)
+   is saved. It is applied to every day of punch data, the register and the worker search, now and on every reload or upload,
+   and it syncs to your other devices. Status, room, EP, DOJ etc. are read live from the worker profile. */
+const PL_KEY = "dlr_person_links_v1";
+let PL = [];
+try { PL = JSON.parse(localStorage.getItem(PL_KEY) || "[]") || []; } catch (e) { PL = []; }
+function plSave() { try { localStorage.setItem(PL_KEY, JSON.stringify(PL)); } catch (e) { } }
+function plUid() { return "w" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function plMatch(L, name, trade, con) {
+  if (L.nk.indexOf(ccNk(name)) < 0) return false;
+  if (!ccConEq(con, L.fc)) return false;
+  return L.any || puN(trade) === L.ft;
+}
+function plMap(L, r) { return { name: L.name || r.name, trade: (L.trade != null && L.trade !== "") ? L.trade : r.trade, con: L.con || r.con }; }
+function plResolve(name, trade, con) {
+  let r = { name: name, trade: trade, con: con };
+  PL.forEach(L => { if (plMatch(L, r.name, r.trade, r.con)) r = plMap(L, r); });
+  return r;
+}
+function plApplyDay(day) {
+  if (!PL.length) return false;
+  return plRegroup(day, (w, con) => plResolve(w.name, w.trade, con));
+}
+// fn(worker, contractor) -> {name,trade,con} (new identity) or null (remove from this day). Rebuilds groups, counts and totals.
+function plRegroup(day, fn) {
+  if (!day || !day.groups) return false;
+  let changed = false; const items = [];
+  day.groups.forEach(g => g.workers.forEach(w => {
+    const r = fn(w, g.contractor);
+    if (!r) { changed = true; return; }
+    if (r.name !== w.name || r.trade !== w.trade || r.con !== g.contractor) changed = true;
+    items.push({ r: r, w: w });
+  }));
+  if (!changed) return false;
+  const by = {}, order = [];
+  items.forEach(it => {
+    const c = it.r.con, list = by[c] || (order.push(c), by[c] = []);
+    const nw = Object.assign({}, it.w, { name: it.r.name, trade: it.r.trade });
+    const dup = list.find(x => ccNk(x.name) === ccNk(nw.name) && puN(x.trade) === puN(nw.trade));
+    if (dup) {
+      if (dup.manual && !nw.manual) { dup.punches = nw.punches.slice(); delete dup.manual; }
+      else if (!dup.manual && !nw.manual) dup.punches = Array.from(new Set(dup.punches.concat(nw.punches))).sort();
+    } else list.push(nw);
+  });
+  const garr = order.map(c => { const ws = by[c]; ws.sort((a, b) => ((a.punches && a.punches[0]) || "").localeCompare((b.punches && b.punches[0]) || "") || a.name.localeCompare(b.name)); return { contractor: c, count: ws.length, workers: ws }; });
+  garr.sort((a, b) => b.count - a.count || a.contractor.localeCompare(b.contractor));
+  day.groups = garr; day.summary = garr.map(g => ({ contractor: g.contractor, count: g.count })); day.total = garr.reduce((x, g) => x + g.count, 0);
+  return true;
+}
+function plApply() {
+  let n = 0;
+  if (PL.length) {
+    Object.keys(DB).forEach(m => Object.keys(DB[m]).forEach(d => { if (plApplyDay(DB[m][d])) n++; }));
+    REG.forEach(r => { const x = plResolve(r.name, r.trade, r.contractor); r.name = x.name; r.trade = x.trade; r.contractor = x.con; });
+  }
+  try { deApply(); } catch (e) { console.error("deApply", e); }
+  try { puRecent.m = {}; } catch (e) { }
+  return n;
+}
+function plNamesOf(p) { return [p.name].concat(p.alias || []).map(ccNk).filter(Boolean).filter((v, i, a) => a.indexOf(v) === i); }
+// Called when an existing worker is saved: remember old -> new identity.
+function plRecordEdit(old, nw) {
+  if (!old) return false;
+  const chName = ccNk(old.name) !== ccNk(nw.name), chTrade = puN(old.trade) !== puN(nw.trade), chCon = !ccConEq(old.contractor, nw.contractor);
+  if (!chName && !chTrade && !chCon) return false;
+  const nk = plNamesOf(old);
+  const clash = PF.some(p => p !== old && p !== nw && ccConEq(p.contractor, old.contractor) && plNamesOf(p).some(x => nk.indexOf(x) >= 0));
+  PL.push({ nk: nk, fc: ccCon(old.contractor), ft: puN(old.trade), any: !clash,
+    name: chName ? ccTitle(nw.name) : "", trade: chTrade ? ccTitle(nw.trade) : "", con: chCon ? ccCon(nw.contractor) === "" ? "" : String(nw.contractor).toUpperCase() : "", at: Date.now() });
+  return true;
+}
+// A person saved in People Details who is still sitting in UNASSIGNED punches gets moved to their contractor / trade.
+function plAssignUnassigned(nw) {
+  const nk = plNamesOf(nw); if (!nk.length || !nw.contractor) return false;
+  let hit = false;
+  Object.keys(DB).forEach(m => Object.keys(DB[m]).forEach(d => { const day = DB[m][d]; if (day && day.groups) day.groups.forEach(g => { if (g.contractor === "UNASSIGNED" && g.workers.some(w => nk.indexOf(ccNk(w.name)) >= 0)) hit = true; }); }));
+  if (!hit) return false;
+  PL.push({ nk: nk, fc: "UNASSIGNED", ft: "", any: true, name: ccTitle(nw.name), trade: ccTitle(nw.trade), con: String(nw.contractor).toUpperCase(), at: Date.now() });
+  return true;
+}
+// Re-draw everything that shows worker details.
+function plRefreshViews(oldSel) {
+  try { wkIdx = null; } catch (e) { }
+  try { SUM_RC = null; } catch (e) { }
+  try { puRecent.m = {}; } catch (e) { }
+  try { window.__rmSig = null; } catch (e) { }
+  try { if (wkSel) { const r = plResolve(wkSel.name, wkSel.trade, wkSel.contractor); wkSel = { name: r.name, trade: r.trade, contractor: r.con }; const q = document.getElementById("wkQ"); if (q) q.value = wkSel.name; } } catch (e) { }
+  try { pfSummary(); } catch (e) { }
+  try { renderView(); } catch (e) { }
+  try { pfRedecorate(); } catch (e) { }
+  try { if (wkSel) wkRender(); } catch (e) { }
+  try { const q = document.getElementById("wkQ"); if (!wkSel && q && q.value) wkSearch(q.value); } catch (e) { }
+  try { const e = document.getElementById("sumModule"); if (e && e.style.display !== "none") sumRender(); } catch (e) { }
+  try { const e = document.getElementById("apvModule"); if (e && e.style.display !== "none") apvRender(); } catch (e) { }
+  try { pplRefreshContractors(); pplRenderList(); } catch (e) { }
+}
+/* =================== end PERSON LINKS =================== */
+
+/* ===================== DAY EDITS: remove / transfer a person on ONE date only ===================== */
+const DE_KEY = "dlr_day_edits_v1";
+let DE = {};
+try { DE = JSON.parse(localStorage.getItem(DE_KEY) || "{}") || {}; } catch (e) { DE = {}; }
+const DR_KEY = "dlr_day_redo_v1";
+let DR = {};
+try { DR = JSON.parse(localStorage.getItem(DR_KEY) || "{}") || {}; } catch (e) { DR = {}; }
+function deSave() { try { localStorage.setItem(DE_KEY, JSON.stringify(DE)); localStorage.setItem(DR_KEY, JSON.stringify(DR)); } catch (e) { } }
+function deApply() {
+  Object.keys(DE).forEach(k => {
+    const parts = k.split("|"), day = DB[parts[0]] && DB[parts[0]][parts[1]]; if (!day || !DE[k].length) return;
+    plRegroup(day, (w, con) => {
+      let r = { name: w.name, trade: w.trade, con: con };
+      for (const e of DE[k]) {
+        if (ccNk(e.name) !== ccNk(r.name) || puN(e.trade) !== puN(r.trade) || !ccConEq(r.con, e.con)) continue;
+        if (e.t === "rm") return null;
+        r = { name: r.name, trade: r.trade, con: e.to };
+      }
+      return r;
+    });
+  });
+}
+function deKey() { return activeMonth + "|" + activeDate; }
+function deAfter() { deSave(); try { plApply(); } catch (e) { } try { plRefreshViews(); } catch (e) { } try { showToastMsg("Done for " + activeDate + "/" + activeMonth.slice(5) + " only. DLR, summary, OT and WhatsApp copy are updated."); } catch (e) { } }
+function deRemove(btn) {
+  const d = btn.dataset, k = deKey();
+  if (!confirm("Remove " + d.n + " (" + cleanLabel(d.c) + ") from " + activeDate + "/" + activeMonth.slice(5) + "/" + activeMonth.slice(0, 4) + " only?\nOther dates are not changed. You can undo it from the list at the top of the day.")) return;
+  (DE[k] = DE[k] || []).push({ t: "rm", name: d.n, trade: d.t, con: d.c, at: Date.now() }); delete DR[k];
+  deAfter();
+}
+function deTransfer(btn) {
+  const d = btn.dataset, k = deKey();
+  const cons = Array.from(new Set(PF.map(p => String(p.contractor || "").toUpperCase()).filter(Boolean).concat(((DB[activeMonth] || {})[activeDate] || { groups: [] }).groups.map(g => g.contractor).filter(c => c !== "UNASSIGNED")))).sort();
+  let ov = document.getElementById("deOv"); if (ov) ov.remove();
+  ov = document.createElement("div"); ov.id = "deOv";
+  ov.style.cssText = "position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:2000;display:flex;align-items:center;justify-content:center;padding:16px";
+  ov.innerHTML = '<div style="background:#fff;border-radius:16px;padding:20px;max-width:380px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3);font-family:Inter,sans-serif"><div style="font-weight:800;font-size:15px;margin-bottom:4px">Transfer for ' + esc(activeDate + "/" + activeMonth.slice(5)) + ' only</div><div style="font-size:13px;color:#475569;margin-bottom:12px"><b>' + esc(d.n) + '</b> &middot; now under ' + esc(cleanLabel(d.c)) + '</div><label style="font-size:12px;font-weight:700;color:#475569">Move to contractor</label><select id="deTo" style="width:100%;padding:9px;margin:6px 0 10px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px">' + cons.filter(c => !ccConEq(c, d.c)).map(c => '<option value="' + esc(c) + '">' + esc(cleanLabel(c)) + '</option>').join("") + '</select><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" id="deNo" style="padding:8px 14px;border:1px solid #cbd5e1;background:#fff;border-radius:10px;font-weight:700;cursor:pointer">Cancel</button><button type="button" id="deYes" style="padding:8px 14px;border:0;background:#0284c7;color:#fff;border-radius:10px;font-weight:700;cursor:pointer">Transfer</button></div></div>';
+  document.body.appendChild(ov);
+  document.getElementById("deNo").onclick = () => ov.remove();
+  document.getElementById("deYes").onclick = () => { const to = document.getElementById("deTo").value; ov.remove(); if (!to) return; (DE[k] = DE[k] || []).push({ t: "tr", name: d.n, trade: d.t, con: d.c, to: to, at: Date.now() }); delete DR[k]; deAfter(); };
+}
+function deUndo(i) {
+  const k = deKey(); if (!DE[k] || !DE[k].length) return;
+  if (i == null) i = DE[k].length - 1;
+  const e = DE[k].splice(i, 1)[0]; (DR[k] = DR[k] || []).push(e);
+  if (!DE[k].length) delete DE[k];
+  deSave(); location.reload();     // reload restores the original punch data, then the remaining edits are re-applied
+}
+function deRedo(i) {
+  const k = deKey(); if (!DR[k] || !DR[k].length) return;
+  if (i == null) i = DR[k].length - 1;
+  const e = DR[k].splice(i, 1)[0]; (DE[k] = DE[k] || []).push(e);
+  if (!DR[k].length) delete DR[k];
+  deAfter();
+}
+function deBar() {
+  const k = deKey(), list = DE[k] || [], rd = DR[k] || []; if (!list.length && !rd.length) return "";
+  const desc = e => '<b>' + esc(e.name) + '</b> &mdash; ' + (e.t === "rm" ? "removed from " + esc(cleanLabel(e.con)) : "moved " + esc(cleanLabel(e.con)) + " &rarr; " + esc(cleanLabel(e.to)));
+  const row = (e, btn) => '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #e2e8f0;font-size:13px"><span>' + desc(e) + '</span>' + btn + '</div>';
+  return '<details class="dd" style="margin-bottom:10px"' + (rd.length ? " open" : "") + '><summary>&#9998; ' + list.length + ' manual change(s) on this date only' + (rd.length ? ' &middot; ' + rd.length + ' undone (can redo)' : '') + ' &mdash; tap to review</summary><div class="dd-body">' +
+    '<div style="display:flex;gap:8px;margin-bottom:8px"><button type="button" class="acc-edit-btn"' + (list.length ? "" : " disabled") + ' onclick="deUndo()">&#8630; Undo last</button><button type="button" class="acc-edit-btn"' + (rd.length ? "" : " disabled") + ' onclick="deRedo()">&#8631; Redo</button></div>' +
+    list.map((e, i) => row(e, '<button type="button" class="acc-edit-btn" onclick="deUndo(' + i + ')">Undo (take back)</button>')).join("") +
+    (rd.length ? '<div style="font-weight:800;font-size:12px;color:#64748b;margin:10px 0 2px">UNDONE &mdash; tap Redo to apply again</div>' + rd.map((e, i) => row(e, '<button type="button" class="acc-edit-btn" onclick="deRedo(' + i + ')">Redo</button>')).join("") : "") +
+    '</div></details>';
+}
+function deBtns(w, con) {
+  const a = ' data-n="' + esc(w.name) + '" data-t="' + esc(w.trade) + '" data-c="' + esc(con) + '"';
+  return '<span class="de-b"><button type="button" class="de-x" title="Remove from this date only"' + a + ' onclick="deRemove(this)">&#10005;</button><button type="button" class="de-t" title="Transfer to another contractor (this date only)"' + a + ' onclick="deTransfer(this)">&#8644;</button></span>';
+}
+/* =================== end DAY EDITS =================== */
 
 /* ===================== PUNCH DATA UPLOAD ===================== */
 const PU_KEY = "dlr_punch_upload_v1";
@@ -1843,6 +2096,7 @@ function puBuild(wb) {
 }
 function puRefresh(focus) {
   try { puFixExisting(); } catch (e) { }
+  try { plApply(); } catch (e) { console.error("plApply", e); }
   ALLDATES.length = 0;
   Object.keys(DB).sort().forEach(m => Object.keys(DB[m]).sort().forEach(d => ALLDATES.push({ m: m, d: d })));
   const dd = document.getElementById("monthDd");
@@ -2031,23 +2285,24 @@ function renderView() {
     const tCount = pCount + otCount;
     const rows = g.present.map((w, i) => {
       const chips = w.punches.map(t => `<span class="time-chip${t < DAY_CUT ? " early" : ""}">${t}</span>`).join("");
-      return `<tr><td style="width:40px;color:#64748b;">${i + 1}</td><td><strong>${esc(w.name)}</strong></td><td style="color:#475569;">${esc(w.trade)}</td><td>${chips}</td></tr>`;
+      return `<tr><td style="white-space:nowrap;color:#64748b;">${deBtns(w, g.contractor)} ${i + 1}</td><td><strong>${esc(w.name)}</strong></td><td style="color:#475569;">${esc(w.trade)}</td><td>${chips}</td><td>${otCell(w, shiftEndFor(g.contractor))}</td></tr>`;
     }).join("");
     let nightRows = "";
     if (otCount) {
-      nightRows = `<tr><td colspan="4" class="night-sep">Night OT carry-over &mdash; worked previous day, not counted today (${otCount})</td></tr>` +
-        g.night.map(w => `<tr class="night-row"><td style="color:#7c3aed;">&ndash;</td><td><strong>${esc(w.name)}</strong></td><td style="color:#475569;">${esc(w.trade)}</td><td>${w.punches.map(t => `<span class="time-chip early">${t}</span>`).join("")}</td></tr>`).join("");
+      nightRows = `<tr><td colspan="5" class="night-sep">Night OT carry-over &mdash; worked previous day, not counted today (${otCount})</td></tr>` +
+        g.night.map(w => `<tr class="night-row"><td style="white-space:nowrap;color:#7c3aed;">${deBtns(w, g.contractor)} &ndash;</td><td><strong>${esc(w.name)}</strong></td><td style="color:#475569;">${esc(w.trade)}</td><td>${w.punches.map(t => `<span class="time-chip early">${t}</span>`).join("")}</td><td></td></tr>`).join("");
     }
     const ua = g.contractor === "UNASSIGNED";
-    const uaNote = ua ? `<tr><td colspan="4" class="ua-note">New / unknown person(s) &mdash; not in the register. Assign a contractor and trade in People Details.</td></tr>` : "";
+    const uaNote = ua ? `<tr><td colspan="5" class="ua-note">New / unknown person(s) &mdash; not in the register. Assign a contractor and trade in People Details.</td></tr>` : "";
     const badges =
       `<span class="ctr-m p">Present: ${pCount}</span>` +
       `<span class="ctr-m ot">OT: ${otCount}</span>` +
-      `<span class="ctr-m tot">Total: ${tCount}</span>`;
-    return `<details class="ctr-drop${ua ? " unassigned" : ""}"><summary class="ctr-sum"><span class="ctr-name">${ua ? "&#9888; " : ""}${esc(cleanLabel(g.contractor))}</span><span class="ctr-pills">${badges}</span></summary><div class="tbl-wrap"><table><thead><tr><th>#</th><th>Worker</th><th>Trade</th><th>Punches</th></tr></thead><tbody>${uaNote}${rows}${nightRows}</tbody></table></div></details>`;
+      `<span class="ctr-m tot">Total: ${tCount}</span>` +
+      `<span class="ctr-m othrs">OT hrs: ${fmtOT(otTotal(g.present, shiftEndFor(g.contractor)))}</span>`;
+    return `<details class="ctr-drop${ua ? " unassigned" : ""}"><summary class="ctr-sum"><span class="ctr-name">${ua ? "&#9888; " : ""}${esc(cleanLabel(g.contractor))}</span><span class="ctr-pills">${badges}</span></summary><div class="tbl-wrap"><table><thead><tr><th>#</th><th>Worker</th><th>Trade</th><th>Punches</th><th>OT (after ${shiftEndFor(g.contractor)})</th></tr></thead><tbody>${uaNote}${rows}${nightRows}</tbody></table></div></details>`;
   }).join("");
 
-  target.innerHTML = `<div class="summary-panel"><div class="summary-top"><div class="summary-total">${isTodayData(data) ? "Present Today" : "Present on " + data.date}: ${sp.present}</div><div class="summary-day">${data.day}</div></div>${kpis}<div class="cx cx-in"><div class="cxh">Headcount by contractor</div><div class="stat-grid">${pills}</div></div></div>` +
+  target.innerHTML = deBar() + `<div class="summary-panel"><div class="summary-top"><div class="summary-total">${isTodayData(data) ? "Present Today" : "Present on " + data.date}: ${sp.present}</div><div class="summary-day">${data.day}</div></div>${kpis}<div class="cx cx-in"><div class="cxh">Headcount by contractor</div><div class="stat-grid">${pills}</div></div></div>` +
     `<div class="cx"><div class="cxh">Contractor-wise attendance <span class="cxn">${sp.groups.length} contractors</span></div>${sections}</div>` +
     `<div class="cx"><div class="cxh">Follow-up list &mdash; people to track</div>${track}${ccHtml}</div>`;
 }
@@ -2060,28 +2315,52 @@ function copyWa() {
   const nice = data.day + ", " + (+dp[0]) + " " + MN[+dp[1] - 1] + " " + dp[2];
   const first = n => String(n).split(" ")[0];
   const grp = list => { const m = {}; list.forEach(r => { const c = cleanLabel(r.contractor || "Unassigned"); (m[c] = m[c] || []).push(r); }); return m; };
-  const names = (list, extra) => { const m = grp(list), o = []; Object.keys(m).sort().forEach(c => o.push("  _" + c + " (" + m[c].length + "):_ " + m[c].map(r => r.name + (extra ? " " + extra(r) : "")).join(", "))); return o; };
+  const names = (list, extra) => { const m = grp(list), o = []; Object.keys(m).sort().forEach(c => o.push("- " + c + " (" + m[c].length + "): " + m[c].map(r => r.name + (extra ? " " + extra(r) : "")).join(", "))); return o; };
   const out = [];
+  const lab = c => c === "UNASSIGNED" ? "New / Unassigned" : cleanLabel(c);
+  const pad = (t, n) => { t = String(t); return t.length >= n ? t.slice(0, n) : t + " ".repeat(n - t.length); };
+  const gs = sp.groups.filter(g => g.present.length).map(g => { const end = shiftEndFor(g.contractor); return { g: g, end: end, ot: otTotal(g.present, end) }; });
+  const allOt = gs.reduce((a, x) => a + x.ot, 0);
   out.push("*DAILY LABOUR REPORT*");
-  out.push("ON Engineers & Construction – Jamnagar Site");
-  out.push("📅 " + nice);
+  out.push("ON Engineers & Construction, Jamnagar Site");
+  out.push("Date: " + nice);
   out.push("");
-  out.push("👷 *Total Present: " + sp.present + "*");
+  out.push("*SUMMARY*");
+  out.push("Total Present : *" + sp.present + "*");
+  out.push("Total OT      : *" + (allOt ? fmtOT(allOt) : "Nil") + "*");
+  if (sp.night) out.push("Night OT carry-over (not counted): " + sp.night);
   out.push("");
-  out.push("*Contractor-wise*");
-  sp.groups.filter(g => g.present.length).forEach(g => out.push("▫️ " + (g.contractor === "UNASSIGNED" ? "New / Unassigned" : cleanLabel(g.contractor)) + " – " + g.present.length));
-  if (sp.night) { out.push(""); out.push("🌙 Night OT from previous day (not counted): " + sp.night); }
+  out.push("*CONTRACTOR-WISE*");
+  out.push("```");
+  out.push(pad("Contractor", 18) + pad("Present", 9) + "OT");
+  out.push("-".repeat(36));
+  gs.forEach(x => out.push(pad(lab(x.g.contractor), 18) + pad(x.g.present.length, 9) + (x.ot ? fmtOT(x.ot) : "-")));
+  out.push("-".repeat(36));
+  out.push(pad("Total", 18) + pad(sp.present, 9) + (allOt ? fmtOT(allOt) : "-"));
+  out.push("```");
   out.push("");
-  out.push("*Follow-up*");
-  out.push((tk.mIn.length ? "⚠️" : "✅") + " IN punch missing: " + tk.mIn.length);
-  out.push((tk.isLast ? "⏳" : (tk.mOut.length ? "⚠️" : "✅")) + " OUT punch " + (tk.isLast ? "pending (day not over)" : "missing") + ": " + tk.mOut.length);
-  out.push((tk.absent.length ? "❌" : "✅") + " Not punched today (regular workers): " + tk.absent.length);
-  if (tk.cancel.length) out.push("🚫 Absent " + CANCEL_DAYS + "+ days (can cancel): " + tk.cancel.length);
+  out.push("*NAME-WISE DETAILS*");
+  gs.forEach(x => {
+    out.push("");
+    out.push("*" + lab(x.g.contractor).toUpperCase() + "* (Present: " + x.g.present.length + " | OT: " + (x.ot ? fmtOT(x.ot) : "Nil") + ")");
+    x.g.present.forEach((w, i) => {
+      const n = otMin(w, x.end);
+      out.push((i + 1) + ". " + w.name + (w.trade ? " (" + w.trade + ")" : "") + " - " + (n === null ? "OUT missing" : n > 0 ? "OT " + fmtOT(n) : "No OT"));
+    });
+  });
+  out.push("");
+  out.push("*FOLLOW-UP*");
+  out.push("IN punch missing: " + tk.mIn.length);
+  out.push("OUT punch " + (tk.isLast ? "pending (day not over)" : "missing") + ": " + tk.mOut.length);
+  out.push("Not punched today (regular workers): " + tk.absent.length);
+  if (tk.cancel.length) out.push("Absent " + CANCEL_DAYS + "+ days (can cancel): " + tk.cancel.length);
   if (tk.mIn.length) { out.push(""); out.push("*IN punch missing*"); names(tk.mIn).forEach(l => out.push(l)); }
   if (!tk.isLast && tk.mOut.length) { out.push(""); out.push("*OUT punch missing*"); names(tk.mOut).forEach(l => out.push(l)); }
   if (tk.absent.length) { out.push(""); out.push("*Not punched today*"); names(tk.absent).forEach(l => out.push(l)); }
   const un = sp.groups.filter(g => g.contractor === "UNASSIGNED").reduce((a, g) => a.concat(g.present), []);
-  if (un.length) { out.push(""); out.push("🆕 *New / unassigned people (please confirm contractor)*"); un.forEach(w => out.push("▫️ " + w.name)); }
+  if (un.length) { out.push(""); out.push("*New / unassigned people (please confirm contractor)*"); un.forEach(w => out.push("- " + w.name)); }
+  out.push("");
+  out.push("_OT is counted after 18:00 (OEC staff after 20:00)._");
   const txt = out.join("\n").trim();
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(txt).then(showToast).catch(() => copyFallback(txt));
@@ -2157,7 +2436,7 @@ function wkRender() {
     const data = DB[wkMonth][d];
     dayCutoff(data);
     let rec = null;
-    data.groups.forEach(g => g.workers.forEach(w => { if (w.name === wkSel.name && w.trade === wkSel.trade) rec = { w: w, night: isNight(w) }; }));
+    data.groups.forEach(g => g.workers.forEach(w => { if (w.name === wkSel.name && w.trade === wkSel.trade) rec = { w: w, night: isNight(w), c: g.contractor }; }));
     rows.push({ d: d, date: data.date, day: data.day, rec: rec });
   });
   DAY_CUT = sc; DAY_START = ss;
@@ -2170,7 +2449,7 @@ function wkRender() {
     else if (r.rec.night) { tag = '<span class="tag st-n">Night OT carry-over</span>'; }
     else tag = '<span class="tag st-p">Present</span>';
     if (r.rec) punches = r.rec.w.manual ? '<span class="tag" style="--c:#a16207;--s:#fef3c7">Manual</span>' : r.rec.w.punches.map(t => `<span class="time-chip${r.rec.night ? " early" : ""}">${t}</span>`).join("");
-    return `<tr><td>${r.date}</td><td>${r.day.slice(0, 3)}</td><td>${tag}</td><td>${punches}</td></tr>`;
+    return `<tr><td>${r.date}</td><td>${r.day.slice(0, 3)}</td><td>${tag}</td><td>${punches}</td><td>${r.rec && !r.rec.night ? otCell(r.rec.w, shiftEndFor(r.rec.c)) : ""}</td></tr>`;
   }).join("");
   const mTxt = document.getElementById("wkM").selectedOptions[0].textContent;
   wkLast = { sel: wkSel, rows: rows, pres: pres, nig: nig, abs: abs, mTxt: mTxt };
@@ -2179,7 +2458,7 @@ function wkRender() {
     kpi("k-ok", "ok", pres, "Days present", "of " + rows.length + " days recorded") +
     kpi("k-nig", "nig", nig, "Night OT only", "carry-over days") +
     kpi("k-abs", "abs", abs, "Days not punched", "no record") + `</div>` +
-    `<div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Day</th><th>Status</th><th>Punches</th></tr></thead><tbody>${body}</tbody></table></div></div>`;
+    `<div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Day</th><th>Status</th><th>Punches</th><th>OT</th></tr></thead><tbody>${body}</tbody></table></div></div>`;
 }
 
 // ---------- Export selected worker's report as a PDF (no external library) ----------
@@ -2326,6 +2605,7 @@ let PF = [], PF_BY = {}, PF_TOK = {}, PF_CUR = -1;
 function pfNorm(x) { return String(x == null ? "" : x).toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim(); }
 function pfTok(x) { return pfNorm(x).split(" ").sort().join(" "); }
 function pfIndex() {
+  try { wkIdx = null; } catch (e) { } try { SUM_RC = null; } catch (e) { } try { window.__rmSig = null; } catch (e) { }
   PF_BY = {}; PF_TOK = {};
   const add = (nm, i) => { const a = pfNorm(nm), b = pfTok(nm); if (!a) return; (PF_BY[a] = PF_BY[a] || []); if (!PF_BY[a].includes(i)) PF_BY[a].push(i); (PF_TOK[b] = PF_TOK[b] || []); if (!PF_TOK[b].includes(i)) PF_TOK[b].push(i); };
   PF.forEach((p, i) => { add(p.name, i); (p.alias || []).forEach(x => add(x, i)); });
@@ -2513,7 +2793,8 @@ function ccRegList() {
       const c = ccCands(r.name);
       if (!c.length) { out.push(r); return; }
       const same = c.filter(p => ccConEq(p.contractor, r.contractor)), pool = same.length ? same : c;
-      if (pool.some(p => p.status !== "CANCELLED")) out.push(r);        // all matching records cancelled -> leave the list
+      const q = pool.find(p => p.status !== "CANCELLED");
+      if (q) out.push(/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(String(q.doj || "")) ? Object.assign({}, r, { joined: ccIso(q.doj) }) : r);        // all matching records cancelled -> leave the list
     });
     const punched = new Set(); ALLDATES.forEach(d => DB[d.m][d.d].groups.forEach(g => g.workers.forEach(w => punched.add(ccNk(w.name)))));
     PF.forEach(p => {
@@ -2933,15 +3214,169 @@ function accScrollTo(elId) {
   window.scrollTo({ top, behavior: "smooth" });
 }
 
+const SUM_MN = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function sumInit() {
+  const sel = document.getElementById("sumM");
+  if (!sel.options.length) {
+    Object.keys(DB).sort().reverse().forEach(m => { const o = document.createElement("option"); o.value = m; o.textContent = SUM_MN[+m.slice(5) - 1] + " " + m.slice(0, 4); sel.appendChild(o); });
+    const all = document.createElement("option"); all.value = "ALL"; all.textContent = "All months"; sel.appendChild(all);
+    if (DB[activeMonth]) sel.value = activeMonth;
+  }
+  sumRender();
+}
+let SUM_RC = null;
+function sumPerson(name, con) {
+  try {
+    if (typeof PF === "undefined" || !PF.length) return null;
+    const c = ccCands(name); if (!c.length) return null;
+    const same = c.filter(p => ccConEq(p.contractor, con)), pool = same.length ? same : c;
+    return pool.find(p => p.status === "ACTIVE") || pool[0];
+  } catch (e) { return null; }
+}
+function sumRoomCount(room) {
+  if (!SUM_RC) { SUM_RC = {}; try { PF.forEach(p => { if (p.status === "ACTIVE") { const r = pplRoomOf(p); if (r) SUM_RC[r] = (SUM_RC[r] || 0) + 1; } }); } catch (e) { } }
+  return SUM_RC[room] || 0;
+}
+function sumNamesTable(list) {
+  const rows = list.map((w, i) => {
+    const p = sumPerson(w.name, w.con), room = p ? pplRoomOf(p) : "";
+    const ep = p && p.ep ? esc(p.ep) : '<span style="color:#dc2626">no EP</span>';
+    const rm = room ? "Room " + esc(room) + ' <span class="sum-sub">' + sumRoomCount(room) + "/5</span>" : '<span class="sum-sub">no room</span>';
+    const out = w.out ? '<span class="time-chip">' + w.out + "</span>" : '<span class="tag" style="--c:var(--mis);--s:var(--miss)">OUT missing</span>';
+    const ot = w.ot === null ? '<span style="color:#94a3b8">&ndash;</span>' : (w.ot === 0 ? '<span style="color:#94a3b8">&ndash;</span>' : '<span class="time-chip ot-chip">' + fmtOT(w.ot) + "</span>");
+    return `<tr><td>${i + 1}</td><td><strong>${esc(w.name)}</strong></td><td>${esc(w.trade || "")}</td><td>${ep}</td><td>${rm}</td><td>${esc(cleanLabel(w.con))}</td><td><span class="time-chip">${w.in || "-"}</span></td><td>${out}</td><td>${ot}</td></tr>`;
+  }).join("");
+  return `<div class="tbl-wrap"><table class="sum-names-t"><thead><tr><th>#</th><th>Name</th><th>Trade</th><th>EP</th><th>Room</th><th>Contractor</th><th>IN</th><th>OUT</th><th>OT</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function sumNames(id) { const r = document.getElementById(id); if (r) r.style.display = r.style.display === "none" ? "" : "none"; }
+function sumToggle(i) {
+  const r = document.getElementById("sumD" + i), a = document.getElementById("sumA" + i); if (!r) return;
+  const open = r.style.display === "none"; r.style.display = open ? "" : "none"; if (a) a.innerHTML = open ? "&#9662;" : "&#9656;";
+}
+function sumRender() {
+  const sel = document.getElementById("sumM").value;
+  const f = parseInt(document.getElementById("sumFrom").value, 10) || 1, t = parseInt(document.getElementById("sumTo").value, 10) || 31;
+  const months = sel === "ALL" ? Object.keys(DB).sort() : [sel];
+  const sc = DAY_CUT, ss = DAY_START;
+  const agg = {}, days = [];
+  months.forEach(m => Object.keys(DB[m] || {}).sort().forEach(d => {
+    if (sel !== "ALL" && (+d < f || +d > t)) return;
+    const data = DB[m][d], sp = splitDay(data);
+    let dp = 0, dot = 0; const cl = [];
+    sp.groups.forEach(g => {
+      const c = cleanLabel(g.contractor), end = shiftEndFor(g.contractor);
+      const a = agg[c] || (agg[c] = { present: 0, days: 0, ot: 0, otp: 0, miss: 0 });
+      let gOt = 0, gOtp = 0, gMiss = 0;
+      g.present.forEach(w => { const n = otMin(w, end); if (n === null) { gMiss++; } else if (n > 0) { gOt += n; gOtp++; } });
+      a.present += g.present.length; a.ot += gOt; a.otp += gOtp; a.miss += gMiss; if (g.present.length) a.days++;
+      dp += g.present.length; dot += gOt;
+      if (g.present.length) cl.push({ c: c, n: g.present.length, ot: gOt, miss: gMiss, names: g.present.map(w => ({ name: w.name, trade: w.trade, con: g.contractor, in: (w.punches && w.punches[0]) || "", out: (w.punches && w.punches.length > 1) ? w.punches[w.punches.length - 1] : "", ot: otMin(w, end) })) });
+    });
+    cl.sort((x, y) => y.n - x.n);
+    days.push({ date: data.date, day: data.day, present: dp, ot: dot, cl: cl });
+  }));
+  DAY_CUT = sc; DAY_START = ss;
+  const H = n => (n / 60).toFixed(1);
+  const rows = Object.keys(agg).sort((x, y) => agg[y].present - agg[x].present);
+  const tot = rows.reduce((a, c) => ({ present: a.present + agg[c].present, ot: a.ot + agg[c].ot, otp: a.otp + agg[c].otp, miss: a.miss + agg[c].miss }), { present: 0, ot: 0, otp: 0, miss: 0 });
+  const maxP = Math.max(1, ...rows.map(c => agg[c].present)), maxD = Math.max(1, ...days.map(d => d.present));
+  const pTxt = document.getElementById("sumM").selectedOptions[0].textContent + (sel !== "ALL" && (f > 1 || t < 31) ? " (day " + f + " to " + t + ")" : "");
+  const body = rows.map(c => { const a = agg[c], avg = a.days ? Math.round(a.present / a.days) : 0; return `<tr>
+    <td><strong>${esc(c)}</strong></td>
+    <td><div class="sum-big">${a.present}</div><div class="sum-bar-bg"><i style="width:${Math.round(a.present * 100 / maxP)}%"></i></div></td>
+    <td class="sum-mid">${avg}</td>
+    <td><div class="sum-big ot">${H(a.ot)} hrs</div><div class="sum-sub">${fmtOT(a.ot)} &bull; ${a.otp} times</div></td>
+    <td>${a.miss ? '<span class="tag" style="--c:var(--mis);--s:var(--miss)">' + a.miss + ' OUT missing</span>' : '<span style="color:#16a34a;font-weight:700">All OK</span>'}</td></tr>`; }).join("");
+  const dbody = days.map((d, i) => `<tr class="sum-day" onclick="sumToggle(${i})" title="Click to see contractor-wise"><td><span class="sum-arrow" id="sumA${i}">&#9656;</span> <strong>${d.date}</strong> <span class="sum-sub">${d.day.slice(0, 3)}</span></td>
+    <td><div class="sum-mid">${d.present}</div><div class="sum-bar-bg"><i style="width:${Math.round(d.present * 100 / maxD)}%"></i></div></td>
+    <td class="sum-mid ot">${d.ot ? H(d.ot) + " hrs" : "&ndash;"}</td></tr>
+    <tr class="sum-det" id="sumD${i}" style="display:none"><td colspan="3"><div class="sum-det-in"><div class="sum-sub" style="margin-bottom:6px">${d.date} &mdash; contractor-wise (${d.present} people)</div>
+    <table class="sum-mini"><thead><tr><th>Contractor</th><th>People</th><th>OT</th><th>OUT</th></tr></thead><tbody>${d.cl.map((x, ci) => `<tr><td><strong>${esc(x.c)}</strong><div><a class="sum-link" onclick="sumNames('sumN${i}_${ci}')">show names &#9662;</a></div></td><td class="sum-mid">${x.n}</td><td class="sum-mid ot">${x.ot ? H(x.ot) + " hrs" : "&ndash;"}</td><td>${x.miss ? '<span class="tag" style="--c:var(--mis);--s:var(--miss)">' + x.miss + ' missing</span>' : '<span style="color:#16a34a;font-weight:700">OK</span>'}</td></tr><tr id="sumN${i}_${ci}" style="display:none"><td colspan="4" style="padding:4px 0 10px">${sumNamesTable(x.names)}</td></tr>`).join("")}<tr class="sum-mini-t"><td>TOTAL</td><td class="sum-mid">${d.present}</td><td class="sum-mid ot">${d.ot ? H(d.ot) + " hrs" : "&ndash;"}</td><td></td></tr></tbody></table></div></td></tr>`).join("");
+  document.getElementById("sumBody").innerHTML =
+    `<div class="sum-say">In <b>${esc(pTxt)}</b>: <b>${rows.length} contractors</b> worked on <b>${days.length} days</b>. Total <b>${tot.present} present</b> (one person for one day = 1) and total overtime <b>${H(tot.ot)} hours</b>.</div>` +
+    `<div class="sum-kpis"><div class="sum-kpi"><span>Total present</span><b>${tot.present}</b><small>all people, all days added</small></div>` +
+    `<div class="sum-kpi ot"><span>Total OT</span><b>${H(tot.ot)} hrs</b><small>${tot.otp} times people did OT</small></div>` +
+    `<div class="sum-kpi"><span>Days</span><b>${days.length}</b><small>days in this report</small></div>` +
+    `<div class="sum-kpi"><span>OUT missing</span><b>${tot.miss}</b><small>OT not counted for these</small></div></div>` +
+    `<details class="sum-card" open><summary class="sum-h">1. Contractor-wise</summary><div class="tbl-wrap"><table><thead><tr><th>Contractor</th><th>Total present</th><th>Per day (average)</th><th>OT</th><th>OUT punch</th></tr></thead><tbody>${body}<tr class="sum-total"><td>ALL CONTRACTORS</td><td><div class="sum-big">${tot.present}</div></td><td></td><td><div class="sum-big">${H(tot.ot)} hrs</div></td><td></td></tr></tbody></table></div></details>` +
+    `<details class="sum-card" open style="margin-top:16px"><summary class="sum-h">2. Day-wise <span class="sum-sub">&mdash; click a date to see contractor-wise people</span></summary><div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Total present</th><th>OT</th></tr></thead><tbody>${dbody}</tbody></table></div></details>` +
+    `<div class="sum-help"><b>How to read:</b> Present = every person who punched that day (1 person + 1 day = 1). OT = time after 18:00 (OEC staff: after 20:00). "OUT missing" = person has only IN punch, so OT cannot be counted until OUT time is available.</div>`;
+}
+/* ===== APPROVALS: CANCELLED -> ACTIVE from today (old data untouched) ===== */
+let APV_LIST = [];
+function apvToday() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function apvFmt(iso) { const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? m[3] + "/" + m[2] + "/" + m[1] : (iso || "-"); }
+function apvIndex() {
+  const idx = {};
+  ALLDATES.forEach(d => { const dd = DB[d.m][d.d]; dd.groups.forEach(g => g.workers.forEach(w => { (idx[ccNk(w.name)] = idx[ccNk(w.name)] || []).push({ iso: ccIso(dd.date), con: g.contractor }); })); });
+  return idx;
+}
+function apvRender() {
+  const body = document.getElementById("apvBody"); if (!body) return;
+  if (typeof PF === "undefined" || !PF.length) { body.innerHTML = '<div class="sum-help">People data is not loaded yet. Open People Details once, then come back.</div>'; return; }
+  const q = (document.getElementById("apvQ").value || "").toLowerCase().trim();
+  const idx = apvIndex(), lastData = ALLDATES.length ? ccIso(DB[ALLDATES[ALLDATES.length - 1].m][ALLDATES[ALLDATES.length - 1].d].date) : "";
+  const cut = new Date(lastData || apvToday()); cut.setDate(cut.getDate() - 7); const cutIso = cut.toISOString().slice(0, 10);
+  const work = [], other = [], done = [];
+  APV_LIST = [];
+  PF.forEach(p => {
+    if (p.hist && p.hist.length && p.status === "ACTIVE") done.push(p);
+    if (p.status !== "CANCELLED") return;
+    const hay = (p.name + " " + (p.contractor || "") + " " + (p.ep || "")).toLowerCase();
+    if (q && hay.indexOf(q) < 0) return;
+    const names = [p.name].concat(p.alias || []);
+    let hits = []; names.forEach(n => { hits = hits.concat((idx[ccNk(n)] || []).filter(h => ccConEq(h.con, p.contractor))); });
+    hits.sort((a, b) => a.iso < b.iso ? -1 : 1);
+    const last = hits.length ? hits[hits.length - 1].iso : "";
+    const doeIso = p.doe ? ccIso(p.doe) : "";
+    const after = doeIso ? hits.filter(h => h.iso > doeIso).length : hits.filter(h => h.iso >= cutIso).length;
+    const row = { p: p, last: last, after: after, doeIso: doeIso };
+    (after > 0 ? work : other).push(row);
+  });
+  work.sort((a, b) => a.last < b.last ? 1 : -1); other.sort((a, b) => (a.p.name || "").localeCompare(b.p.name || ""));
+  const rowHtml = (r, isWork) => { APV_LIST.push(ccKey(r.p)); const i = APV_LIST.length - 1;
+    return `<div class="apv-row${isWork ? " work" : ""}"><div class="apv-info"><b>${esc(ccTitle(r.p.name))}</b> <span class="sum-sub">${esc(ccTitle(r.p.trade || ""))}</span>
+      <div class="sum-sub">${esc(cleanLabel(r.p.contractor || "-"))} &bull; EP ${esc(r.p.ep || "-")} &bull; Cancelled${r.p.doe ? " on " + esc(r.p.doe) : ""}</div>
+      <div class="sum-sub" style="color:${isWork ? "#b45309" : "#64748b"};font-weight:700">${r.last ? "Last punch: " + apvFmt(r.last) + (isWork ? " &mdash; punched " + r.after + " day(s) after cancel / recently" : "") : "No punch found in portal data"}</div></div>
+      <div><button type="button" class="apv-btn" onclick="apvApprove(${i})">&#10004; Approve &mdash; ACTIVE from today (${apvFmt(apvToday())})</button><button type="button" class="apv-btn no" onclick="apvKeep(${i})">Not him</button></div></div>`; };
+  let h = `<div class="sum-say">Pick the worker and press <b>Approve</b>. He becomes <b>ACTIVE from today (${apvFmt(apvToday())})</b>. Old data before today is <b>not changed</b>.</div>`;
+  h += `<div class="apv-h">1. Cancelled but working at site (${work.length}) &mdash; please check</div>` + (work.length ? work.map(r => rowHtml(r, true)).join("") : '<div class="sum-sub">None found.</div>');
+  h += `<details class="dd" style="margin-top:14px"><summary>2. Other cancelled workers (${other.length}) &mdash; no recent punch</summary><div class="dd-body">${other.map(r => rowHtml(r, false)).join("") || "None."}</div></details>`;
+  h += `<div class="apv-h">3. Approved by you (${done.length})</div>` + (done.length ? done.map(p => { const e = p.hist[p.hist.length - 1];
+    return `<div class="apv-row"><div class="apv-info"><b>${esc(ccTitle(p.name))}</b> <span class="sum-sub">${esc(cleanLabel(p.contractor || "-"))}</span>
+      <div class="sum-sub">Before: CANCELLED${e.prevDoe ? " (" + esc(e.prevDoe) + ")" : ""} &rarr; <b>ACTIVE from ${apvFmt(e.on)}</b></div></div>
+      <div><button type="button" class="apv-btn undo" onclick="apvUndo('${esc(ccKey(p)).replace(/'/g, "&#39;")}')">Undo</button></div></div>`; }).join("") : '<div class="sum-sub">Nothing approved yet.</div>');
+  body.innerHTML = h;
+}
+function apvApprove(i) {
+  const p = ccFindKey(APV_LIST[i]); if (!p) return;
+  if (!confirm("Make " + ccTitle(p.name) + " ACTIVE from today (" + apvFmt(apvToday()) + ")?\nOld data stays as it is.")) return;
+  p.ov = { xl: p.status, doe: p.doe || "", at: "manual" };
+  p.hist = (p.hist || []).concat([{ ev: "approved", from: "CANCELLED", prevDoe: p.doe || "", on: apvToday(), at: new Date().toISOString() }]);
+  p.status = "ACTIVE"; p.reactOn = apvToday(); p.prevDoe = p.doe || ""; p.doe = "";
+  ccSavePF(); try { ccReconcile(); ccRefresh(); } catch (e) { } apvRender();
+}
+function apvKeep(i) { const p = ccFindKey(APV_LIST[i]); if (p) { CC_IGN[ccKey(p)] = 1; ccSaveIgn(); } apvRender(); }
+function apvUndo(k) {
+  const p = ccFindKey(k); if (!p || !p.hist || !p.hist.length) return;
+  const e = p.hist.pop(); p.status = "CANCELLED"; p.doe = e.prevDoe || ""; delete p.ov; delete p.reactOn; delete p.prevDoe; if (!p.hist.length) delete p.hist;
+  ccSavePF(); try { ccReconcile(); ccRefresh(); } catch (e2) { } apvRender();
+}
 function switchModule(mod) {
   const applySwitch = () => {
     const isDlr = mod === "dlr";
     const isAcc = mod === "acc";
     const isPpl = mod === "ppl";
+    const isSum = mod === "sum";
+    const isApv = mod === "apv";
 
     document.getElementById("modBtnDlr").classList.toggle("active", isDlr);
     document.getElementById("modBtnAcc").classList.toggle("active", isAcc);
     document.getElementById("modBtnPpl").classList.toggle("active", isPpl);
+    document.getElementById("modBtnSum").classList.toggle("active", isSum);
+    document.getElementById("sumModule").style.display = isSum ? "block" : "none";
+    document.getElementById("apvModule").style.display = isApv ? "block" : "none";
+    document.getElementById("modBtnApv").classList.toggle("active", isApv);
 
     document.getElementById("dlrNavControls").style.display = isDlr ? "" : "none";
     document.getElementById("dlrMainView").style.display = isDlr ? "" : "none";
@@ -2952,7 +3387,17 @@ function switchModule(mod) {
     const tagEl = document.getElementById("portalBrandTag");
     const footEl = document.getElementById("portalFoot");
 
-    if (isDlr) {
+    if (isApv) {
+      titleEl.textContent = "Approvals";
+      tagEl.innerHTML = "Jamnagar Site &bull; Cancelled &rarr; Active (from today)";
+      footEl.innerHTML = "<b>ON ENGINEERS &amp; CONSTRUCTION</b> &bull; Approvals &bull; Office Use Only";
+      apvRender();
+    } else if (isSum) {
+      titleEl.textContent = "Attendance & OT Summary";
+      tagEl.innerHTML = "Jamnagar Site &bull; Contractor-wise Present &amp; Overtime";
+      footEl.innerHTML = "<b>ON ENGINEERS &amp; CONSTRUCTION</b> &bull; Attendance &amp; OT Summary &bull; Prepared from biometric punch records";
+      sumInit();
+    } else if (isDlr) {
       titleEl.textContent = "Daily Labour Report";
       tagEl.innerHTML = "Jamnagar Site &bull; Manpower Dashboard";
       footEl.innerHTML = "<b>ON ENGINEERS &amp; CONSTRUCTION</b> &bull; Daily Labour Report &bull; Prepared from biometric punch records";
@@ -2974,7 +3419,7 @@ function switchModule(mod) {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  if (mod === "ppl" || mod === "acc") {
+  if (mod === "ppl" || mod === "acc" || mod === "apv") {
     askPin(applySwitch);
   } else {
     applySwitch();
@@ -3731,24 +4176,30 @@ function pplSaveWorker(ev) {
   };
 
   const wasEdit = PPL_EDIT_IDX >= 0;
+  // keep everything the form does not show (approval history, status override, id ...)
+  const merged = existing ? Object.assign({}, existing, rec) : rec;
+  if (!merged.uid) merged.uid = plUid();
+  if (existing && ccNk(existing.name) !== ccNk(name) && !merged.alias.includes(existing.name.toLowerCase())) merged.alias.push(existing.name.toLowerCase());
   if (wasEdit) {
-    PF[PPL_EDIT_IDX] = rec;
+    PF[PPL_EDIT_IDX] = merged;
     pplCancelEdit();
   } else {
-    PF.unshift(rec);
+    PF.unshift(merged);
     pplCancelEdit();
   }
+  // the "ignore" flag is keyed by name when there is no EP number, so move it with the person
+  try { if (existing && ccKey(existing) !== ccKey(merged) && CC_IGN[ccKey(existing)]) { CC_IGN[ccKey(merged)] = CC_IGN[ccKey(existing)]; delete CC_IGN[ccKey(existing)]; ccSaveIgn(); } } catch (e) {}
+  let linked = false;
+  try { linked = plRecordEdit(existing, merged); linked = plAssignUnassigned(merged) || linked; if (linked) plSave(); } catch (e) { console.error("person link", e); }
 
   PF_BUILTIN = false;
-  try { if (rec.status === "CANCELLED") { CC_IGN[ccKey(rec)] = 1; ccSaveIgn(); } } catch (e) {}
+  try { if (merged.status === "CANCELLED") { CC_IGN[ccKey(merged)] = 1; ccSaveIgn(); } } catch (e) {}
   try { localStorage.setItem(PF_KEY, JSON.stringify(PF)); } catch (e) {}
   pfIndex();
+  try { plApply(); } catch (e) { console.error("plApply", e); }
   try { ccReconcile(); } catch (e) {}
-  pfSummary();
-  pfRedecorate(); try { renderView(); } catch (e) {}
-  pplRefreshContractors();
-  pplRenderList();
-  showToastMsg(wasEdit ? "Worker personal details updated." : "New worker added & linked to DLR.");
+  plRefreshViews();
+  showToastMsg(wasEdit ? "Worker details updated everywhere (DLR, search, summary, rooms, register)." : "New worker added & linked to DLR.");
   return false;
 }
 
@@ -3889,7 +4340,7 @@ body.locked #syncBar,body.locked #syncNew{display:none!important}
 */
 const SYNC_URL = "https://onengineers2026-default-rtdb.firebaseio.com";
 const SYNC_ROOT = "oec_site_v1";     // folder name inside the database
-const SYNC_KEYS = ["oec_site_accounts_ledger_v2","dlr_punch_upload_v1","dlr_worker_profiles_v2"];
+const SYNC_KEYS = ["oec_site_accounts_ledger_v2","dlr_punch_upload_v1","dlr_worker_profiles_v2","dlr_person_links_v1","dlr_day_edits_v1","dlr_day_redo_v1"];
 (function(){
   var bar=document.getElementById("syncBar"),newBtn=document.getElementById("syncNew");
   var META="oec_sync_meta_v1",meta={},pushT={},pushing=false,origSet=Storage.prototype.setItem,origRem=Storage.prototype.removeItem;
