@@ -48,6 +48,16 @@
   .kpi .s{margin-top:3px;font-size:10.5px;color:var(--muted);line-height:1.3}
   .k-ok{--c:var(--ok);--s:var(--oks)}.k-abs{--c:var(--abs);--s:var(--abss)}.k-mis{--c:var(--mis);--s:var(--miss)}.k-nig{--c:var(--nig);--s:var(--nigs)}.k-tot{--c:var(--tot);--s:var(--tots)}
   .stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:8px 10px}
+  .hc-grid>details.ctr-drop{margin-bottom:0;border-radius:12px;box-shadow:none;background:#f7f9fd}
+  .hc-grid>details.ctr-drop[open]{grid-column:1/-1;background:#fff;box-shadow:var(--sh)}
+  .hc-grid>details.ctr-drop>.ctr-sum{flex-wrap:nowrap;padding:9px 13px;font-size:12.5px;background:transparent;gap:6px}
+  .hc-grid>details.ctr-drop>.ctr-sum .ctr-name{flex:1 1 auto;min-width:0;font-size:12.5px}
+  .hc-grid .stat-num{font-weight:800;font-size:15px;color:var(--navy)}
+  .cw-locked{padding:18px 6px;color:var(--muted);font-weight:700;font-size:13px}
+  .cw-bar{display:flex;justify-content:flex-end;margin:0 0 8px}
+  .cw-head{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+  .hc-badges{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 0}
+  .cxh-sub{font-size:11.5px;color:var(--muted);margin:-4px 0 10px}
   .stat-pill{display:flex;justify-content:space-between;align-items:center;gap:6px;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:9px 13px;font-size:12.5px;min-width:0}
   .stat-label{font-weight:600;color:#1e293b;overflow-wrap:anywhere}
   .stat-num{font-weight:800;color:var(--navy);flex:0 0 auto;font-size:14px}
@@ -1618,11 +1628,12 @@ function otMin(w, end) {          // OT minutes from the real last punch; null =
   if (!w || w.manual || !w.punches) return null;
   const m = t => parseInt(t.slice(0, 2), 10) * 60 + parseInt(t.slice(3, 5), 10);
   // Overnight stay: single IN today, OUT is the early punch (<= 07:50) of the next day -> OT = OUT(+24h) - max(IN, shift end)
-  if (w._ov && w.punches.length === 1) return Math.max(0, m(w._ov) + 1440 - Math.max(m(w.punches[0]), m(end || SHIFT_END)));
-  if (w.punches.length < 2) return null;
-  const o = w.punches[w.punches.length - 1];
+  const P = dayP(w);
+  if (w._ov && P.length === 1) return Math.max(0, m(w._ov) + 1440 - Math.max(m(P[0]), m(end || SHIFT_END)));
+  if (P.length < 2) return null;
+  const o = P[P.length - 1];
   if (o < DAY_CUT) return null;
-  return Math.max(0, m(o) - ((w._me || w._pe) ? Math.max(m(w.punches[0]), m(end || SHIFT_END)) : m(end || SHIFT_END)));
+  return Math.max(0, m(o) - ((w._me || w._pe) ? Math.max(m(P[0]), m(end || SHIFT_END)) : m(end || SHIFT_END)));
 }
 // Links overnight stays across days: IN today with no OUT + early punch (<= 07:50) tomorrow for the same person => w._ov = tomorrow's OUT time
 function linkOvernight() {
@@ -1636,7 +1647,7 @@ function linkOvernight() {
     const key = (g, w) => g.contractor + "|" + w.name + "|" + w.trade;
     const singles = {}, outs = {};
     a.groups.forEach(g => g.workers.forEach(w => {
-      if (w.manual || w._me || w._pe || !w.punches || w.punches.length !== 1 || w.punches[0] < CUT) return;
+      if (w.manual || w._me || w._pe || !w.punches || dayP(w).length !== 1 || dayP(w)[0] < CUT) return;
       (singles[key(g, w)] = singles[key(g, w)] || []).push(w);
     }));
     b.groups.forEach(g => g.workers.forEach(w => {
@@ -1645,17 +1656,17 @@ function linkOvernight() {
     }));
     Object.keys(singles).forEach(k => {
       if (!outs[k]) return;
-      const S = singles[k].slice().sort((x, y) => x.punches[0].localeCompare(y.punches[0]));
+      const S = singles[k].slice().sort((x, y) => dayP(x)[0].localeCompare(dayP(y)[0]));
       const O = outs[k].slice().sort((x, y) => x.punches[0].localeCompare(y.punches[0]));
       for (let j = 0; j < Math.min(S.length, O.length); j++) { setp(S[j], "_ov", O[j].punches[0]); setp(O[j], "_ovIn", true); }
     });
     // 2nd pass: person moved to another contractor on one of the two days -> match by name + trade only
     const L1 = {}, L2 = {};
-    a.groups.forEach(g => g.workers.forEach(w => { if (w.manual || w._me || w._pe || w._ov || !w.punches || w.punches.length !== 1 || w.punches[0] < CUT) return; const k = w.name + "|" + w.trade; (L1[k] = L1[k] || []).push(w); }));
+    a.groups.forEach(g => g.workers.forEach(w => { if (w.manual || w._me || w._pe || w._ov || !w.punches || dayP(w).length !== 1 || dayP(w)[0] < CUT) return; const k = w.name + "|" + w.trade; (L1[k] = L1[k] || []).push(w); }));
     b.groups.forEach(g => g.workers.forEach(w => { if (w.manual || w._ovIn || !w.punches || !w.punches.length || w.punches[0] >= CUT) return; const k = w.name + "|" + w.trade; (L2[k] = L2[k] || []).push(w); }));
     Object.keys(L1).forEach(k => {
       if (!L2[k]) return;
-      const S = L1[k].sort((x, y) => x.punches[0].localeCompare(y.punches[0])), O = L2[k].sort((x, y) => x.punches[0].localeCompare(y.punches[0]));
+      const S = L1[k].sort((x, y) => dayP(x)[0].localeCompare(dayP(y)[0])), O = L2[k].sort((x, y) => x.punches[0].localeCompare(y.punches[0]));
       for (let j = 0; j < Math.min(S.length, O.length); j++) { setp(S[j], "_ov", O[j].punches[0]); setp(O[j], "_ovIn", true); }
     });
   }
@@ -1670,6 +1681,16 @@ function otCell(w, end) {
 }
 function otTotal(list, end) { let t = 0; list.forEach(w => { const n = otMin(w, end); if (n) t += n; }); return t; }
 function isNight(w) { if (w.manual) return false; return w.punches.every(t => t < DAY_CUT); }
+// Auto-shift: punches at or before MAIN_START that sit at the START of a day that also has real day punches are the
+// PREVIOUS day's overnight OUT. They are shifted out of today's IN/OUT/OT maths (the real punches are never edited).
+function dayP(w) {
+  const p = (w && w.punches) || [];
+  if (!p.length || w.manual || w._me || w._pe) return p;
+  const cut = toHM(toMin(MAIN_START) + 1);
+  if (p[0] >= cut) return p;
+  const rest = p.filter(t => t >= cut);
+  return rest.length ? rest : p;
+}
 function chipTxt(t) { return t === "Manual" ? "Manual - not punched" : t; }
 function dayStats(data) {
   let night = 0;
@@ -1818,8 +1839,10 @@ function plRegroup(day, fn) {
 function plApply() {
   let n = 0;
   if (PL.length) {
-    Object.keys(DB).forEach(m => Object.keys(DB[m]).forEach(d => { if (plApplyDay(DB[m][d])) n++; }));
-    REG.forEach(r => { const x = plResolve(r.name, r.trade, r.contractor); r.name = x.name; r.trade = x.trade; r.contractor = x.con; });
+    try {
+      Object.keys(DB).forEach(m => Object.keys(DB[m]).forEach(d => { try { if (plApplyDay(DB[m][d])) n++; } catch (e) { console.error("plApplyDay", m, d, e); } }));
+      REG.forEach(r => { try { const x = plResolve(r.name, r.trade, r.contractor); r.name = x.name; r.trade = x.trade; r.contractor = x.con; } catch (e) { } });
+    } catch (e) { console.error("person links", e); }   // a bad saved link must never block removals / manual edits below
   }
   try { deApply(); } catch (e) { console.error("deApply", e); }
   try { meApply(); } catch (e) { console.error("meApply", e); }
@@ -1872,6 +1895,20 @@ try { DE = JSON.parse(localStorage.getItem(DE_KEY) || "{}") || {}; } catch (e) {
 const DR_KEY = "dlr_day_redo_v1";
 let DR = {};
 try { DR = JSON.parse(localStorage.getItem(DR_KEY) || "{}") || {}; } catch (e) { DR = {}; }
+function uiConfirm(msg, onYes, yesLabel) {
+  const old = document.getElementById("uiCfOv"); if (old) old.remove();
+  const ov = document.createElement("div"); ov.id = "uiCfOv";
+  ov.style.cssText = "position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:5000;display:flex;align-items:center;justify-content:center;padding:16px";
+  const box = document.createElement("div");
+  box.style.cssText = "background:#fff;border-radius:16px;padding:20px;max-width:380px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3);font-family:Inter,sans-serif";
+  const t = document.createElement("div"); t.style.cssText = "font-size:14px;color:#0f172a;white-space:pre-line;margin-bottom:16px;line-height:1.5"; t.textContent = msg;
+  const row = document.createElement("div"); row.style.cssText = "display:flex;gap:8px;justify-content:flex-end";
+  const no = document.createElement("button"); no.type = "button"; no.textContent = "Cancel"; no.style.cssText = "padding:9px 16px;border:1px solid #cbd5e1;background:#fff;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer";
+  const yes = document.createElement("button"); yes.type = "button"; yes.textContent = yesLabel || "Yes, remove"; yes.style.cssText = "padding:9px 16px;border:0;background:#e11d48;color:#fff;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer";
+  no.onclick = () => ov.remove(); yes.onclick = () => { ov.remove(); try { onYes(); } catch (e) { console.error(e); } };
+  ov.onclick = e => { if (e.target === ov) ov.remove(); };
+  row.appendChild(no); row.appendChild(yes); box.appendChild(t); box.appendChild(row); ov.appendChild(box); document.body.appendChild(ov);
+}
 function deSave() { try { localStorage.setItem(DE_KEY, JSON.stringify(DE)); localStorage.setItem(DR_KEY, JSON.stringify(DR)); } catch (e) { } }
 function deApply() {
   Object.keys(DE).forEach(k => {
@@ -1888,12 +1925,14 @@ function deApply() {
   });
 }
 function deKey() { return activeMonth + "|" + activeDate; }
-function deAfter() { deSave(); try { plApply(); } catch (e) { } try { plRefreshViews(); } catch (e) { } try { showToastMsg("Done for " + activeDate + "/" + activeMonth.slice(5) + " only. DLR, summary, OT and WhatsApp copy are updated."); } catch (e) { } }
+function deAfter() { deSave(); try { plApply(); } catch (e) { console.error("plApply", e); } try { deApply(); } catch (e) { console.error("deApply", e); } try { plRefreshViews(); } catch (e) { console.error("plRefreshViews", e); } try { renderView(); } catch (e) { console.error("renderView", e); } try { showToastMsg("Done for " + activeDate + "/" + activeMonth.slice(5) + " only. DLR, summary, OT and WhatsApp copy are updated."); } catch (e) { } }
 function deRemove(btn) {
   const d = btn.dataset, k = deKey();
-  if (!confirm("Remove " + d.n + " (" + cleanLabel(d.c) + ") from " + activeDate + "/" + activeMonth.slice(5) + "/" + activeMonth.slice(0, 4) + " only?\nOther dates are not changed. You can undo it from the list at the top of the day.")) return;
-  (DE[k] = DE[k] || []).push({ t: "rm", name: d.n, trade: d.t, con: d.c, at: Date.now() }); delete DR[k];
-  deAfter();
+  const n = d.n, t = d.t, c = d.c;
+  uiConfirm("Remove " + n + " (" + cleanLabel(c) + ") from " + activeDate + "/" + activeMonth.slice(5) + "/" + activeMonth.slice(0, 4) + " only?\nOther dates are not changed. You can undo it from the list at the top of the day.", () => {
+    (DE[k] = DE[k] || []).push({ t: "rm", name: n, trade: t, con: c, at: Date.now() }); delete DR[k];
+    deAfter();
+  });
 }
 function deTransfer(btn) {
   const d = btn.dataset, k = deKey();
@@ -2089,7 +2128,7 @@ function meAddPerson() {
   const n = tin ? meCalcMin(tin, tout, con) : min;
   meDone(name + " added for " + day.date + (n != null ? " - OT " + fmtOT(n) : "") + ".");
 }
-function meRemoveAdd(id) { if (!confirm("Remove this manually added person from this date?")) return; ME.adds = ME.adds.filter(a => a.id !== id); meDone("Removed."); }
+function meRemoveAdd(id) { uiConfirm("Remove this manually added person from this date?", () => { ME.adds = ME.adds.filter(a => a.id !== id); meDone("Removed."); }); }
 function meSetOT(i) {
   const r = meRows[i]; if (!r) return;
   const inp = document.getElementById("meOtIn" + i), min = meParseOT(inp.value);
@@ -2164,8 +2203,7 @@ function meRender() {
 }
 function meDeUndo(i) {
   const k = meSel.m + "|" + meSel.d; if (!DE[k] || !DE[k][i]) return;
-  if (!confirm("Take back this change? The page will reload.")) return;
-  const e = DE[k].splice(i, 1)[0]; (DR[k] = DR[k] || []).push(e); if (!DE[k].length) delete DE[k]; deSave(); location.reload();
+  uiConfirm("Take back this change? The page will reload.", () => { const e = DE[k].splice(i, 1)[0]; (DR[k] = DR[k] || []).push(e); if (!DE[k].length) delete DE[k]; deSave(); location.reload(); }, "Yes, take back");
 }
 function meDeRedo(i) {
   const k = meSel.m + "|" + meSel.d; if (!DR[k] || !DR[k][i]) return;
@@ -2698,10 +2736,11 @@ function trackDay(data, sp) {
   }
   const mOut = [], mIn = [];
   sp.groups.forEach(g => g.present.forEach(w => {
-    if (w.punches.length !== 1) return;
+    const P = dayP(w);
+    if (P.length !== 1) return;
     if (w._ov) return;
     if (nextOut.has(w.name + "|" + w.trade)) return;
-    const t = w.punches[0];
+    const t = P[0];
     (t < "15:00" ? mOut : mIn).push({ name: w.name, trade: w.trade, contractor: g.contractor, t: t });
   }));
   const byC = (a, b) => a.contractor.localeCompare(b.contractor) || a.name.localeCompare(b.name);
@@ -2750,31 +2789,45 @@ function renderView() {
       r => { const ac = actionFor(r); return `<tr><td><strong>${esc(r.name)}</strong><div class="sub">${esc(cleanLabel(r.contractor))} &middot; ${esc(r.trade)}</div></td><td><span class="tag" style="--c:#475569;--s:#e2e8f0">${r.never ? "Never punched" : "Last " + r.last}</span> <span class="tag" style="--c:#fff;--s:#475569">${r.days} days</span></td><td><span class="tag act ${ac[1]}">${ac[0]}</span>${r.pend ? `<div class="pend">Register pending: ${r.pend}</div>` : (r.status === "PENDING" ? `<div class="pend">Register status: pending</div>` : "")}</td><td>${peAbsBtn(r)}</td></tr>`; });
 
   let ccHtml = ""; try { ccHtml = ccBlock(esc, cleanLabel); } catch (e) { }
-  const sections = sp.groups.map(g => {
+  const buildSection = (g, withBtns) => {
     const pCount = g.present.length;
     const otCount = g.night.length;
     const tCount = pCount + otCount;
     const rows = g.present.map((w, i) => {
-      const chips = w.punches.map(t => `<span class="time-chip${t < DAY_CUT ? " early" : ""}">${t}</span>`).join("");
-      return `<tr><td style="white-space:nowrap;color:#64748b;">${deBtns(w, g.contractor, true)} ${i + 1}</td><td><strong>${esc(w.name)}</strong></td><td style="color:#475569;">${esc(w.trade)}</td><td>${chips}${w._ov ? `<span class="time-chip ot-chip" title="Overnight stay - OUT on next day">${w._ov} (+1 day)</span>` : ""}</td><td>${otCell(w, shiftEndFor(g.contractor))}</td></tr>`;
+      // IN / OUT / OT; the lock / remove / transfer buttons only when withBtns
+      const P = dayP(w);
+      let inT = "", outT = "";
+      if (w.manual) { inT = '<span style="color:#94a3b8">no times</span>'; }
+      else if (P.length >= 2) { inT = `<span class="time-chip">${P[0]}</span>`; outT = `<span class="time-chip">${P[P.length - 1]}</span>`; }
+      else if (P.length === 1) {
+        const t = P[0];
+        if (t >= "15:00" && !w._ov) { inT = '<span class="tag" style="--c:var(--sky);--s:var(--skys)">IN missing</span>'; outT = `<span class="time-chip">${t}</span>`; }
+        else { inT = `<span class="time-chip">${t}</span>`; outT = w._ov ? `<span class="time-chip ot-chip" title="Overnight stay - OUT on next day">${w._ov} (+1 day)</span>` : '<span class="tag" style="--c:var(--mis);--s:var(--miss)">OUT missing</span>'; }
+      }
+      return `<tr><td style="white-space:nowrap;color:#64748b;">${withBtns ? deBtns(w, g.contractor, true) + " " : ""}${i + 1}</td><td><strong>${esc(w.name)}</strong></td><td style="color:#475569;">${esc(w.trade)}</td><td>${inT}</td><td>${outT}</td><td>${otCell(w, shiftEndFor(g.contractor))}</td></tr>`;
     }).join("");
     let nightRows = "";
     if (otCount) {
-      nightRows = `<tr><td colspan="5" class="night-sep">Night OT carry-over &mdash; worked previous day, not counted today (${otCount})</td></tr>` +
-        g.night.map(w => `<tr class="night-row"><td style="white-space:nowrap;color:#7c3aed;">${deBtns(w, g.contractor)} &ndash;</td><td><strong>${esc(w.name)}</strong></td><td style="color:#475569;">${esc(w.trade)}</td><td>${w.punches.map(t => `<span class="time-chip early">${t}</span>`).join("")}</td><td></td></tr>`).join("");
+      nightRows = `<tr><td colspan="6" class="night-sep">Night OT carry-over &mdash; worked previous day, not counted today (${otCount})</td></tr>` +
+        g.night.map(w => `<tr class="night-row"><td style="white-space:nowrap;color:#7c3aed;">${withBtns ? deBtns(w, g.contractor) + " " : ""}&ndash;</td><td><strong>${esc(w.name)}</strong></td><td style="color:#475569;">${esc(w.trade)}</td><td></td><td>${w.punches.map(t => `<span class="time-chip early">${t}</span>`).join("")}</td><td></td></tr>`).join("");
     }
     const ua = g.contractor === "UNASSIGNED";
-    const uaNote = ua ? `<tr><td colspan="5" class="ua-note">New / unknown person(s) &mdash; not in the register. Assign a contractor and trade in People Details.</td></tr>` : "";
+    const uaNote = ua ? `<tr><td colspan="6" class="ua-note">New / unknown person(s) &mdash; not in the register. Assign a contractor and trade in People Details.</td></tr>` : "";
     const badges =
       `<span class="ctr-m p">Present: ${pCount}</span>` +
       `<span class="ctr-m ot">OT: ${otCount}</span>` +
       `<span class="ctr-m tot">Total: ${tCount}</span>` +
       `<span class="ctr-m othrs">OT hrs: ${fmtOT(otTotal(g.present, shiftEndFor(g.contractor)))}</span>`;
-    return `<details class="ctr-drop${ua ? " unassigned" : ""}"><summary class="ctr-sum"><span class="ctr-name">${ua ? "&#9888; " : ""}${esc(cleanLabel(g.contractor))}</span><span class="ctr-pills">${badges}</span></summary><div class="tbl-wrap"><table><thead><tr><th>#</th><th>Worker</th><th>Trade</th><th>Punches</th><th>OT (after ${shiftEndFor(g.contractor)})</th></tr></thead><tbody>${uaNote}${rows}${nightRows}</tbody></table></div></details>`;
-  }).join("");
+    if (!withBtns) { const nn = otCount ? `<span class="night-note">(+${otCount} night)</span>` : ""; return `<details class="ctr-drop hc${ua ? " unassigned" : ""}"><summary class="ctr-sum"><span class="ctr-name">${ua ? "&#9888; " : ""}${esc(cleanLabel(g.contractor))}</span>${nn}<span class="stat-num">${pCount}</span></summary><div class="hc-badges">${badges}</div><div class="tbl-wrap"><table><thead><tr><th>#</th><th>Worker</th><th>Trade</th><th>IN</th><th>OUT</th><th>OT (after ${shiftEndFor(g.contractor)})</th></tr></thead><tbody>${uaNote}${rows}${nightRows}</tbody></table></div></details>`; }
+    return `<details class="ctr-drop${ua ? " unassigned" : ""}"><summary class="ctr-sum"><span class="ctr-name">${ua ? "&#9888; " : ""}${esc(cleanLabel(g.contractor))}</span><span class="ctr-pills">${badges}</span></summary><div class="tbl-wrap"><table><thead><tr><th>#</th><th>Worker</th><th>Trade</th><th>IN</th><th>OUT</th><th>OT (after ${shiftEndFor(g.contractor)})</th></tr></thead><tbody>${uaNote}${rows}${nightRows}</tbody></table></div></details>`;
+  };
+  const sections = sp.groups.map(g => buildSection(g, true)).join("");
+  const hcSections = sp.groups.map(g => buildSection(g, false)).join("");
 
-  target.innerHTML = `<div class="summary-panel"><div class="summary-top"><div class="summary-total">${isTodayData(data) ? "Present Today" : "Present on " + data.date}: ${sp.present}</div><div class="summary-day">${data.day}</div></div>${kpis}<div class="cx cx-in"><div class="cxh">Headcount by contractor</div><div class="stat-grid">${pills}</div></div></div>` +
-    `<div class="cx"><div class="cxh">Contractor-wise attendance <span class="cxn">${sp.groups.length} contractors</span></div>${sections}</div>` +
+  target.innerHTML = `<div class="summary-panel"><div class="summary-top"><div class="summary-total">${isTodayData(data) ? "Present Today" : "Present on " + data.date}: ${sp.present}</div><div class="summary-day">${data.day}</div></div>${kpis}<div class="cx cx-in"><div class="cxh">Headcount by contractor</div><div class="cxh-sub">Tap a contractor to see IN, OUT and OT</div><div class="stat-grid hc-grid">${hcSections}</div></div></div>` +
+    (cwUnlocked
+      ? `<div class="cx cw-sec"><div class="cxh cw-head">Contractor-wise attendance <span class="cxn">${sp.groups.length} contractors</span></div><div class="cw-bar"><button type="button" class="acc-edit-btn" onclick="cwLock()">Hide list</button></div>${sections}</div>`
+      : `<div class="cx cw-sec"><div class="cxh cw-head">Contractor-wise attendance</div></div>`) +
     `<div class="cx"><div class="cxh">Follow-up list &mdash; people to track</div>${track}${ccHtml}</div>`;
 }
 
@@ -3033,7 +3086,7 @@ function flSecName(d) { const sp = d.querySelector("summary > span"); return sp 
 function flBuild() {
   const box = document.getElementById("flChips");
   const names = [];
-  document.querySelectorAll("#dlrBody details:not(.track)").forEach(d => { if (d.dataset.fl !== "x") names.push(flSecName(d)); });
+  document.querySelectorAll("#dlrBody details:not(.track):not(.hc)").forEach(d => { if (d.dataset.fl !== "x") names.push(flSecName(d)); });
   const cur = flNorm(document.getElementById("flQ").value);
   box.innerHTML = names.map((n, i) => `<button type="button" class="fl-chip${flNorm(n) === cur ? " on" : ""}" data-i="${i}">${esc(n)}</button>`).join("");
   box.querySelectorAll(".fl-chip").forEach(b => b.onclick = () => {
@@ -3072,7 +3125,7 @@ function flApply() {
     const main = d.querySelector("summary .count-badge:not(.night-badge)"), nb = d.querySelector("summary .night-badge");
     if (main) { if (main.dataset.o === undefined) main.dataset.o = main.textContent; main.textContent = on ? (isTrack ? total : vis) : main.dataset.o; }
     if (nb) { if (nb.dataset.o === undefined) nb.dataset.o = nb.textContent; nb.textContent = on ? "+" + visNight + " night" : nb.dataset.o; nb.style.display = (on && !visNight) ? "none" : ""; }
-    if (on && total) { if (isTrack) follow += total; else { workers += vis; nights += visNight; secs++; } }
+    if (on && total) { if (isTrack) follow += total; else if (!d.classList.contains("hc") || !document.querySelector("#dlrBody details.ctr-drop:not(.hc)")) { workers += vis; nights += visNight; secs++; } }
   });
   // contractor count pills
   const live = new Set();
@@ -3480,20 +3533,40 @@ function pfHide() { document.getElementById("pfOv").classList.remove("on"); docu
 
 // ---- PIN lock for sensitive worker details ----
 const PIN_HASH = window.__h("pin|9126");
-let pinCb = null;
-function askPin(cb) {
-  pinCb = cb; document.getElementById("pinErr").textContent = "";
+let pinCb = null, pinHashCur = null;
+function askPin(cb, hash) {
+  if (!hash) { const c = document.querySelector("#pinOv .pin-card"), a = c && c.querySelector("h2"), b = c && c.querySelector("p"); if (a) a.innerHTML = "&#128274; Locked"; if (b) b.textContent = "Enter PIN to open this section."; }
+  pinCb = cb; pinHashCur = hash || null; document.getElementById("pinErr").textContent = "";
   const i = document.getElementById("pinIn"); i.value = "";
   document.getElementById("pinOv").classList.add("on"); setTimeout(() => i.focus(), 30);
 }
-function pinCancel() { pinCb = null; document.getElementById("pinOv").classList.remove("on"); }
+function pinCancel() { pinCb = null; pinHashCur = null; document.getElementById("pinOv").classList.remove("on"); }
 function pinSubmit(e) {
   e.preventDefault();
   const v = document.getElementById("pinIn").value;
-  if (window.__h("pin|" + v) === PIN_HASH) { const cb = pinCb; pinCancel(); if (cb) cb(); }
+  if (window.__h("pin|" + v) === (pinHashCur || PIN_HASH)) { const cb = pinCb; pinCancel(); if (cb) cb(); }
   else { document.getElementById("pinErr").textContent = "Wrong PIN."; document.getElementById("pinIn").value = ""; }
   return false;
 }
+// ---- Contractor-wise attendance lock: tap the heading 4 times -> enter code ----
+const CW_HASH = "6ngg0yhx7y";
+let cwUnlocked = false, cwTaps = 0, cwTapT = null, cwLockT = null;
+function cwLock() { cwUnlocked = false; clearTimeout(cwLockT); try { renderView(); } catch (e) { } }
+function cwUnlock() {
+  cwUnlocked = true; clearTimeout(cwLockT); cwLockT = setTimeout(cwLock, 5 * 60 * 1000);   // auto re-lock after 5 minutes
+  try { renderView(); } catch (e) { }
+}
+document.addEventListener("click", function (e) {
+  const h = e.target.closest && e.target.closest(".cw-head"); if (!h || cwUnlocked) return;
+  e.stopPropagation();                      // a locked heading never collapses / expands
+  cwTaps++; clearTimeout(cwTapT); cwTapT = setTimeout(() => { cwTaps = 0; }, 2500);
+  if (cwTaps >= 4) {
+    cwTaps = 0; clearTimeout(cwTapT);
+    const card = document.querySelector("#pinOv .pin-card"), h2 = card && card.querySelector("h2"), pp = card && card.querySelector("p");
+    if (h2) h2.textContent = "Enter PIN"; if (pp) pp.textContent = "";
+    askPin(cwUnlock, CW_HASH);
+  }
+}, true);
 function pfOpen(i) { askPin(() => _pfOpen(i)); }
 // Load worker details dropdown also needs the PIN to open
 document.addEventListener("click", e => {
@@ -3766,7 +3839,7 @@ function sumRender() {
       g.present.forEach(w => { const n = otMin(w, end); if (n === null) { gMiss++; } else if (n > 0) { gOt += n; gOtp++; } });
       a.present += g.present.length; a.ot += gOt; a.otp += gOtp; a.miss += gMiss; if (g.present.length) a.days++;
       dp += g.present.length; dot += gOt;
-      if (g.present.length) cl.push({ c: c, n: g.present.length, ot: gOt, miss: gMiss, names: g.present.map(w => ({ name: w.name, trade: w.trade, con: g.contractor, in: (w.punches && w.punches[0]) || "", out: (w.punches && w.punches.length > 1) ? w.punches[w.punches.length - 1] : "", ot: otMin(w, end) })) });
+      if (g.present.length) cl.push({ c: c, n: g.present.length, ot: gOt, miss: gMiss, names: g.present.map(w => ({ name: w.name, trade: w.trade, con: g.contractor, in: dayP(w)[0] || "", out: dayP(w).length > 1 ? dayP(w)[dayP(w).length - 1] : "", ot: otMin(w, end) })) });
     });
     cl.sort((x, y) => y.n - x.n);
     days.push({ date: data.date, day: data.day, present: dp, ot: dot, cl: cl });
