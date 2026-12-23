@@ -1806,22 +1806,35 @@ const DR_KEY = "dlr_day_redo_v1";
 let DR = {};
 try { DR = JSON.parse(localStorage.getItem(DR_KEY) || "{}") || {}; } catch (e) { DR = {}; }
 function deSave() { try { localStorage.setItem(DE_KEY, JSON.stringify(DE)); localStorage.setItem(DR_KEY, JSON.stringify(DR)); } catch (e) { } }
+// A transfer made FROM "UNASSIGNED" (new worker) counts for every date of that month. All other edits stay on their own date.
+function deIsMonth(e) { return e.t === "tr" && e.con === "UNASSIGNED"; }
+function deMonthRules(m) {
+  const out = [];
+  Object.keys(DE).forEach(k => { if (k.split("|")[0] === m) DE[k].forEach((e, i) => { if (deIsMonth(e)) out.push({ e: e, k: k, i: i }); }); });
+  return out.sort((a, b) => (b.e.at || 0) - (a.e.at || 0));      // latest choice wins
+}
+function deMonthHas(m, name) { return deMonthRules(m).some(x => ccNk(x.e.name) === ccNk(name)); }
 function deApply() {
-  Object.keys(DE).forEach(k => {
-    const parts = k.split("|"), day = DB[parts[0]] && DB[parts[0]][parts[1]]; if (!day || !DE[k].length) return;
-    plRegroup(day, (w, con) => {
-      let r = { name: w.name, trade: w.trade, con: con };
-      for (const e of DE[k]) {
-        if (ccNk(e.name) !== ccNk(r.name) || puN(e.trade) !== puN(r.trade) || !ccConEq(r.con, e.con)) continue;
-        if (e.t === "rm") return null;
-        r = { name: r.name, trade: r.trade, con: e.to };
-      }
-      return r;
+  Object.keys(DB).forEach(m => {
+    const rules = deMonthRules(m);
+    Object.keys(DB[m]).forEach(d => {
+      const day = DB[m][d], own = (DE[m + "|" + d] || []).filter(e => !deIsMonth(e));
+      if (!day || (!rules.length && !own.length)) return;
+      plRegroup(day, (w, con) => {
+        let r = { name: w.name, trade: w.trade, con: con };
+        if (con === "UNASSIGNED") { const x = rules.find(x => ccNk(x.e.name) === ccNk(w.name)); if (x) r.con = x.e.to; }
+        for (const e of own) {
+          if (ccNk(e.name) !== ccNk(r.name) || puN(e.trade) !== puN(r.trade) || !ccConEq(r.con, e.con)) continue;
+          if (e.t === "rm") return null;
+          r = { name: r.name, trade: r.trade, con: e.to };
+        }
+        return r;
+      });
     });
   });
 }
 function deKey() { return activeMonth + "|" + activeDate; }
-function deAfter() { deSave(); try { plApply(); } catch (e) { } try { plRefreshViews(); } catch (e) { } try { showToastMsg("Done for " + activeDate + "/" + activeMonth.slice(5) + " only. DLR, summary, OT and WhatsApp copy are updated."); } catch (e) { } }
+function deAfter(month) { deSave(); try { plApply(); } catch (e) { } try { plRefreshViews(); } catch (e) { } try { showToastMsg((month ? "Assigned for the whole month " + activeMonth.slice(5) + "/" + activeMonth.slice(0, 4) + ". " : "Done for " + activeDate + "/" + activeMonth.slice(5) + " only. ") + "DLR, summary, OT and WhatsApp copy are updated."); } catch (e) { } }
 function deRemove(btn) {
   const d = btn.dataset, k = deKey();
   if (!confirm("Remove " + d.n + " (" + cleanLabel(d.c) + ") from " + activeDate + "/" + activeMonth.slice(5) + "/" + activeMonth.slice(0, 4) + " only?\nOther dates are not changed. You can undo it from the list at the top of the day.")) return;
@@ -1834,13 +1847,13 @@ function deTransfer(btn) {
   let ov = document.getElementById("deOv"); if (ov) ov.remove();
   ov = document.createElement("div"); ov.id = "deOv";
   ov.style.cssText = "position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:2000;display:flex;align-items:center;justify-content:center;padding:16px";
-  ov.innerHTML = '<div style="background:#fff;border-radius:16px;padding:20px;max-width:380px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3);font-family:Inter,sans-serif"><div style="font-weight:800;font-size:15px;margin-bottom:4px">Transfer for ' + esc(activeDate + "/" + activeMonth.slice(5)) + ' only</div><div style="font-size:13px;color:#475569;margin-bottom:12px"><b>' + esc(d.n) + '</b> &middot; now under ' + esc(cleanLabel(d.c)) + '</div><label style="font-size:12px;font-weight:700;color:#475569">Move to contractor</label><select id="deTo" style="width:100%;padding:9px;margin:6px 0 10px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px">' + cons.filter(c => !ccConEq(c, d.c)).map(c => '<option value="' + esc(c) + '">' + esc(cleanLabel(c)) + '</option>').join("") + '</select><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" id="deNo" style="padding:8px 14px;border:1px solid #cbd5e1;background:#fff;border-radius:10px;font-weight:700;cursor:pointer">Cancel</button><button type="button" id="deYes" style="padding:8px 14px;border:0;background:#0284c7;color:#fff;border-radius:10px;font-weight:700;cursor:pointer">Transfer</button></div></div>';
+  ov.innerHTML = '<div style="background:#fff;border-radius:16px;padding:20px;max-width:380px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3);font-family:Inter,sans-serif"><div style="font-weight:800;font-size:15px;margin-bottom:4px">' + (d.c === "UNASSIGNED" ? 'Assign for the whole month ' + esc(activeMonth.slice(5) + "/" + activeMonth.slice(0, 4)) : 'Transfer for ' + esc(activeDate + "/" + activeMonth.slice(5)) + ' only') + '</div><div style="font-size:13px;color:#475569;margin-bottom:12px"><b>' + esc(d.n) + '</b> &middot; now under ' + esc(cleanLabel(d.c)) + '</div><label style="font-size:12px;font-weight:700;color:#475569">Move to contractor</label><select id="deTo" style="width:100%;padding:9px;margin:6px 0 10px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px">' + cons.filter(c => !ccConEq(c, d.c)).map(c => '<option value="' + esc(c) + '">' + esc(cleanLabel(c)) + '</option>').join("") + '</select><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" id="deNo" style="padding:8px 14px;border:1px solid #cbd5e1;background:#fff;border-radius:10px;font-weight:700;cursor:pointer">Cancel</button><button type="button" id="deYes" style="padding:8px 14px;border:0;background:#0284c7;color:#fff;border-radius:10px;font-weight:700;cursor:pointer">Transfer</button></div></div>';
   document.body.appendChild(ov);
   document.getElementById("deNo").onclick = () => ov.remove();
-  document.getElementById("deYes").onclick = () => { const to = document.getElementById("deTo").value; ov.remove(); if (!to) return; (DE[k] = DE[k] || []).push({ t: "tr", name: d.n, trade: d.t, con: d.c, to: to, at: Date.now() }); delete DR[k]; deAfter(); };
+  document.getElementById("deYes").onclick = () => { const to = document.getElementById("deTo").value; ov.remove(); if (!to) return; (DE[k] = DE[k] || []).push({ t: "tr", name: d.n, trade: d.t, con: d.c, to: to, at: Date.now() }); delete DR[k]; deAfter(d.c === "UNASSIGNED"); };
 }
-function deUndo(i) {
-  const k = deKey(); if (!DE[k] || !DE[k].length) return;
+function deUndo(i, key) {
+  const k = key || deKey(); if (!DE[k] || !DE[k].length) return;
   if (i == null) i = DE[k].length - 1;
   const e = DE[k].splice(i, 1)[0]; (DR[k] = DR[k] || []).push(e);
   if (!DE[k].length) delete DE[k];
@@ -1851,21 +1864,22 @@ function deRedo(i) {
   if (i == null) i = DR[k].length - 1;
   const e = DR[k].splice(i, 1)[0]; (DE[k] = DE[k] || []).push(e);
   if (!DR[k].length) delete DR[k];
-  deAfter();
+  deAfter(deIsMonth(e));
 }
 function deBar() {
-  const k = deKey(), list = DE[k] || [], rd = DR[k] || []; if (!list.length && !rd.length) return "";
-  const desc = e => '<b>' + esc(e.name) + '</b> &mdash; ' + (e.t === "rm" ? "removed from " + esc(cleanLabel(e.con)) : "moved " + esc(cleanLabel(e.con)) + " &rarr; " + esc(cleanLabel(e.to)));
+  const k = deKey(), list = DE[k] || [], rd = DR[k] || [], other = deMonthRules(activeMonth).filter(x => x.k !== k); if (!list.length && !rd.length && !other.length) return "";
+  const desc = e => '<b>' + esc(e.name) + '</b> &mdash; ' + (e.t === "rm" ? "removed from " + esc(cleanLabel(e.con)) : "moved " + esc(cleanLabel(e.con)) + " &rarr; " + esc(cleanLabel(e.to)) + (deIsMonth(e) ? " (whole month)" : ""));
   const row = (e, btn) => '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #e2e8f0;font-size:13px"><span>' + desc(e) + '</span>' + btn + '</div>';
-  return '<details class="dd" style="margin-bottom:10px"' + (rd.length ? " open" : "") + '><summary>&#9998; ' + list.length + ' manual change(s) on this date only' + (rd.length ? ' &middot; ' + rd.length + ' undone (can redo)' : '') + ' &mdash; tap to review</summary><div class="dd-body">' +
+  return '<details class="dd" style="margin-bottom:10px"' + (rd.length ? " open" : "") + '><summary>&#9998; ' + (list.length + other.length) + ' manual change(s)' + (rd.length ? ' &middot; ' + rd.length + ' undone (can redo)' : '') + ' &mdash; tap to review</summary><div class="dd-body">' +
     '<div style="display:flex;gap:8px;margin-bottom:8px"><button type="button" class="acc-edit-btn"' + (list.length ? "" : " disabled") + ' onclick="deUndo()">&#8630; Undo last</button><button type="button" class="acc-edit-btn"' + (rd.length ? "" : " disabled") + ' onclick="deRedo()">&#8631; Redo</button></div>' +
     list.map((e, i) => row(e, '<button type="button" class="acc-edit-btn" onclick="deUndo(' + i + ')">Undo (take back)</button>')).join("") +
+    other.map(x => row(x.e, '<button type="button" class="acc-edit-btn" onclick="deUndo(' + x.i + ',\'' + x.k + '\')">Undo (whole month)</button>')).join("") +
     (rd.length ? '<div style="font-weight:800;font-size:12px;color:#64748b;margin:10px 0 2px">UNDONE &mdash; tap Redo to apply again</div>' + rd.map((e, i) => row(e, '<button type="button" class="acc-edit-btn" onclick="deRedo(' + i + ')">Redo</button>')).join("") : "") +
     '</div></details>';
 }
 function deBtns(w, con) {
   const a = ' data-n="' + esc(w.name) + '" data-t="' + esc(w.trade) + '" data-c="' + esc(con) + '"';
-  return '<span class="de-b"><button type="button" class="de-x" title="Remove from this date only"' + a + ' onclick="deRemove(this)">&#10005;</button><button type="button" class="de-t" title="Transfer to another contractor (this date only)"' + a + ' onclick="deTransfer(this)">&#8644;</button></span>';
+  return '<span class="de-b"><button type="button" class="de-x" title="Remove from this date only"' + a + ' onclick="deRemove(this)">&#10005;</button><button type="button" class="de-t" title="' + (con === "UNASSIGNED" ? "Assign to contractor (whole month)" : "Transfer to another contractor (this date only)") + '"' + a + ' onclick="deTransfer(this)">&#8644;</button></span>';
 }
 /* =================== end DAY EDITS =================== */
 
@@ -1873,7 +1887,7 @@ function deBtns(w, con) {
 const PU_KEY = "dlr_punch_upload_v1";
 let PU = {};
 try { PU = JSON.parse(localStorage.getItem(PU_KEY) || "{}") || {}; } catch (e) { PU = {}; }
-function puApply() { Object.keys(PU).forEach(m => { DB[m] = DB[m] || {}; Object.keys(PU[m]).forEach(d => { DB[m][d] = PU[m][d]; }); }); }
+function puApply() { Object.keys(PU).forEach(m => { DB[m] = DB[m] || {}; Object.keys(PU[m]).forEach(d => { DB[m][d] = JSON.parse(JSON.stringify(PU[m][d])); }); }); }
 puApply();
 ALLDATES.length = 0;
 Object.keys(DB).sort().forEach(m => Object.keys(DB[m]).sort().forEach(d => ALLDATES.push({ m: m, d: d })));
@@ -2034,16 +2048,20 @@ function puFixExisting() {
   let n = 0; const K = puKnown(); puRecent.m = {};
   Object.keys(DB).forEach(m => Object.keys(DB[m]).forEach(d => {
     const day = DB[m][d]; if (!day || !day.groups || !day.groups.some(g => g.contractor === "UNASSIGNED")) return;
-    const key = m + "|" + d, map = {};
+    const key = m + "|" + d;
+    const fix = day => {
+    const map = {};
     day.groups.forEach(g => g.workers.forEach(w => {
       let c = g.contractor, t = w.trade, nm = w.name;
-      if (c === "UNASSIGNED") { const h = puFromMap("", w.name) || puFuzzy(K, w.name) || puGuess(K, w.name, key); if (h) { c = h.contractor || c; nm = h.name || nm; t = w.trade || h.trade; n++; } }
+      if (c === "UNASSIGNED" && !deMonthHas(m, w.name)) { const h = puFromMap("", w.name) || puFuzzy(K, w.name) || puGuess(K, w.name, key); if (h) { c = h.contractor || c; nm = h.name || nm; t = w.trade || h.trade; n++; } }
       (map[c] = map[c] || []).push({ name: nm, trade: t, punches: w.punches });
     }));
     const garr = Object.keys(map).map(c => ({ contractor: c, count: map[c].length, workers: map[c] }));
     garr.sort((a, b) => b.count - a.count || a.contractor.localeCompare(b.contractor));
     day.groups = garr; day.summary = garr.map(g => ({ contractor: g.contractor, count: g.count })); day.total = garr.reduce((x, g) => x + g.count, 0);
-    if (PU[m] && PU[m][d]) PU[m][d] = day;
+    };
+    fix(day);
+    if (PU[m] && PU[m][d]) { const keep = n; fix(PU[m][d]); n = keep; }
   }));
   if (n) { try { localStorage.setItem(PU_KEY, JSON.stringify(PU)); } catch (e) { } }
   return n;
@@ -2146,7 +2164,7 @@ async function puLoadFiles(files) {
     });
     keys.length = 0; Object.keys(all.days).sort().forEach(k => keys.push(k));
     if (!keys.length) return puMsg("The file has no data for the selected date (" + activeDate + "/" + activeMonth.slice(5) + "/" + activeMonth.slice(0,4) + "), so nothing was changed. " + (skipExisting.length ? skipExisting.length + " other date(s) in the file were ignored (only the selected date is updated) (" + skipExisting.join(", ") + "). " : "") + (skipFuture.length ? "Future dates ignored (" + skipFuture.join(", ") + ")." : ""));
-    keys.forEach(k => { const x = all.days[k]; (PU[x.m] = PU[x.m] || {})[x.d] = x.data; DB[x.m] = DB[x.m] || {}; DB[x.m][x.d] = x.data; });
+    keys.forEach(k => { const x = all.days[k]; (PU[x.m] = PU[x.m] || {})[x.d] = x.data; DB[x.m] = DB[x.m] || {}; DB[x.m][x.d] = JSON.parse(JSON.stringify(x.data)); });
     try { localStorage.setItem(PU_KEY, JSON.stringify(PU)); } catch (e) { puMsg("Loaded, but the browser could not save it (storage full). It will be lost on refresh.", true); }
     const last = all.days[keys[keys.length - 1]];
     puRefresh({ m: last.m, d: last.d });
