@@ -1274,8 +1274,11 @@ th{background:#f7eeda;color:#6d4c12;border-bottom-color:#d9bd73}
       <div class="tb-btns" style="display:flex;gap:8px;flex-wrap:wrap"><button class="wa-btn" type="button" onclick="copyWa()">Copy WhatsApp DLR</button><button class="lo-btn" type="button" onclick="doLogout()">&#x23FB; Log out</button></div>
     </div>
     <div hidden aria-hidden="true"><div class="fl"><div class="fl-h">Filter report &mdash; contractor or employee</div><div class="fl-in"><input id="flQ" type="search" placeholder="Type contractor name, employee name or trade..." autocomplete="off" oninput="flApply()"><button type="button" onclick="flClear()">Clear</button></div><div class="fl-chips" id="flChips"></div><div class="fl-stat" id="flStat"></div></div></div>
-    <details class="dd wk"><summary>Worker search &mdash; days present at site</summary><div class="dd-body"><div class="wk-in"><input id="wkQ" type="search" placeholder="Type worker name..." autocomplete="off" oninput="wkSearch(this.value)" onkeydown="if(event.key==='Enter')wkPick(0)"><select id="wkM" onchange="wkMonthChange()"></select><button type="button" onclick="wkClear()">Clear</button></div><div class="wk-res" id="wkRes"></div><div id="wkPanel"></div></div></details>
     <div id="dlrBody"></div>
+    <div style="margin-top:18px">
+    <details class="dd wk"><summary>Worker search &mdash; days present at site</summary><div class="dd-body"><div class="wk-in"><input id="wkQ" type="search" placeholder="Type worker name..." autocomplete="off" oninput="wkSearch(this.value)" onkeydown="if(event.key==='Enter')wkPick(0)"><select id="wkM" onchange="wkMonthChange()"></select><button type="button" onclick="wkClear()">Clear</button></div><div class="wk-res" id="wkRes"></div><div id="wkPanel"></div></div></details>
+    <div id="deBox"></div>
+    </div>
     <div class="ldr-sec">
       <div class="ldr-h"><span>&#128193; Data Loaders</span><small>Upload punching data and worker details here &mdash; kept at the bottom so the report stays clean</small></div>
     <details class="dd pfbar" id="puBar"><summary>Upload punching data (Excel / CSV) &mdash; updates the DLR</summary><div class="dd-body"><div class="pfrow"><label class="pf-load">Choose punching file<input type="file" id="puFile" accept=".xlsx,.xls,.csv" multiple hidden onchange="puLoadFiles(Array.from(this.files));this.value=''"></label><button type="button" onclick="puClear()">Remove today's upload</button><span id="puStat">Upload the biometric punch export. Works with or without a header row. Only the date you have selected on top (today by default) is updated from the file; every other date is ignored and other days are never changed. Contractor and trade come from your worker details. Data stays in this browser.</span></div></div></details>
@@ -2254,12 +2257,14 @@ function puRefresh(focus) {
 }
 /* ---- preserve earlier dates: an upload never removes or replaces saved punches ---- */
 function puDayEnded(m, d) { const n = new Date(); return m + "-" + d < n.getFullYear() + "-" + pad2(n.getMonth() + 1) + "-" + pad2(n.getDate()); }
+const LOCK_SHARE = 0.8;   // lock a date once this share of workers has both IN and OUT
 function puLocked(m, d) {
   const day = DB[m] && DB[m][d];
   if (!day || !day.total || !puDayEnded(m, d)) return false;   // empty day or today
-  // saved while the day was still running: can be completed (add only) one time
-  if (day.at) { const t = new Date(day.at); return t.getFullYear() + "-" + pad2(t.getMonth() + 1) + "-" + pad2(t.getDate()) > m + "-" + d; }
-  return !(m === "2026-12" && d === "26");                     // built-in 26 Dec is a part-day
+  if (m + "-" + d < "2026-12-26") return true;                  // earlier dates stay locked as before
+  const list = day.groups.reduce((a, g) => a.concat(g.workers), []).filter(w => !w.manual);
+  const done = list.filter(w => w.punches.length > 1).length;
+  return list.length > 0 && done >= Math.ceil(list.length * LOCK_SHARE);
 }
 function puMerge(old, add) {
   if (!old || !old.total) return add;
@@ -2441,7 +2446,7 @@ function trackBlock(id, cls, title, note, rows, headers, mk) {
 function renderView() {
   const data = (DB[activeMonth] && DB[activeMonth][activeDate]) || null;
   const target = document.getElementById("dlrBody");
-  if (!data) { target.innerHTML = "<p style='padding:18px 4px;color:#64748b;font-weight:600'>No records for this date yet. Open &ldquo;Upload punching data&rdquo; above and choose the machine&rsquo;s List of Logs file &mdash; it will be filled for the date selected here.</p>"; return; }
+  if (!data) { document.getElementById("deBox").innerHTML = ""; target.innerHTML = "<p style='padding:18px 4px;color:#64748b;font-weight:600'>No records for this date yet. Open &ldquo;Upload punching data&rdquo; above and choose the machine&rsquo;s List of Logs file &mdash; it will be filled for the date selected here.</p>"; return; }
   const sp = splitDay(data), tk = trackDay(data, sp);
   const pills = sp.groups.map(g => {
     const note = g.night.length ? ` <span class="night-note">(+${g.night.length} night)</span>` : "";
@@ -2486,7 +2491,8 @@ function renderView() {
     return `<details class="ctr-drop${ua ? " unassigned" : ""}"><summary class="ctr-sum"><span class="ctr-name">${ua ? "&#9888; " : ""}${esc(cleanLabel(g.contractor))}</span><span class="ctr-pills">${badges}</span></summary><div class="tbl-wrap"><table><thead><tr><th>#</th><th>Worker</th><th>Trade</th><th>Punches</th><th>OT (after ${shiftEndFor(g.contractor)})</th></tr></thead><tbody>${uaNote}${rows}${nightRows}</tbody></table></div></details>`;
   }).join("");
 
-  target.innerHTML = deBar() + `<div class="summary-panel"><div class="summary-top"><div class="summary-total">${isTodayData(data) ? "Present Today" : "Present on " + data.date}: ${sp.present}</div><div class="summary-day">${data.day}</div></div>${kpis}<div class="cx cx-in"><div class="cxh">Headcount by contractor</div><div class="stat-grid">${pills}</div></div></div>` +
+  document.getElementById("deBox").innerHTML = deBar();
+  target.innerHTML = `<div class="summary-panel"><div class="summary-top"><div class="summary-total">${isTodayData(data) ? "Present Today" : "Present on " + data.date}: ${sp.present}</div><div class="summary-day">${data.day}</div></div>${kpis}<div class="cx cx-in"><div class="cxh">Headcount by contractor</div><div class="stat-grid">${pills}</div></div></div>` +
     `<div class="cx"><div class="cxh">Contractor-wise attendance <span class="cxn">${sp.groups.length} contractors</span></div>${sections}</div>` +
     `<div class="cx"><div class="cxh">Follow-up list &mdash; people to track</div>${track}${ccHtml}</div>`;
 }
@@ -3148,7 +3154,7 @@ function pplDlrRooms() {
   window.__rmSig = sig;
   pplRenderRooms();
   let d = document.getElementById("rmMini");
-  if (!d) { d = document.createElement("details"); d.id = "rmMini"; d.className = "dd"; t.parentNode.insertBefore(d, t); }
+  if (!d) { d = document.createElement("details"); d.id = "rmMini"; d.className = "dd"; document.querySelector("#dlrMainView details.wk").after(d); }
   const open = d.open;
   d.innerHTML = '<summary>&#128716; Room availability &mdash; green = 1-3 people, you can add more</summary><div class="dd-body"><div class="rm-kpis">' + document.getElementById("rmKpis").innerHTML.replace(/onclick="[^"]*"/g, "") + '</div><div class="rm-grid">' + document.getElementById("rmGrid").innerHTML.replace(/onclick="[^"]*"/g, "") + '</div></div>';
   d.open = open;
@@ -4638,7 +4644,7 @@ const SYNC_KEYS = ["oec_site_accounts_ledger_v2","dlr_punch_upload_v1","dlr_work
       root.querySelectorAll(".cx").forEach(function(c){c.classList.toggle("collapsed",b.dataset.a==="close")});
       root.querySelectorAll("details.ctr-drop,details.track").forEach(function(c){c.open=b.dataset.a==="open"})};
     a.parentNode.insertBefore(d,a)}
-  tools("#dlrBody","#dlrMainView");tools("#accKpiGrid","#accModule");tools("#pplFormCard","#pplModule");
+  tools("#deBox","#dlrMainView");tools("#accKpiGrid","#accModule");tools("#pplFormCard","#pplModule");
   /* back to top */
   var t=document.createElement("button");t.id="toTop";t.type="button";t.setAttribute("aria-label","Back to top");t.innerHTML="&#8593;";
   t.onclick=function(){window.scrollTo({top:0,behavior:"smooth"})};document.body.appendChild(t);
