@@ -1229,7 +1229,7 @@ tbody tr:hover td{background:#f4f8fd}
     <div id="dlrBody"></div>
     <div class="ldr-sec">
       <div class="ldr-h"><span>&#128193; Data Loaders</span><small>Upload punching data and worker details here &mdash; kept at the bottom so the report stays clean</small></div>
-    <details class="dd pfbar" id="puBar"><summary>Upload punching data (Excel / CSV) &mdash; updates the DLR</summary><div class="dd-body"><div class="pfrow"><label class="pf-load">Choose punching file<input type="file" id="puFile" accept=".xlsx,.xls,.csv" multiple hidden onchange="puLoadFiles(Array.from(this.files));this.value=''"></label><button type="button" onclick="puClear()">Remove uploaded days</button><span id="puStat">Upload the biometric punch export. Works with or without a header row. Only the date you have selected on top (today by default) is updated from the file; every other date is ignored and other days are never changed. Contractor and trade come from your worker details. Data stays in this browser.</span></div></div></details>
+    <details class="dd pfbar" id="puBar"><summary>Upload punching data (Excel / CSV) &mdash; updates the DLR</summary><div class="dd-body"><div class="pfrow"><label class="pf-load">Choose punching file<input type="file" id="puFile" accept=".xlsx,.xls,.csv" multiple hidden onchange="puLoadFiles(Array.from(this.files));this.value=''"></label><button type="button" onclick="puClear()">Remove today's upload</button><span id="puStat">Upload the biometric punch export. Works with or without a header row. Only the date you have selected on top (today by default) is updated from the file; every other date is ignored and other days are never changed. Contractor and trade come from your worker details. Data stays in this browser.</span></div></div></details>
     <details class="dd pfbar"><summary>Load worker details (Excel)</summary><div class="dd-body"><div class="pfrow"><label class="pf-load">Choose Excel file<input type="file" id="pfFile" accept=".xlsx,.xls,.csv" hidden onchange="pfLoadFile(this.files[0]);this.value=''"></label><button type="button" onclick="pfClearData()">Clear data</button><span id="pfStat"></span></div></div></div></details>
     </div>
   </div>
@@ -2203,6 +2203,38 @@ function puRefresh(focus) {
   dd.value = activeMonth;
   renderTabs(); renderView();
 }
+/* ---- preserve earlier dates: an upload never removes or replaces saved punches ---- */
+function puDayEnded(m, d) { const n = new Date(); return m + "-" + d < n.getFullYear() + "-" + pad2(n.getMonth() + 1) + "-" + pad2(n.getDate()); }
+function puLocked(m, d) {
+  const day = DB[m] && DB[m][d];
+  if (!day || !day.total || !puDayEnded(m, d)) return false;   // empty day or today
+  // saved while the day was still running: can be completed (add only) one time
+  if (day.at) { const t = new Date(day.at); return t.getFullYear() + "-" + pad2(t.getMonth() + 1) + "-" + pad2(t.getDate()) > m + "-" + d; }
+  return !(m === "2026-12" && d === "26");                     // built-in 26 Dec is a part-day
+}
+function puMerge(old, add) {
+  if (!old || !old.total) return add;
+  const day = JSON.parse(JSON.stringify(old)), used = new Set();
+  const list = day.groups.reduce((a, g) => a.concat(g.workers.map(w => ({ w: w, c: g.contractor }))), []);
+  add.groups.forEach(g => g.workers.forEach(w => {
+    const free = list.filter(x => !used.has(x.w));
+    const hit = free.find(x => w.pid && String(x.w.pid) === String(w.pid)) ||
+      free.find(x => puN(x.w.name) === puN(w.name) && x.c === g.contractor) ||
+      free.find(x => puN(x.w.name) === puN(w.name));
+    if (hit) {
+      used.add(hit.w);
+      if (!hit.w.manual) hit.w.punches = Array.from(new Set(hit.w.punches.concat(w.punches))).sort();
+      return;
+    }
+    let x = day.groups.find(x => x.contractor === g.contractor);
+    if (!x) day.groups.push(x = { contractor: g.contractor, count: 0, workers: [] });
+    x.workers.push(w);
+  }));
+  day.groups.forEach(x => x.count = x.workers.length);
+  day.total = day.groups.reduce((a, x) => a + x.count, 0);
+  day.summary = day.groups.map(x => ({ contractor: x.contractor, count: x.count }));
+  return day;
+}
 async function puLoadFiles(files) {
   if (!files || !files.length) return;
   try {
@@ -2224,8 +2256,10 @@ async function puLoadFiles(files) {
       if (k !== tk) { skipExisting.push(x.data.date); delete all.days[k]; }
     });
     keys.length = 0; Object.keys(all.days).sort().forEach(k => keys.push(k));
-    if (!keys.length) return puMsg("The file has no data for the selected date (" + activeDate + "/" + activeMonth.slice(5) + "/" + activeMonth.slice(0,4) + "), so nothing was changed. " + (skipExisting.length ? skipExisting.length + " other date(s) in the file were ignored (only the selected date is updated) (" + skipExisting.join(", ") + "). " : "") + (skipFuture.length ? "Future dates ignored (" + skipFuture.join(", ") + ")." : ""));
-    keys.forEach(k => { const x = all.days[k]; x.data.at = Date.now(); (PU[x.m] = PU[x.m] || {})[x.d] = x.data; DB[x.m] = DB[x.m] || {}; DB[x.m][x.d] = JSON.parse(JSON.stringify(x.data)); });
+    if (!keys.length) return puMsg("The file has no data for the selected date (" + activeDate + "/" + activeMonth.slice(5) + "/" + activeMonth.slice(0,4) + "). " + (skipExisting.length ? skipExisting.length + " other date(s) in the file were ignored (only the selected date is updated) (" + skipExisting.join(", ") + "). " : "") + (skipFuture.length ? "Future dates ignored (" + skipFuture.join(", ") + ")." : ""));
+    const k0 = keys[0], x0 = all.days[k0];
+    if (puLocked(x0.m, x0.d)) return puMsg(x0.data.date + " is saved and locked.");
+    keys.forEach(k => { const x = all.days[k]; x.data = puMerge(DB[x.m] && DB[x.m][x.d], x.data); x.data.at = Date.now(); (PU[x.m] = PU[x.m] || {})[x.d] = x.data; DB[x.m] = DB[x.m] || {}; DB[x.m][x.d] = JSON.parse(JSON.stringify(x.data)); });
     try { localStorage.setItem(PU_KEY, JSON.stringify(PU)); } catch (e) { puMsg("Loaded, but the browser could not save it (storage full). It will be lost on refresh.", true); }
     const last = all.days[keys[keys.length - 1]];
     puRefresh({ m: last.m, d: last.d });
@@ -2235,9 +2269,13 @@ async function puLoadFiles(files) {
   } catch (e) { puMsg(e.message || "Could not read this file.", true); }
 }
 function puClear() {
-  if (!Object.keys(PU).length) return puMsg("No uploaded days to remove.");
-  if (!confirm("Remove all days you uploaded and go back to the built-in data?")) return;
-  try { localStorage.removeItem(PU_KEY); } catch (e) { }
+  const open = [];
+  Object.keys(PU).forEach(m => Object.keys(PU[m]).forEach(d => { if (!puDayEnded(m, d)) open.push([m, d]); }));
+  if (!open.length) return puMsg("Earlier dates are locked. There is no upload for today to remove.");
+  if (!confirm("Remove what you uploaded for today? Earlier dates stay as they are.")) return;
+  open.forEach(x => delete PU[x[0]][x[1]]);
+  Object.keys(PU).forEach(m => { if (!Object.keys(PU[m]).length) delete PU[m]; });
+  try { localStorage.setItem(PU_KEY, JSON.stringify(PU)); } catch (e) { }
   location.reload();
 }
 
