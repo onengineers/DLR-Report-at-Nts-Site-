@@ -1281,7 +1281,7 @@ th{background:#f7eeda;color:#6d4c12;border-bottom-color:#d9bd73}
     </div>
     <div class="ldr-sec">
       <div class="ldr-h"><span>&#128193; Data Loaders</span><small>Upload punching data and worker details here &mdash; kept at the bottom so the report stays clean</small></div>
-    <details class="dd pfbar" id="puBar"><summary>Upload punching data (Excel / CSV) &mdash; updates the DLR</summary><div class="dd-body"><div class="pfrow"><label class="pf-load">Choose punching file<input type="file" id="puFile" accept=".xlsx,.xls,.csv" multiple hidden onchange="puLoadFiles(Array.from(this.files));this.value=''"></label><button type="button" onclick="puClear()">Remove today's upload</button><span id="puStat">Upload the biometric punch export. Works with or without a header row. Only the date you have selected on top (today by default) is updated from the file; every other date is ignored and other days are never changed. Contractor and trade come from your worker details. Data stays in this browser.</span></div></div></details>
+    <details class="dd pfbar" id="puBar"><summary>Upload punching data (Excel / CSV) &mdash; updates the DLR</summary><div class="dd-body"><div class="pfrow"><label class="pf-load">Choose punching file<input type="file" id="puFile" accept=".xlsx,.xls,.csv" multiple hidden onchange="puLoadFiles(Array.from(this.files));this.value=''"></label><button type="button" onclick="puClear()">Remove today's upload</button><span id="puStat">Upload the biometric punch export or the attendance workbook (In-Out by Date sheet). Works with or without a header row. Only the date you have selected on top (today by default) is updated from the file; every other date is ignored and other days are never changed. Contractor and trade come from your worker details. Data stays in this browser.</span></div></div></details>
     <details class="dd pfbar"><summary>Load worker details (Excel)</summary><div class="dd-body"><div class="pfrow"><label class="pf-load">Choose Excel file<input type="file" id="pfFile" accept=".xlsx,.xls,.csv" hidden onchange="pfLoadFile(this.files[0]);this.value=''"></label><button type="button" onclick="pfClearData()">Clear data</button><span id="pfStat"></span></div></div></div></details>
     </div>
   </div>
@@ -2236,8 +2236,51 @@ function puLookup(K, name, id, used, dkey, pid) {
   if (cand.length > 1) { const rc = puRecent(dkey); let best = cand[0], bs = -1; cand.forEach(c => { const sc = (rc[c.k] || 0); if (sc > bs) { bs = sc; best = c; } }); if (cand.filter(c => (rc[c.k] || 0) === bs).length > 1) (puLookup.amb = puLookup.amb || []).push(name.trim()); return best.h; }
   return cand[0].h;
 }
+// Attendance workbook loader: the "Contractor | Name | Room no. | Punch No. | EP No. | Days | 1 Jan | 2 Jan ..." sheet (2027).
+// Only that sheet is read; the register and check sheets in the same workbook are ignored.
+function puByDate(wb, K) {
+  const txt = v => String(v == null ? "" : v).trim();
+  for (const sn of wb.SheetNames) {
+    const rows = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, raw: false, defval: "", blankrows: false });
+    const hr = rows.findIndex(r => { const h = r.map(v => txt(v).toLowerCase()); return h.includes("contractor") && h.includes("name") && h.includes("punch no."); });
+    if (hr < 0) continue;
+    const head = rows[hr].map(v => txt(v).toLowerCase());
+    const cols = [];
+    head.forEach((v, i) => { const m = v.match(/^(\d{1,2})[ -]([a-z]{3})$/); if (!m) return; const mi = PU_MN.findIndex(x => x.toLowerCase() === m[2]); if (mi >= 0) cols.push({ i: i, d: +m[1], m: mi + 1 }); });
+    if (!cols.length) continue;
+    const ci = head.indexOf("contractor"), ni = head.indexOf("name"), pi = head.indexOf("punch no."), ei = head.indexOf("ep no.");
+    const days = {}; let used = 0;
+    rows.slice(hr + 1).forEach(r => {
+      const nm = txt(r[ni]); if (!nm) return;
+      const pid = txt(r[pi]), ep = ei >= 0 ? txt(r[ei]) : "";
+      cols.forEach(c => {
+        const times = puCell(txt(r[c.i])).times; if (!times.length) return;   // "A" = absent
+        const key = "2027-" + pad2(c.m) + "|" + pad2(c.d);
+        const day = days[key] || (days[key] = {});
+        const prof = (ep && typeof PF !== "undefined" && PF.find(p => String(p.ep).trim() === ep)) || null;
+        const hit = prof ? null : puLookup(K, nm, "", null, key, "");
+        const contractor = txt(r[ci]).toUpperCase() || (hit && hit.contractor) || "UNASSIGNED";
+        const trade = puTitle((prof && prof.trade) || (hit && hit.trade) || "");
+        const g = day[contractor] || (day[contractor] = []);
+        g.push({ name: puTitle(nm), trade: trade, punches: Array.from(new Set(times)).sort((a, b) => a - b).map(t => pad2(Math.floor(t / 60)) + ":" + pad2(t % 60)), pid: pid });
+        used++;
+      });
+    });
+    const out = {};
+    Object.keys(days).forEach(key => {
+      const [mo, dd] = key.split("|");
+      const groups = Object.keys(days[key]).map(c => ({ contractor: c, count: days[key][c].length, workers: days[key][c], fromSheet: true }));
+      groups.sort((a, b) => b.count - a.count || a.contractor.localeCompare(b.contractor));
+      const dt = new Date(Date.UTC(2027, +mo.slice(5) - 1, +dd));
+      out[key] = { m: mo, d: dd, data: { date: dd + "/" + mo.slice(5) + "/2027", day: PU_DN[dt.getUTCDay()], total: groups.reduce((s, g) => s + g.count, 0), summary: groups.map(g => ({ contractor: g.contractor, count: g.count })), groups: groups } };
+    });
+    return { days: out, rows: used, skipped: 0, unknown: [] };
+  }
+  return null;
+}
 function puBuild(wb) {
   const K = puKnown();
+  const sheet = puByDate(wb, K); if (sheet) return sheet;
   const days = {}; let rowsUsed = 0, skipped = 0, unknown = new Set();
   wb.SheetNames.forEach(sn => {
     const rows = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, raw: true, defval: "", blankrows: false });
@@ -2319,12 +2362,19 @@ function puMerge(old, add) {
     if (hit) {
       used.add(hit.w);
       if (!hit.w.manual) hit.w.punches = Array.from(new Set(hit.w.punches.concat(w.punches))).sort();
+      if (g.fromSheet && !hit.w.manual) {
+        hit.w.name = w.name; if (w.trade) hit.w.trade = w.trade;
+        const from = day.groups.find(x => x.workers.includes(hit.w));
+        let to = day.groups.find(x => x.contractor === g.contractor);
+        if (from !== to) { from.workers.splice(from.workers.indexOf(hit.w), 1); if (!to) day.groups.push(to = { contractor: g.contractor, count: 0, workers: [] }); to.workers.push(hit.w); }
+      }
       return;
     }
     let x = day.groups.find(x => x.contractor === g.contractor);
     if (!x) day.groups.push(x = { contractor: g.contractor, count: 0, workers: [] });
     x.workers.push(w);
   }));
+  day.groups = day.groups.filter(x => x.workers.length);
   day.groups.forEach(x => x.count = x.workers.length);
   day.total = day.groups.reduce((a, x) => a + x.count, 0);
   day.summary = day.groups.map(x => ({ contractor: x.contractor, count: x.count }));
