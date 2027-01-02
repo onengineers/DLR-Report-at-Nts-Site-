@@ -1745,6 +1745,8 @@ function getInitialDateForMonth(m) {
   return keys[keys.length - 1];
 }
 
+// 2027: open on the current month, so an upload goes to today's date
+{ const n = new Date(); if (n.getFullYear() === 2027) activeMonth = "2027-" + String(n.getMonth() + 1).padStart(2, "0"); }
 let activeDate = getInitialDateForMonth(activeMonth);
 
 function cleanLabel(c) {
@@ -2118,7 +2120,7 @@ function puMatrix(rows) {
   for (let r = 0; r < Math.min(rows.length, 15); r++) {
     if (!/^name$/i.test(String(rows[r][1] == null ? "" : rows[r][1]).trim())) continue;
     const c = []; rows[r].forEach((v, i) => { if (i >= 2 && /^\d{1,2}(\.0)?$/.test(String(v).trim()) && +v >= 1 && +v <= 31) c.push(i); });
-    if (c.length >= 3) { hr = r; cols = c; break; }
+    if (c.length >= 3 || (c.length && +rows[r][c[0]] >= 1 && rows.slice(0, r).some(x => x.some(v => /\/2027\s*~/.test(String(v)))))) { hr = r; cols = c; break; }
   }
   if (hr < 0) return null;
   let start = null;
